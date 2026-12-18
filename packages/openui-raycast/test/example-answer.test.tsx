@@ -2,8 +2,9 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { Answer, needsSettings } from "../../../examples/ui-answers/src/answer";
-import { missingMonidTools, NO_MONID_KEY, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
+import { loadAnswer, missingMonidTools, NO_MONID_KEY, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
 import { replay, SourceError } from "../src/stream/sources";
+import { editMessage } from "../src";
 import { MockRaycast, mock } from "./raycast-mock";
 
 beforeAll(() => void ((globalThis as any).IS_REACT_ACT_ENVIRONMENT = true));
@@ -96,6 +97,24 @@ describe("keys that are missing", () => {
     expect(container.textContent).toContain("Live data didn't load");
     expect(container.textContent).toContain("needs a Monid API key");
     expect(container.textContent).toContain("Open Extension Preferences");
+  });
+});
+
+describe("saving an edited answer", () => {
+  it("titles it by the question it edits, not by the instruction sent to the model", async () => {
+    const edited = `${PROGRAM}\nextra = Button("Copy", @Copy("x"))`;
+    const messages = [
+      { role: "user" as const, content: "laptops" },
+      { role: "assistant" as const, content: PROGRAM },
+      { role: "user" as const, content: editMessage("add prices") },
+    ];
+    render(
+      <MockRaycast>
+        <Answer messages={messages} source={{ source: replay(edited, { chunkSize: 50, intervalMs: 0 }), label: "Sample", model: "none" }} edit={{ base: PROGRAM }} />
+      </MockRaycast>,
+    );
+    await settle(200);
+    expect((await loadAnswer())?.question).toBe("laptops (edited)");
   });
 });
 

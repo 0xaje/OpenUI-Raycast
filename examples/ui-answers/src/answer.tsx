@@ -117,7 +117,9 @@ export function Answer({ messages, source, library, title, edit, initialState, r
   // Save the finished answer for Inspect Answer and for opening it again.
   useEffect(() => {
     if (stream.isStreaming || response == null) return;
-    const question = [...messages].reverse().find((m) => m.role === "user")?.content ?? "";
+    // An edit's last message is the instruction sent to the model; title it by the question it edits.
+    const asked = messages.filter((m) => m.role === "user").map((m) => m.content);
+    const question = edit && asked.length > 1 ? `${asked[asked.length - 2]} (edited)` : (asked[asked.length - 1] ?? "");
     const fresh: SavedAnswer = {
       question,
       messages,
