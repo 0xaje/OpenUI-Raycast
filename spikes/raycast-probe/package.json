@@ -1,0 +1,58 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "openui-raycast-probe",
+  "title": "OpenUI Raycast Probe",
+  "description": "Throwaway go/no-go probes for openui-raycast: streaming lists, form focus, chart images, AI.ask streaming and lang-core.",
+  "icon": "icon.png",
+  "author": "openui-raycast",
+  "categories": ["Developer Tools"],
+  "license": "MIT",
+  "platforms": ["macOS", "Windows"],
+  "commands": [
+    {
+      "name": "probe-list",
+      "title": "Probe 1: Streaming List",
+      "description": "Items arrive every 100 ms. Check for flicker and lost selection.",
+      "mode": "view"
+    },
+    {
+      "name": "probe-form",
+      "title": "Probe 2: Form Focus Survival",
+      "description": "Fields arrive one by one. Type in the first field while the rest stream in.",
+      "mode": "view"
+    },
+    {
+      "name": "probe-chart",
+      "title": "Probe 3: Chart Images in Detail",
+      "description": "A PNG and an SVG chart written to supportPath and shown in Detail markdown, plus Unicode bars.",
+      "mode": "view"
+    },
+    {
+      "name": "probe-ai",
+      "title": "Probe 4: AI.ask Streaming",
+      "description": "Streams an AI.ask answer into a Detail view.",
+      "mode": "view"
+    },
+    {
+      "name": "probe-langcore",
+      "title": "Probe 5: lang-core Streaming to List",
+      "description": "Streams an OpenUI Lang program through lang-core's streaming parser into a native List.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@openuidev/lang-core": "1.3.1",
+    "@raycast/api": "2.18.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "build": "ray build -e dist",
+    "dev": "ray develop"
+  }
+}

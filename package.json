@@ -1,0 +1,19 @@
+{
+  "name": "openui-raycast-monorepo",
+  "private": true,
+  "description": "OpenUI Lang rendered natively in Raycast, while it streams.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w openui-raycast",
+    "test": "npm test -w openui-raycast",
+    "typecheck": "npm run typecheck -w openui-raycast",
+    "coverage:spec": "npm run coverage:spec -w openui-raycast"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}
