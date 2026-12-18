@@ -1,0 +1,79 @@
+import { getPreferenceValues, LocalStorage } from "@raycast/api";
+import {
+  createMonid, GATEWAY_FREE_MODEL, MONID_TOOL_SPECS, NEBIUS_DEFAULT_MODEL, nebius, openUIGateway, raycastAI,
+  type StreamSource,
+} from "openui-raycast";
+
+export interface Prefs {
+  source: "raycast" | "gateway" | "nebius";
+  thesysApiKey?: string;
+  gatewayModel?: string;
+  nebiusApiKey?: string;
+  nebiusModel?: string;
+  monidApiKey?: string;
+  monidMaxCost?: string;
+}
+
+export const prefs = () => getPreferenceValues<Prefs>();
+
+export interface SourceInfo {
+  source: StreamSource;
+  label: string;
+  model: string;
+}
+
+/** The model source the user picked in preferences. Keys come from Raycast's password preferences. */
+export function sourceFromPrefs(p: Prefs = prefs()): SourceInfo {
+  switch (p.source) {
+    case "gateway": {
+      const model = p.gatewayModel?.trim() || GATEWAY_FREE_MODEL;
+      return { source: openUIGateway({ apiKey: p.thesysApiKey ?? "", model }), label: "OpenUI Gateway", model };
+    }
+    case "nebius": {
+      const model = p.nebiusModel?.trim() || NEBIUS_DEFAULT_MODEL;
+      return { source: nebius({ apiKey: p.nebiusApiKey ?? "", model }), label: "Nebius Token Factory", model };
+    }
+    default:
+      return { source: raycastAI(), label: "Raycast AI", model: "Raycast default" };
+  }
+}
+
+/** Monid live-data tools, when the user added a key. The cost of every run is added up for Inspect Answer. */
+export function monidFromPrefs(p: Prefs = prefs(), onCost?: (usd: number) => void) {
+  if (!p.monidApiKey) return null;
+  const limit = Number.parseFloat(p.monidMaxCost ?? "");
+  const monid = createMonid({
+    apiKey: p.monidApiKey,
+    maxCostUsd: Number.isFinite(limit) && limit > 0 ? limit : 0.05,
+    onCost: (run) => run.costUsd != null && onCost?.(run.costUsd),
+  });
+  return { tools: monid.tools, specs: MONID_TOOL_SPECS };
+}
+
+// ─── The last answer, for Inspect Answer ───
+
+export interface SavedAnswer {
+  question: string;
+  sourceLabel: string;
+  model: string;
+  response: string;
+  firstChunkMs?: number;
+  totalMs?: number;
+  rule: string;
+  unsupported: string[];
+  errors: { code: string; message: string; statementId?: string }[];
+  monidCostUsd: number;
+  monidCalls: number;
+  at: string;
+}
+
+const KEY = "last-answer";
+export const saveAnswer = (a: SavedAnswer) => LocalStorage.setItem(KEY, JSON.stringify(a));
+export async function loadAnswer(): Promise<SavedAnswer | null> {
+  const raw = await LocalStorage.getItem<string>(KEY);
+  try {
+    return raw ? (JSON.parse(raw) as SavedAnswer) : null;
+  } catch {
+    return null;
+  }
+}

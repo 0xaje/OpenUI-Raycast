@@ -1,0 +1,119 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "ui-answers",
+  "title": "UI Answers",
+  "description": "Ask anything and get a native Raycast screen back: lists, grids, forms and reports that fill in live as the answer streams.",
+  "icon": "icon.png",
+  "author": "openui-raycast",
+  "categories": ["Productivity", "Developer Tools"],
+  "license": "MIT",
+  "platforms": ["macOS", "Windows"],
+  "commands": [
+    {
+      "name": "ask-with-ui",
+      "title": "Ask with UI",
+      "subtitle": "UI Answers",
+      "description": "Ask a question and get the answer as a native Raycast screen that builds itself while it streams.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "question",
+          "type": "text",
+          "placeholder": "Ask anything",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "browse-examples",
+      "title": "Browse Examples",
+      "subtitle": "UI Answers",
+      "description": "Replay sample answers at model speed to see every kind of screen OpenUI can build in Raycast.",
+      "mode": "view"
+    },
+    {
+      "name": "inspect-answer",
+      "title": "Inspect Answer",
+      "subtitle": "UI Answers",
+      "description": "See the OpenUI Lang source, timing, errors and live-data cost of the last answer.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "source",
+      "type": "dropdown",
+      "required": false,
+      "title": "Model",
+      "description": "Which model answers. Raycast AI needs Raycast Pro; the others need their own key below.",
+      "default": "raycast",
+      "data": [
+        { "title": "Raycast AI", "value": "raycast" },
+        { "title": "OpenUI Gateway", "value": "gateway" },
+        { "title": "Nebius Token Factory", "value": "nebius" }
+      ]
+    },
+    {
+      "name": "thesysApiKey",
+      "type": "password",
+      "required": false,
+      "title": "OpenUI Gateway Key",
+      "description": "From console.thesys.dev. Sent only to api.thesys.dev."
+    },
+    {
+      "name": "gatewayModel",
+      "type": "textfield",
+      "required": false,
+      "title": "OpenUI Gateway Model",
+      "description": "Leave empty for the free model.",
+      "default": ""
+    },
+    {
+      "name": "nebiusApiKey",
+      "type": "password",
+      "required": false,
+      "title": "Nebius Key",
+      "description": "From tokenfactory.nebius.com. Sent only to api.tokenfactory.nebius.com."
+    },
+    {
+      "name": "nebiusModel",
+      "type": "textfield",
+      "required": false,
+      "title": "Nebius Model",
+      "description": "Leave empty for the default model.",
+      "default": ""
+    },
+    {
+      "name": "monidApiKey",
+      "type": "password",
+      "required": false,
+      "title": "Monid Key (Live Data)",
+      "description": "From app.monid.ai. Lets answers show live data. Each call is paid from your Monid wallet."
+    },
+    {
+      "name": "monidMaxCost",
+      "type": "textfield",
+      "required": false,
+      "title": "Monid Limit per Call (USD)",
+      "description": "Calls priced above this are refused before they run.",
+      "default": "0.05"
+    }
+  ],
+  "dependencies": {
+    "@openuidev/lang-core": "1.3.1",
+    "@raycast/api": "2.18.0",
+    "openui-raycast": "file:../../packages/openui-raycast",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "typecheck": "tsc --noEmit"
+  }
+}
