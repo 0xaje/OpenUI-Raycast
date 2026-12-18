@@ -7,7 +7,7 @@
 import { generateSystemPrompt, type ActionEvent, type Library, type PromptOptions } from "@openuidev/lang-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { raycastLibrary, raycastPrompt } from "../library/raycast";
-import { RAYCAST_EXAMPLES, RAYCAST_PREAMBLE, RAYCAST_RULES } from "../library/prompt";
+import { RAYCAST_EXAMPLES, RAYCAST_PREAMBLE, RAYCAST_RULES, RAYCAST_TOOL_EXAMPLES } from "../library/prompt";
 import type { ChatMessage, StreamSource } from "./sources";
 
 export interface StreamState {
@@ -27,6 +27,8 @@ export interface UseOpenUIStreamOptions {
   enabled?: boolean;
   library?: Library<any, any>;
   system?: string;
+  /** Tools the model may call through Query()/Mutation() (printed in the prompt). */
+  toolSpecs?: PromptOptions["tools"];
   flushMs?: number;
 }
 
@@ -38,8 +40,22 @@ export function raycastPrompts(tools?: PromptOptions["tools"]) {
       cloud: true,
       library: raycastLibrary.toSpec() as never,
       promptOptions: { preamble: RAYCAST_PREAMBLE, additionalRules: RAYCAST_RULES, examples: RAYCAST_EXAMPLES },
+      // Cloud's config block has no tools field, so tools travel as its extra instructions.
+      ...(tools?.length ? { instructions: toolInstructions(tools) } : {}),
     }),
   };
+}
+
+function toolInstructions(tools: NonNullable<PromptOptions["tools"]>): string {
+  const lines = tools.map((t) => {
+    const spec = t as { name: string; description?: string; inputSchema?: unknown; outputSchema?: unknown };
+    return `- ${spec.name}: ${spec.description ?? ""}\n  input: ${JSON.stringify(spec.inputSchema ?? {})}\n  output: ${JSON.stringify(spec.outputSchema ?? {})}`;
+  });
+  return [
+    "Tools you can call with Query(tool, args, defaults) to show live data (they run after your answer finishes), or Mutation(tool, args) run by a Button:",
+    ...lines,
+    `Example:\n${RAYCAST_TOOL_EXAMPLES[0]}`,
+  ].join("\n");
 }
 
 export function useOpenUIStream(options: UseOpenUIStreamOptions): StreamState & { restart: () => void; stop: () => void } {
@@ -52,8 +68,8 @@ export function useOpenUIStream(options: UseOpenUIStreamOptions): StreamState & 
 
   useEffect(() => {
     if (options.enabled === false) return;
-    const { source, system, flushMs = 100 } = latest.current;
-    const prompts = system ? { system, cloudSystem: undefined } : raycastPrompts();
+    const { source, system, toolSpecs, flushMs = 100 } = latest.current;
+    const prompts = system ? { system, cloudSystem: undefined } : raycastPrompts(toolSpecs);
     const controller = new AbortController();
     abortRef.current = controller;
     const started = Date.now();

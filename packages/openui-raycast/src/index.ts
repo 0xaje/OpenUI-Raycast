@@ -3,6 +3,7 @@ export { OpenUIView, type OpenUIViewProps } from "./components/OpenUIView";
 export { useOpenUI, handleBuiltin, type UseOpenUIOptions, type UseOpenUIResult } from "./runtime/useOpenUI";
 export { useOpenUIRuntime, type RuntimeInputs, type RuntimeOutput } from "./runtime/useOpenUIRuntime";
 export { raycastLibrary, raycastPrompt, RAYCAST_SCREENS } from "./library/raycast";
+export { RAYCAST_EXAMPLES, RAYCAST_TOOL_EXAMPLES, RAYCAST_PREAMBLE, RAYCAST_RULES } from "./library/prompt";
 export { standardLibrary, STANDARD_COMPONENTS } from "./library/standard";
 export { lower, EMPTY_SCREEN, type LowerOptions } from "./lower";
 export type * from "./lower/types";

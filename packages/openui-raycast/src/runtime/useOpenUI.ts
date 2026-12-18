@@ -6,7 +6,7 @@
  */
 import type { ActionEvent, Library, OpenUIError } from "@openuidev/lang-core";
 import { Clipboard, environment, open, showHUD } from "@raycast/api";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, type ReactElement } from "react";
 import { lower } from "../lower";
 import type { Lowered } from "../lower/types";
 import { isHttpUrl } from "../lower/util";
@@ -25,6 +25,8 @@ export interface UseOpenUIOptions extends Omit<RuntimeInputs, "library" | "respo
    * @CopyToClipboard copy, @Paste pastes. Default true. onAction is called either way.
    */
   builtins?: boolean;
+  /** Your own Raycast actions, shown last in every action panel (e.g. Show Source, Regenerate). */
+  hostActions?: ReactElement | null;
 }
 
 export interface UseOpenUIResult extends SessionSnapshot {
@@ -69,6 +71,7 @@ export function useOpenUI(options: UseOpenUIOptions): UseOpenUIResult {
       }),
     [],
   );
+  session.hostActions = options.hostActions ?? null;
 
   const { view, tree } = useOpenUIRuntime({
     ...options,

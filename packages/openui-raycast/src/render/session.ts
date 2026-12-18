@@ -7,6 +7,7 @@
  */
 import type { ActionEvent } from "@openuidev/lang-core";
 import type { RendererTree, RendererView } from "@openuidev/lang-core/runtime";
+import type { ReactElement } from "react";
 import type { Lowered, Screen } from "../lower/types";
 
 export interface SessionSnapshot {
@@ -31,6 +32,8 @@ export class Session {
   private snapshot: SessionSnapshot | null = null;
   private listeners = new Set<() => void>();
   handlers: SessionHandlers;
+  /** The host's own actions, added as the last section of every action panel. */
+  hostActions: ReactElement | null = null;
 
   constructor(handlers: SessionHandlers) {
     this.handlers = handlers;

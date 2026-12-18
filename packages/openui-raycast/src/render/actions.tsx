@@ -76,7 +76,8 @@ export function actionElement(spec: ActionSpec, hooks: ActionHooks): ReactElemen
 export function actionPanel(own: ActionSpec[], shared: ActionSpec[], hooks: ActionHooks): ReactElement | undefined {
   const seen = new Set<string>();
   const all = [...own, ...shared].filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)));
-  if (!all.length) return undefined;
+  const host = hooks.session.hostActions;
+  if (!all.length && !host) return undefined;
   const sharedStart = own.filter((a) => all.includes(a)).length;
   const first = all.slice(0, sharedStart);
   const rest = all.slice(sharedStart);
@@ -84,6 +85,7 @@ export function actionPanel(own: ActionSpec[], shared: ActionSpec[], hooks: Acti
     <ActionPanel>
       {first.length ? <ActionPanel.Section>{first.map((a) => actionElement(a, hooks))}</ActionPanel.Section> : null}
       {rest.length ? <ActionPanel.Section>{rest.map((a) => actionElement(a, hooks))}</ActionPanel.Section> : null}
+      {host ? <ActionPanel.Section>{host}</ActionPanel.Section> : null}
     </ActionPanel>
   );
 }

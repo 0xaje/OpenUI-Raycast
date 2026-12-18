@@ -4,8 +4,7 @@
   "description": "OpenUI Lang rendered natively in Raycast, while it streams.",
   "license": "MIT",
   "workspaces": [
-    "packages/*",
-    "examples/*"
+    "packages/*"
   ],
   "scripts": {
     "build": "npm run build -w openui-raycast",

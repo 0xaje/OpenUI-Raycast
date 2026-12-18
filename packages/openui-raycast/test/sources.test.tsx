@@ -118,3 +118,14 @@ describe("followUpMessage", () => {
     expect(m).not.toContain("componentType");
   });
 });
+
+describe("tools in prompts", () => {
+  it("puts Monid tools in the local prompt and in the Cloud block's instructions", async () => {
+    const { MONID_TOOL_SPECS } = await import("../src/tools/monid");
+    const p = raycastPrompts(MONID_TOOL_SPECS);
+    expect(p.system).toContain("search_x_posts");
+    const [, ...rest] = p.cloudSystem.split("\n");
+    expect(rest.join("\n")).toContain("search_x_posts");
+    expect(rest.join("\n")).toContain('Query("search_x_posts"');
+  });
+});

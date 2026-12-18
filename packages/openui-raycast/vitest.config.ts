@@ -4,7 +4,11 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   resolve: {
     // Raycast components only render inside Raycast. Tests render a faithful stand-in to the DOM.
-    alias: { "@raycast/api": fileURLToPath(new URL("./test/raycast-mock.tsx", import.meta.url)) },
+    alias: {
+      "@raycast/api": fileURLToPath(new URL("./test/raycast-mock.tsx", import.meta.url)),
+      // The example extension imports the package by name; tests use the source.
+      "openui-raycast": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+    },
   },
   test: {
     environment: "jsdom",
