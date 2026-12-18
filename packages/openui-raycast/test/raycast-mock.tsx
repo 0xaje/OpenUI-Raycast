@@ -52,7 +52,7 @@ export function MockRaycast({ children }: { children: ReactNode }) {
 
 const names = [
   "Star", "Clock", "Globe", "Monitor", "Switch", "Calendar", "Person", "Document", "Link", "Bolt", "ArrowUp",
-  "Pencil", "Sidebar", "Upload", "Checkmark", "Dot", "MagnifyingGlass", "Info", "Warning", "Heart", "Tag",
+  "Pencil", "Sidebar", "Upload", "Checkmark", "Dot", "MagnifyingGlass", "Info", "Warning", "Heart", "Tag", "ArrowClockwise", "ArrowCounterClockwise", "Code", "Gear", "Stars", "LightBulb", "Play",
 ];
 export const Icon = Object.fromEntries(names.map((n) => [n, `icon:${n}`])) as Record<string, string>;
 export const Color = {
@@ -68,6 +68,11 @@ export const environment = {
   extensionName: "test",
   raycastVersion: "2.18.0",
   isDevelopment: true,
+  /** Raycast Pro features (Raycast AI): tests switch this off to check the no-Pro message. */
+  aiAccess: true,
+  canAccess(_api: unknown) {
+    return this.aiAccess;
+  },
 };
 
 // ─── Functions ───
@@ -79,11 +84,14 @@ export const Clipboard = {
 export const open = async (...a: unknown[]) => record("open", ...a);
 export const showHUD = async (...a: unknown[]) => record("showHUD", ...a);
 export const Toast = { Style: { Success: "success", Failure: "failure", Animated: "animated" } };
+/** The toast object is returned and recorded as one, so tests see later style/title changes. */
 export const showToast = async (...a: unknown[]) => {
-  record("showToast", ...a);
-  return { hide: async () => undefined };
+  const toast = Object.assign((a[0] ?? {}) as Record<string, unknown>, { hide: async () => undefined });
+  record("showToast", toast);
+  return toast;
 };
 export const getPreferenceValues = () => ({});
+export const openExtensionPreferences = async () => record("openExtensionPreferences");
 export const useNavigation = () => ({ push: (el: ReactElement) => mock.push(el), pop: () => mock.pop() });
 export const LocalStorage = {
   data: new Map<string, string>(),
@@ -97,7 +105,11 @@ export const LocalStorage = {
     this.data.delete(k);
   },
 };
-export const AI = { ask: () => Promise.reject(new Error("AI is not available in tests")), Model: {} };
+/** Like Raycast's AI.ask: a promise with .on("data"). Tests have no model, so it fails. */
+export const AI = {
+  ask: () => Object.assign(Promise.reject(new Error("AI is not available in tests")), { on: () => undefined }),
+  Model: {},
+};
 
 // ─── Helpers ───
 
@@ -113,9 +125,15 @@ function Box({ rc, props, children, attrs }: { rc: string; props: Props; childre
 
 // ─── Actions ───
 
+/** "cmd+1" for { macOS: { modifiers: ["cmd"], key: "1" }, Windows: … } (the macOS half). */
+const shortcutText = (s: any): string | undefined => {
+  const k = s?.macOS ?? s;
+  return k?.key ? [...(k.modifiers ?? []), k.key].join("+") : undefined;
+};
+
 function ActionImpl(p: Props) {
   return (
-    <button data-rc="Action" data-action-id={p.id} data-title={p.title} onClick={() => p.onAction?.()}>
+    <button data-rc="Action" data-action-id={p.id} data-title={p.title} data-shortcut={shortcutText(p.shortcut)} onClick={() => p.onAction?.()}>
       {p.title}
     </button>
   );
@@ -123,7 +141,7 @@ function ActionImpl(p: Props) {
 const builtIn = (rc: string, run: (p: Props) => void) =>
   function BuiltIn(p: Props) {
     return (
-      <button data-rc={rc} data-title={p.title} onClick={() => run(p)}>
+      <button data-rc={rc} data-title={p.title} data-shortcut={shortcutText(p.shortcut)} onClick={() => run(p)}>
         {p.title}
       </button>
     );

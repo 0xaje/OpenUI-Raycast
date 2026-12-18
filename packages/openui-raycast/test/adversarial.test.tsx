@@ -33,12 +33,20 @@ describe("untrusted model output", () => {
     expect(JSON.stringify(errors)).toContain("Hologram");
   });
 
-  it("a tool that throws leaves the screen up with the query's defaults", async () => {
-    const program = `root = List([s])\nq = Query("search_x_posts", {query: "x"}, {items: []})\ns = Section("Posts", @Each(q.items, "p", Item(p.text)))`;
-    const { container } = show(program, { tools: { search_x_posts: async () => Promise.reject(new Error("network down")) } });
-    await settle(6);
-    expect(container.querySelector('[data-rc="List"]')).not.toBeNull();
-    expect(container.querySelectorAll('[data-rc="List.Item"]')).toHaveLength(0);
+  it("a tool that throws hides the query's defaults, says why, and Try Again refetches", async () => {
+    const program = `root = List([s])\nq = Query("search_x_posts", {query: "x"}, {items: [{text: "PLACEHOLDER"}]})\ns = Section("Posts", @Each(q.items, "p", Item(p.text)))`;
+    let calls = 0;
+    const search_x_posts = async () => (++calls === 1 ? Promise.reject(new Error("network down")) : { items: [{ text: "Real post" }] });
+    const { container } = show(program, { tools: { search_x_posts } });
+    await settle(8);
+    // Spec 6: fallback values are not shown as current data.
+    expect(container.textContent).not.toContain("PLACEHOLDER");
+    expect(container.querySelector('[data-rc="Detail"] [data-rc="markdown"]')!.textContent).toContain("Live data didn't load");
+    expect(container.textContent).toContain("network down");
+    fireEvent.click(container.querySelector('[data-title="Try Again"]')!);
+    await settle(8);
+    expect(calls).toBe(2);
+    expect([...container.querySelectorAll('[data-rc="List.Item"]')].map((e) => e.getAttribute("data-title"))).toEqual(["Real post"]);
   });
 
   it("@OpenUrl with a non-http URL is never opened", async () => {

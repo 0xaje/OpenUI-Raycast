@@ -51,3 +51,14 @@ $topic = "raycast"
 posts = Query("search_x_posts", {query: $topic, maxItems: 10}, {items: []})
 results = Section("Latest on X", @Each(posts.items, "p", Item(p.text, "@" + p.author, [Note(p.likes + "", "Heart")], "Person", [Button("Open Post", @OpenUrl(p.url)), Button("Copy Text", @Copy(p.text))])))`,
 ];
+
+/**
+ * Edit mode for OpenUI Cloud (the Gateway), whose config block has no edit option. Local prompts use
+ * lang-core's own edit-mode section instead (PromptOptions.editMode).
+ */
+export const RAYCAST_EDIT_RULES = [
+  "Edit mode: the user wants to change the screen you wrote above, not get a new one.",
+  "Answer with only the statements that change or are new. Statements are merged by name: the same name replaces, a new name is added, and everything else stays as it is.",
+  "Reuse the existing statement names exactly. To remove something, write its parent again without it.",
+  "Never repeat unchanged statements and never write the whole program again. Most edits need 1 to 5 statements.",
+].join("\n");

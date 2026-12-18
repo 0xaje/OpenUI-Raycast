@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Icon, LaunchProps, List, LocalStorage } from "@raycast/api";
 import { useEffect, useState } from "react";
-import { Answer } from "./answer";
-import { sourceFromPrefs } from "./lib/config";
+import { Answer, ReopenedAnswer } from "./answer";
+import { loadAnswer, sourceFromPrefs, type SavedAnswer } from "./lib/config";
 
 const RECENT = "recent-questions";
 const IDEAS = [
@@ -32,8 +32,10 @@ async function remember(q: string) {
 function AskList() {
   const [text, setText] = useState("");
   const [recent, setRecent] = useState<string[]>([]);
+  const [last, setLast] = useState<SavedAnswer | null>(null);
   useEffect(() => {
     void LocalStorage.getItem<string>(RECENT).then((r) => setRecent(r ? JSON.parse(r) : []));
+    void loadAnswer().then(setLast);
   }, []);
   const { label } = sourceFromPrefs();
   const ask = (q: string) => (
@@ -47,6 +49,20 @@ function AskList() {
       {q ? (
         <List.Section title="Ask">
           <List.Item title={q} icon={Icon.Stars} accessories={[{ text: label }]} actions={ask(q)} />
+        </List.Section>
+      ) : null}
+      {!q && last ? (
+        <List.Section title="Last Answer">
+          <List.Item
+            title={firstLine(last.question)}
+            icon={Icon.ArrowCounterClockwise}
+            accessories={[{ text: last.sourceLabel }, { date: new Date(last.at) }]}
+            actions={
+              <ActionPanel>
+                <Action.Push title="Open Again" icon={Icon.ArrowCounterClockwise} target={<ReopenedAnswer saved={last} />} />
+              </ActionPanel>
+            }
+          />
         </List.Section>
       ) : null}
       {recent.length ? (
@@ -66,3 +82,5 @@ function AskList() {
     </List>
   );
 }
+
+const firstLine = (s: string) => s.replace(/\n[\s\S]*/, "").slice(0, 80);

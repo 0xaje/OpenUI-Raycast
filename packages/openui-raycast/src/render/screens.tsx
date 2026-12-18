@@ -1,7 +1,7 @@
 /** Screen model → @raycast/api elements. */
 import { parseStructuredRules, resolveStateField, validate } from "@openuidev/lang-core";
-import { Detail, Form, Grid, List } from "@raycast/api";
-import { useEffect, useState, useSyncExternalStore, type ReactElement } from "react";
+import { Action, ActionPanel, Detail, Form, Grid, Icon, List } from "@raycast/api";
+import { Component, useEffect, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
 import type {
   Accessory, DetailBody, DetailScreen, FieldSpec, FormScreen, GridScreen, ListScreen, MetaSpec, Screen,
 } from "../lower/types";
@@ -9,6 +9,7 @@ import { actionPanel, type ActionHooks } from "./actions";
 import { withCharts } from "./charts";
 import { color, icon } from "./icons";
 import type { Session, SessionSnapshot } from "./session";
+import { escapeMd } from "../lower/util";
 
 interface ViewProps<S extends Screen> {
   screen: S;
@@ -303,6 +304,17 @@ export function GridView({ screen, session, snapshot }: ViewProps<GridScreen>) {
 // ─── Dispatch ───
 
 export function ScreenView(props: ViewProps<Screen>): ReactElement {
+  const { screen, snapshot } = props;
+  // Spec 6: a failed query's fallback values must not be shown as if they were current data.
+  if (snapshot.tree.queryErrors.length && !snapshot.tree.isQueryLoading) return <QueryFailedView {...props} />;
+  return (
+    <ScreenBoundary session={props.session} screen={screen} resetKey={snapshot.lowered}>
+      <ScreenSwitch {...props} />
+    </ScreenBoundary>
+  );
+}
+
+function ScreenSwitch(props: ViewProps<Screen>): ReactElement {
   const { screen } = props;
   switch (screen.kind) {
     case "list":
@@ -313,6 +325,84 @@ export function ScreenView(props: ViewProps<Screen>): ReactElement {
       return <DetailView {...props} screen={screen} />;
     case "form":
       return <FormView {...props} screen={screen} />;
+  }
+}
+
+/** Some live data didn't load: say so, offer Try Again, and keep the host's actions. */
+export function QueryFailedView({ screen, session, snapshot }: ViewProps<Screen>) {
+  const errors = snapshot.tree.queryErrors;
+  const lines = errors.map((e) => `- **${escapeMd(e.toolName ?? e.statementId ?? "Query")}**: ${escapeMd(e.message)}`);
+  const markdown = [
+    "## Live data didn't load",
+    lines.join("\n"),
+    "The screen is hidden so its placeholder values aren't mistaken for real data.",
+  ].join("\n\n");
+  return (
+    <Detail
+      navigationTitle={screen.title}
+      markdown={markdown}
+      actions={
+        <ActionPanel>
+          <Action title="Try Again" icon={Icon.ArrowClockwise} onAction={session.retry} />
+          {session.hostActions ? <ActionPanel.Section>{session.hostActions}</ActionPanel.Section> : null}
+        </ActionPanel>
+      }
+    />
+  );
+}
+
+/**
+ * The safety net: if drawing a screen throws, show what happened instead of crashing the command,
+ * and report it to lang-core (onError, code "render-error"). Tries again when the answer changes.
+ */
+class ScreenBoundary extends Component<
+  { session: Session; screen: Screen; resetKey: unknown; children: ReactNode },
+  { error: unknown; key: unknown }
+> {
+  override state = { error: null as unknown, key: this.props.resetKey };
+
+  static getDerivedStateFromError(error: unknown) {
+    return { error };
+  }
+
+  static getDerivedStateFromProps(props: { resetKey: unknown }, state: { error: unknown; key: unknown }) {
+    return props.resetKey !== state.key ? { error: null, key: props.resetKey } : null;
+  }
+
+  override componentDidCatch(error: unknown) {
+    this.props.session.runtime?.setRenderError(this, { component: this.props.screen.source, error });
+  }
+
+  override componentDidUpdate(_: unknown, prev: { error: unknown }) {
+    if (prev.error && !this.state.error) this.props.session.runtime?.setRenderError(this, null);
+  }
+
+  override componentWillUnmount() {
+    this.props.session.runtime?.setRenderError(this, null);
+  }
+
+  override render() {
+    if (!this.state.error) return this.props.children;
+    const message = this.state.error instanceof Error ? this.state.error.message : String(this.state.error);
+    const host = this.props.session.hostActions;
+    return (
+      <Detail
+        navigationTitle={this.props.screen.title}
+        markdown={`## This screen couldn't be drawn\n\n${escapeMd(message)}\n\nThe rest of Raycast is fine. Try regenerating the answer.`}
+        actions={host ? <ActionPanel><Quiet>{host}</Quiet></ActionPanel> : undefined}
+      />
+    );
+  }
+}
+
+/** Renders nothing if its children throw (the host's actions, inside the safety net's own screen). */
+class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  override render() {
+    return this.state.failed ? null : this.props.children;
   }
 }
 

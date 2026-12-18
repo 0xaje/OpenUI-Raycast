@@ -6,7 +6,7 @@
  * keep filling in while the answer streams and update when state changes.
  */
 import type { ActionEvent } from "@openuidev/lang-core";
-import type { RendererTree, RendererView } from "@openuidev/lang-core/runtime";
+import type { RendererRuntime, RendererTree, RendererView } from "@openuidev/lang-core/runtime";
 import type { ReactElement } from "react";
 import type { Lowered, Screen } from "../lower/types";
 
@@ -34,6 +34,8 @@ export class Session {
   handlers: SessionHandlers;
   /** The host's own actions, added as the last section of every action panel. */
   hostActions: ReactElement | null = null;
+  /** lang-core's runtime for this answer (set by useOpenUI). */
+  runtime: RendererRuntime | null = null;
 
   constructor(handlers: SessionHandlers) {
     this.handlers = handlers;
@@ -60,6 +62,9 @@ export class Session {
     this.snapshot = next;
     for (const l of [...this.listeners]) l();
   }
+
+  /** Refetch the queries that failed (lang-core's retry). */
+  readonly retry = () => this.runtime?.retry();
 
   /** The live version of a pushed screen, by id (depth-first through push actions). */
   find(id: string): Screen | null {

@@ -1,7 +1,7 @@
 import { getPreferenceValues, LocalStorage } from "@raycast/api";
 import {
   createMonid, GATEWAY_FREE_MODEL, MONID_TOOL_SPECS, NEBIUS_DEFAULT_MODEL, nebius, openUIGateway, raycastAI,
-  type StreamSource,
+  type ChatMessage, type StreamSource,
 } from "openui-raycast";
 
 export interface Prefs {
@@ -54,6 +54,10 @@ export function monidFromPrefs(p: Prefs = prefs(), onCost?: (usd: number) => voi
 
 export interface SavedAnswer {
   question: string;
+  /** The conversation that produced it (older saves may not have it). */
+  messages?: ChatMessage[];
+  /** Written for the general components (Browse Examples) rather than the Raycast ones. */
+  standard?: boolean;
   sourceLabel: string;
   model: string;
   response: string;
@@ -62,6 +66,12 @@ export interface SavedAnswer {
   rule: string;
   unsupported: string[];
   errors: { code: string; message: string; statementId?: string }[];
+  /** Live data that failed to load. */
+  queryErrors?: { message: string; toolName?: string; statementId?: string }[];
+  /** Edit mode: the patch the model wrote (response is the merged program). */
+  patch?: string | null;
+  /** What the user typed or picked, restored when the answer is opened again. Never passwords. */
+  state?: Record<string, unknown>;
   monidCostUsd: number;
   monidCalls: number;
   at: string;

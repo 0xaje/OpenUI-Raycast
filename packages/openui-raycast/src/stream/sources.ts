@@ -4,7 +4,7 @@
  * Keys are passed in by the host (Raycast password preferences); they are only ever sent to the
  * provider's own endpoint, never logged and never included in error messages.
  */
-import { AI } from "@raycast/api";
+import { AI, environment } from "@raycast/api";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -148,6 +148,12 @@ export function nebius(options: { apiKey: string; model?: string; fetch?: typeof
 /** Raycast AI (needs Raycast Pro or the AI add-on). Raycast AI takes one prompt, so roles are written out. */
 export function raycastAI(options: { model?: AI.ModelSelector; creativity?: AI.Creativity } = {}): StreamSource {
   return async function* (request) {
+    if (!environment.canAccess(AI))
+      throw new SourceError(
+        "Raycast AI needs Raycast Pro or the AI add-on. Pick OpenUI Gateway (it has a free model) or Nebius as the model source in the extension preferences.",
+        403,
+        "no-raycast-ai",
+      );
     const convo = request.messages.map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content}`).join("\n\n");
     const prompt = `${request.system}\n\n${convo}\n\nAssistant (OpenUI Lang only):`;
     const queue: string[] = [];

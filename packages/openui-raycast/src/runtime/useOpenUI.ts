@@ -73,7 +73,7 @@ export function useOpenUI(options: UseOpenUIOptions): UseOpenUIResult {
   );
   session.hostActions = options.hostActions ?? null;
 
-  const { view, tree } = useOpenUIRuntime({
+  const { view, tree, runtime } = useOpenUIRuntime({
     ...options,
     library,
     onAction: (event) => {
@@ -86,6 +86,8 @@ export function useOpenUI(options: UseOpenUIOptions): UseOpenUIResult {
       latest.current.onError?.(errors);
     },
   });
+
+  session.runtime = runtime;
 
   const lowered: Lowered = useMemo(() => lower(tree.root), [tree.root]);
   const isLoading = options.isStreaming || !!options.isWaiting || tree.isQueryLoading;

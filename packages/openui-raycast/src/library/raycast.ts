@@ -299,9 +299,10 @@ export const raycastLibrary = createLibrary({
 });
 
 /** The system prompt for raycastLibrary: lang-core's generator plus Raycast-specific rules and examples. */
-export function raycastPrompt(options: { tools?: PromptOptions["tools"] } = {}): string {
+export function raycastPrompt(options: { tools?: PromptOptions["tools"]; editMode?: boolean } = {}): string {
   const hasTools = !!options.tools?.length;
   return raycastLibrary.prompt({
+    ...(options.editMode ? { editMode: true } : {}),
     preamble: RAYCAST_PREAMBLE,
     additionalRules: RAYCAST_RULES,
     examples: RAYCAST_EXAMPLES,
