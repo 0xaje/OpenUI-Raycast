@@ -210,10 +210,13 @@ function pushTarget(el: ElementNode, owner: string, ctx: LowerCtx): ActionSpec[]
   return [{ kind: "push", id: `${owner}.open`, title: screen.kind === "form" ? "Open Form" : "Show Details", icon: screen.kind === "form" ? "Pencil" : "Sidebar", screen }];
 }
 
-function lowerItem(el: ElementNode, fallbackId: string, ctx: LowerCtx): ListItem {
+function lowerItem(el: ElementNode, fallbackId: string, ctx: LowerCtx, panel = false): ListItem {
   const id = idOf(el, fallbackId);
   const p = el.props;
-  const detailEl = els(p.detail)[0];
+  // Models often write Item(..., actions, someDetail, ["keywords"]), so the Detail lands in `screen`
+  // (seen live from Nebius, 19 Dec 2026). When the List asked for a side panel, that Detail doubles as it.
+  const screenEl = els(p.screen)[0];
+  const detailEl = els(p.detail)[0] ?? (panel && screenEl?.typeName === "Detail" ? screenEl : undefined);
   return {
     id,
     title: text(p.title) || " ",
@@ -239,6 +242,7 @@ function dropdown(v: unknown, owner: string): FieldSpec | undefined {
 
 export function lowerList(el: ElementNode, ctx: LowerCtx): ListScreen {
   const id = idOf(el, "list");
+  const panel = el.props.showDetail === true;
   const sections: ListSection[] = [];
   let loose: ListSection | null = null;
   for (const [i, c] of els(el.props.children).entries()) {
@@ -249,12 +253,12 @@ export function lowerList(el: ElementNode, ctx: LowerCtx): ListScreen {
         id: sid,
         title: str(c.props.title),
         subtitle: str(c.props.subtitle),
-        items: els(c.props.items).map((it, j) => lowerItem(it, `${sid}.item${j}`, ctx)),
+        items: els(c.props.items).map((it, j) => lowerItem(it, `${sid}.item${j}`, ctx, panel)),
       });
     } else if (c.typeName === "Item") {
       // Consecutive loose items share one untitled section, so order is kept exactly.
       if (!loose) sections.push((loose = { id: `${id}.loose${i}`, items: [] }));
-      loose.items.push(lowerItem(c, `${id}.item${i}`, ctx));
+      loose.items.push(lowerItem(c, `${id}.item${i}`, ctx, panel));
     } else {
       ctx.unsupported.add(c.typeName);
     }
@@ -266,7 +270,7 @@ export function lowerList(el: ElementNode, ctx: LowerCtx): ListScreen {
     sections,
     placeholder: str(el.props.placeholder),
     dropdown: dropdown(el.props.dropdown, id),
-    showDetail: el.props.showDetail === true || sections.some((s) => s.items.some((it) => it.detail)),
+    showDetail: panel || sections.some((s) => s.items.some((it) => it.detail)),
     empty: empty(el.props.empty),
     actions: buttons(el.props.actions, id),
   };

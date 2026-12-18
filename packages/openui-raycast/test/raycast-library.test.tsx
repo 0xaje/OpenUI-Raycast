@@ -184,3 +184,23 @@ describe("the prompt's example names", () => {
     expect(cloudSystem).toContain(rule!);
   });
 });
+
+describe("an Item whose Detail sits in the screen slot", () => {
+  // Seen live (Nebius, 19 Dec 2026): Item(title, subtitle, tags, icon, actions, airDetail, ["apple", "m4"]).
+  const PROGRAM = `root = List([s], "Filter laptops", null, true)
+s = Section("Best overall", [air])
+air = Item("MacBook Air 13 M4", "Apple M4", [Tag("€1,199", "green")], "Monitor", [], airDetail, ["apple", "m4"])
+airDetail = Detail([Heading("MacBook Air 13 M4"), Markdown("The safest pick.")], [Label("Price", "€1,199")])`;
+
+  it("shows that Detail in the side panel when the List asks for one", async () => {
+    const { container } = render(
+      <MockRaycast>
+        <OpenUIView response={PROGRAM} isStreaming={false} />
+      </MockRaycast>,
+    );
+    await act(async () => void (await new Promise((r) => setTimeout(r, 50))));
+    expect(container.querySelector('[data-rc="List"]')!.getAttribute("data-detail")).not.toBeNull();
+    expect(container.querySelector('[data-rc="List.Item.Detail"]')?.textContent).toContain("The safest pick.");
+  });
+});
+

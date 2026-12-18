@@ -31,7 +31,7 @@ never assumed.
    script, adversarial tests: ✅ built and tested; live runs need keys.
 3. **Finish everything that needs no keys.** Failed live data, safety net, edit mode, remembered values, action
    status, shortcuts, Inspect Answer, package and example READMEs, changelogs, architecture diagram, demo script
-   and submission drafts: ✅ built and tested (324 tests).
+   and submission drafts: ✅ built and tested (325 tests).
    Checked by hand in Raycast for Windows with the samples (18 Dec 2026): every sample streams, the action
    menu, shortcuts, details, Show Source, typing during a stream, charts, the missing-key messages and Inspect
    Answer work. Seven faults found there and fixed (see A16).
