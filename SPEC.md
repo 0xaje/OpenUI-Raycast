@@ -103,7 +103,7 @@ model source ─▶ text chunks ─▶ lang-core renderer runtime ─▶ evaluat
 | `runtime/` | `useOpenUI()` React hook around lang-core's `createRendererRuntime` (state, queries, mutations, action plans, errors): render → mount/commit, subscribe → re-render, unmount. | no |
 | `render/` | Screen model → `@raycast/api` components. Field components bind through `resolveStateField`; actions call `triggerAction`; Raycast-native actions (copy, paste, open) run locally. | no |
 | `stream/` | Model sources returning `AsyncIterable<string>`: `raycastAI()`, `openAICompatible()`, `openUIGateway()`, `nebius()`, `replay()`. Throttled accumulation (≤10 renders/s), abort on unmount. | mostly |
-| `tools/` | `ToolProvider`s: `monidTools()` (discover / inspect / run with `maxCost`, idempotency keys, caching) and plain function maps. | no |
+| `tools/` | `ToolProvider`s: `createMonid()` (discover / inspect / run; every run priced with inspect first and refused above the user's limit; async runs polled) and plain function maps. | no |
 | `components/` | `<OpenUIView>`: wires source → runtime → lower → render, conversation turns, errors, retry. | no |
 
 **Key rule set (lowering).** Deterministic and documented in `docs/lowering.md`; each row has a snapshot test.
@@ -140,15 +140,16 @@ Raycast `LocalStorage` / `Cache` (local to the user's machine). Recordings are J
 | OpenUI Gateway | `POST https://api.thesys.dev/v1/chat/completions`, `stream: true`; system prompt from `generateSystemPrompt({ cloud: true, library })` so Gateway corrects output against our library while it streams | `THESYS_API_KEY` (Raycast password preference) | default for non-Pro users; free model `google/gemini-4-hydrogen-free` (about 100 calls/day, 3,000/month) |
 | Nebius Token Factory | `https://api.tokenfactory.nebius.com/v1`, OpenAI-compatible, streaming | `NEBIUS_API_KEY` | open models; default `deepseek-ai/DeepSeek-V4.1-Flash-1017` |
 | Any OpenAI-compatible | user-set base URL + model | user key | flexibility |
-| Monid | `POST https://api.monid.ai/v1/discover/endpoints`, `/v1/inspect`, `/v1/run` (Bearer), `maxCost`, `idempotency-key` | `MONID_API_KEY` | live data behind `Query()` / `Mutation()` |
+| Monid | `POST https://api.monid.ai/v1/discover`, `/v1/inspect`, `/v1/run`, `GET /v1/runs/:id` (Bearer). No server-side cost cap, so the client prices each run first (docs.monid.ai, 18 Dec 2026) | `MONID_API_KEY` | live data behind `Query()` / `Mutation()` |
 
 ## 7. Security and privacy
 
 - Keys are Raycast `password` preferences: stored by Raycast, never in the repo, never logged, never in screenshots.
   `.env.example` exists only for tests and holds placeholders.
-- The model can't trigger side effects alone. `Mutation()` and Monid `run` happen only after an explicit user
-  action (a button or submit). Queries are read-only tools; each Monid call is capped with `maxCost` (default
-  $0.002), cached, and given an idempotency key so retries are never billed twice.
+- The model can't trigger side effects alone. `Mutation()` runs only after an explicit user action (a button or
+  submit). `Query()` runs when the answer has finished streaming, with read-only tools only. Monid has no
+  server-side cost cap, so every run is priced with `/v1/inspect` first and refused above the user's per-call
+  limit (preference, default $0.05). Costs are shown in Inspect Answer.
 - URLs from `@OpenUrl` are opened only for `http(s)`; anything else is refused with a toast.
 - Untrusted model output is data: unknown components and invalid props fall back to labelled blocks; parse errors
   become a toast, never a crash. Markdown from the model is escaped where it is used as plain text.
@@ -165,7 +166,7 @@ Raycast `LocalStorage` / `Cache` (local to the user's machine). Recordings are J
 | A5 | Typed values survive streaming | Renderer test + live check in Raycast (probe 2 passed) |
 | A6 | Selection never jumps | Renderer test + live check (probe 1 passed) |
 | A7 | Every model source streams | Adapter tests on recorded SSE; live runs for Raycast AI and the user's keys |
-| A8 | Monid powers real data | Live Query in the demo; unit tests for envelope, errors (402, 429, MAX_COST_EXCEEDED, BLOCKED) |
+| A8 | Monid powers real data | Live Query in the demo; unit tests for discover, price check, async polling and errors (401, 402) |
 | A9 | Errors never crash the screen | Adversarial tests: malformed program, unknown component, tool failure, network drop mid-stream, bad URL |
 | A10 | Others can install and run it | Clean clone → `npm install` → `npm run dev` in `examples/ui-answers`, following the README only |
 | A11 | Looks right in both themes | Screenshots in Raycast light and dark |

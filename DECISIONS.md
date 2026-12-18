@@ -49,7 +49,9 @@ plain `fetch` + SSE, with no SDK dependency.
 
 ### D10. Monid behind Query/Mutation, never on its own
 Monid tools are exposed as an OpenUI `ToolProvider`, so the model reaches live data only through `Query()` (read)
-and `Mutation()` (after a user action). Every run is capped with `maxCost`, cached and idempotent.
+and `Mutation()` (after a user action). Monid's API has no cost cap or idempotency key (docs.monid.ai, read 18 Dec
+2026; earlier notes said otherwise and were wrong), so every run is priced with `/v1/inspect` first and refused
+above the user's per-call limit.
 
 ### D11. No hosted web app, no analytics
 Raycast is the product surface. The Store forbids external analytics and we don't need them. The README is the

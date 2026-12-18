@@ -64,4 +64,7 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Target: 58/58 and 1
 - lang-core's postinstall sends pseudonymous install telemetry unless `OPENUI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1`.
   npm 11 blocks install scripts by default. Our README will say so.
 - All keys live in Raycast preferences (`password` type), never in the repo.
-- Monid `run` calls are billed per call: the example caps cost, needs an explicit user action for Mutations, and caches results.
+- Monid `run` calls are billed per call from the user's wallet. The client prices each run with `/v1/inspect` and
+  refuses it above the user's limit; Mutations need an explicit user action; Queries run only after streaming ends.
+- lang-core also has runtime telemetry for prompt generation and parsing. Checked in the published 1.3.1 code: it
+  is opt-in only (`OPENUI_RUNTIME_TELEMETRY_ENABLED=1`), which the extension never sets, so nothing is sent.
