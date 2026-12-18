@@ -107,7 +107,19 @@ function toolInstructions(tools: NonNullable<PromptOptions["tools"]>): string {
 }
 
 export function useOpenUIStream(options: UseOpenUIStreamOptions): StreamState & { restart: () => void; stop: () => void } {
-  const [state, setState] = useState<StreamState>({ response: null, patch: null, isStreaming: false, isWaiting: false, error: null, timing: {} });
+  // The first frame already looks like the run that is about to start: an edit keeps the screen it
+  // edits, and a new answer is waiting. (Starting empty flashed "Nothing to show" for a moment.)
+  const [state, setState] = useState<StreamState>(() => {
+    const starting = options.enabled !== false;
+    return {
+      response: starting && options.edit ? options.edit.base : null,
+      patch: null,
+      isStreaming: starting,
+      isWaiting: starting && !options.edit,
+      error: null,
+      timing: {},
+    };
+  });
   const [run, setRun] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
   const latest = useRef(options);

@@ -253,3 +253,22 @@ describe("grid colour tiles", () => {
   });
 });
 
+describe("the first frame of a run", () => {
+  it("an edit shows the screen it edits from its very first render, and a new answer starts as waiting", () => {
+    const base = `root = List([s])\ns = Section("Picks", [Item("Air 13")])`;
+    const seen: StreamState[] = [];
+    function Probe({ edit }: { edit?: { base: string } }) {
+      const s = useOpenUIStream({ source: replay("", { chunkSize: 5, intervalMs: 50 }), messages: [{ role: "user", content: "x" }], edit });
+      seen.push(s);
+      return null;
+    }
+    render(<Probe edit={{ base }} />);
+    expect(seen[0].response).toBe(base);
+    expect(seen[0].isStreaming).toBe(true);
+    seen.length = 0;
+    render(<Probe />);
+    expect(seen[0].response).toBeNull();
+    expect(seen[0].isWaiting).toBe(true);
+  });
+});
+
