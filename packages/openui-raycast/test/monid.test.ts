@@ -47,6 +47,18 @@ describe("Monid tools", () => {
     expect(costs).toHaveLength(1);
   });
 
+  it("search_x_posts: a provider failure throws, so the screen shows it failed (not an empty list)", async () => {
+    const { fetch } = fakeMonid({
+      "POST /v1/inspect": () => ({ status: 200, json: { price: tweetPrice } }),
+      "POST /v1/run": () => ({
+        status: 200,
+        json: { status: "COMPLETED", output: null, providerResponse: { httpStatus: 429, error: { message: "Too many requests" } }, billing: { actualCost: { value: 0 } } },
+      }),
+    });
+    const monid = createMonid({ apiKey: "k", fetch });
+    await expect(monid.tools.search_x_posts({ query: "raycast" })).rejects.toThrow("X search failed (the scraper answered 429): Too many requests");
+  });
+
   it("polls an async (202) run until it completes", async () => {
     const { fetch, log } = fakeMonid({
       "POST /v1/inspect": () => ({ status: 200, json: { price: tweetPrice } }),

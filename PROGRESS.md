@@ -18,14 +18,22 @@ never assumed.
 | A9 | Errors never crash the screen | ✅ verified | `test/adversarial.test.tsx`: garbage, unknown component, failing tool, stream drop, bad URL, deep nesting, markdown injection |
 | A10 | Others can install and run it | ✅ verified | Fresh clone, README steps only: install, build, `ray build` of the example and all 295 tests pass. The example also loads with `ray develop` |
 | A11 | Looks right in both themes | ⏳ to do | Screenshots in Raycast light and dark |
+| A12 | Failed live data is shown as failed | ✅ verified | Placeholder values hidden, reason shown, Try Again refetches (`test/adversarial.test.tsx`); a failed X search throws instead of returning an empty list (`test/monid.test.ts`) |
+| A13 | Edit mode | ✅ test | Patches merged with `mergeStatements`; only whole statements while streaming; the screen never goes blank (`test/features.test.tsx`, `test/example-answer.test.tsx`). Live run needs a key |
+| A14 | Typed values survive reopening | ✅ test | `initialState` restores fields; passwords never saved (`test/features.test.tsx`) |
+| A15 | A broken screen never crashes the command | ✅ test | Safety net shows a message and reports `render-error`; Raycast AI without Pro asks for another source (`test/features.test.tsx`) |
 
 ## Milestones
 
 1. **One complete journey.** Package core, conformance harness and the example extension: ✅ built and tested.
-   The live check of UI Answers in Raycast is the next step.
 2. **Sponsors and depth.** Nebius, Gateway, OpenAI-compatible, Monid tools, Inspect Answer, charts, coverage
    script, adversarial tests: ✅ built and tested; live runs need keys.
-3. **Launch.** README GIFs, npm publish, demo video, submission: ⏳ not started (each needs the owner's approval).
+3. **Finish everything that needs no keys.** Failed live data, safety net, edit mode, remembered values, action
+   status, shortcuts, Inspect Answer, package and example READMEs, changelogs, architecture diagram, demo script
+   and submission drafts: ✅ built and tested (309 tests).
+4. **Live testing with keys, then recording.** ⏳ next: Raycast AI, OpenUI Gateway, Nebius and Monid live, both
+   themes, then the demo clips (`docs/submission/demo-script.md`).
+5. **Launch.** npm publish, public repo, video upload, posts, submission: ⏳ each needs the owner's approval.
 
 ## Needed from the owner
 

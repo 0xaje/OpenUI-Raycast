@@ -21,7 +21,7 @@ From a real test run (`npm run coverage:spec`), against the official OpenUI Lang
 | Level 2, interactions typed and clicked through the Raycast renderer | **12/12** |
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
-All 295 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
+All 309 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT).
 
@@ -44,18 +44,25 @@ export default function Command() {
   and `replay(text)`.
 - **Live data.** `createMonid({ apiKey })` gives `Query()` and `Mutation()` tools backed by
   [Monid](https://monid.ai). Every run is priced first and refused above your limit.
+- **Edit mode.** Say what to change, and the model sends only the statements that change. They are merged into
+  the screen with lang-core's `mergeStatements`, so it updates in place.
+- **Honest failures.** If live data fails, the screen says why and offers Try Again; placeholder values are never
+  shown as real data. A screen that throws shows a message instead of crashing the command.
 - **Lower level.** `useOpenUI()` returns the live Screen model and session; `lower()` is the pure compiler from an
-  OpenUI tree to a Screen.
+  OpenUI tree to a Screen. See [docs/architecture.md](docs/architecture.md) for how the pieces fit, and the
+  [package README](packages/openui-raycast/README.md) for the full API.
 
 ## Try the example extension
 
 `examples/ui-answers` is a complete Raycast extension, **UI Answers**, with three commands: *Ask with UI*,
 *Browse Examples* (samples written by hand, replayed at model speed, no key needed) and *Inspect Answer* (source,
-timing, errors and Monid cost of the last answer).
+timing, errors, edits and Monid cost of the last answer). Every answer can be edited (⌘E), regenerated, opened
+again with what you typed, or shown as source (⌘U).
 
 Needs Node 22.22.2 or newer and Raycast (macOS or Windows).
 
 ```sh
+export OPENUI_TELEMETRY_DISABLED=1   # optional: lang-core's install script sends anonymous install stats otherwise
 npm install
 npm run build
 cd examples/ui-answers
@@ -69,9 +76,9 @@ Raycast Pro; the OpenUI Gateway, Nebius and Monid need keys from their own sites
 
 ## Status
 
-Working now and covered by tests: the renderer, both libraries, all model sources, Monid tools and the example
-extension (it builds with Raycast's CLI and loads in Raycast for Windows). Not yet done: live answers with real
-keys, screenshots in both themes, and npm release. See [PROGRESS.md](PROGRESS.md).
+Working now and covered by tests: the renderer, both libraries, all model sources, Monid tools, edit mode and the
+example extension (it builds with Raycast's CLI and loads in Raycast for Windows). Not yet done: live answers with
+real keys, screenshots in both themes, and npm release. See [PROGRESS.md](PROGRESS.md).
 
 ## Thanks
 

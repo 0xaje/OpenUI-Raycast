@@ -12,17 +12,17 @@ Status key: ✅ done · 🔨 to build · 🔑 needs the user (account/key) · �
 | Free; 18 or older; solo or team; online from anywhere; old projects welcome | ✅ |
 | Join the buildathon (name + email or Google) | 🔑 user registers on burnthechat.com |
 | Renderer: a stack OpenUI does not render in yet; anything on openui.com/integrations is taken | ✅ Raycast is not among the 21 listed renderers; leaderboard search "raycast" returns nothing (18 Dec) |
-| "OpenUI has to do real work in your build" | ✅ lang-core parses, evaluates and generates the prompt; 🔨 its renderer runtime drives state/actions |
+| "OpenUI has to do real work in your build" | ✅ lang-core parses, evaluates, generates the prompt, drives state, queries, mutations and actions (`createRendererRuntime`), and merges edits (`mergeStatements`) |
 | AI coding tools and open-source code are fine | ✅ |
 
 ## 2. What the Renderer track must deliver
 
 | Requirement | Status |
 |---|---|
-| Reads OpenUI Lang and draws **native** UI in the stack | 🔨 proven in probe 5 (List); full renderer to build |
-| Renders **while the answer streams**, not only at the end | 🔨 proven in probes 1, 2, 5 |
-| Others can **install it and run your example**; **install steps** included | 🔨 npm package + example extension + README |
-| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | 🔨 |
+| Reads OpenUI Lang and draws **native** UI in the stack | ✅ List, Grid, Detail, Form, action panels, pushed screens |
+| Renders **while the answer streams**, not only at the end | ✅ 58/58 programs streamed in chunks end on the one-shot screen; probes 1, 2, 5 in Raycast |
+| Others can **install it and run your example**; **install steps** included | ✅ fresh clone following only the README installs, builds and passes every test |
+| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | ✅ 59/59 · 12/12 · 58/58, 309 tests; ⏳ live check in Raycast |
 
 Spec coverage is measured against the language, so the official suite is the yardstick:
 **58 Level-1 program cases** across 8 areas (actions, editing, entry, errors, evaluation, grammar, state, streaming)
@@ -41,13 +41,13 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Target: 58/58 and 1
 | Technology | Role in the rules | Our use | Installed? |
 |---|---|---|---|
 | **OpenUI `@openuidev/lang-core` 1.3.1** | Mandatory | Parser, streaming parser, evaluator, `library.prompt()`, `createRendererRuntime` (state, queries, mutations, actions) | ✅ installed (probe) |
-| **OpenUI Lang 1.0 conformance fixtures** | The spec | Conformance harness (Level 1 + Level 2) | ✅ cloned for reading; 🔨 vendor into tests |
-| **OpenUI Gateway** (`https://api.thesys.dev/v1`, OpenAI-compatible, `THESYS_API_KEY`) | Organiser's own inference; free model `google/gemini-4-hydrogen-free`, free plan 3,000 calls/month; `cloud: true` prompts are **validated and corrected against the library while streaming** | 🔨 default model path for users without Raycast Pro | 🔑 user creates key (`npx @openuidev/cli@latest generate-api-key` or console.thesys.dev) |
+| **OpenUI Lang 1.0 conformance fixtures** | The spec | Conformance harness (Level 1 + Level 2) | ✅ vendored unchanged in `test/fixtures/1.0` |
+| **OpenUI Gateway** (`https://api.thesys.dev/v1`, OpenAI-compatible, `THESYS_API_KEY`) | Organiser's own inference; free model `google/gemini-4-hydrogen-free`, free plan 3,000 calls/month; `cloud: true` prompts are **validated and corrected against the library while streaming** | ✅ `openUIGateway()` source with the cloud prompt; ⏳ live run | 🔑 user creates key (`npx @openuidev/cli@latest generate-api-key` or console.thesys.dev) |
 | **OpenUI agent skill** (`npx skills add thesysdev/skills`) | Recommended on "Get started" | Reference for us while building (already read from the repo) | ❌ not installed (optional) |
 | **Raycast** `@raycast/api` 2.18.0 + Raycast for Windows 2.18 | The platform | Native UI target | ✅ both installed and verified |
 | **Raycast AI** (`AI.ask`) | Platform | Zero-key model for Pro users | ✅ verified streaming (Pro trial) |
-| **Monid** (tool layer: 4,500+ tools, REST `https://api.monid.ai`, MCP `https://mcp.monid.ai/v1`, `MONID_API_KEY`) | **$1,500 Best Use of Monid** bonus, any track; $10 credits for new accounts | 🔨 `Query()`/`Mutation()` tool provider backed by Monid, so a generated screen can show live data | ❌ not installed; 🔑 user creates account + key, claims $10 |
-| **Nebius Token Factory** (`NEBIUS_API_KEY`, model `deepseek-ai/DeepSeek-V4.1-Flash-1017`) | Credits partner: $50 to every participant + up to $50 via AI Builder Program | 🔨 OpenAI-compatible adapter as a second open-model option | ❌ (no package needed); 🔑 user claims credits + key; base URL to verify |
+| **Monid** (tool layer: 4,500+ tools, REST `https://api.monid.ai`, MCP `https://mcp.monid.ai/v1`, `MONID_API_KEY`) | **$1,500 Best Use of Monid** bonus, any track; $10 credits for new accounts | ✅ `createMonid()` tools (`search_x_posts`, `monid_discover`, `monid_run`), priced first; ⏳ live run | ❌ not installed; 🔑 user creates account + key, claims $10 |
+| **Nebius Token Factory** (`NEBIUS_API_KEY`, model `deepseek-ai/DeepSeek-V4.1-Flash-1017`) | Credits partner: $50 to every participant + up to $50 via AI Builder Program | ✅ `nebius()` source; ⏳ live run | no package needed; 🔑 user claims credits + key |
 | `@raycast/utils` 2.3.3 | Platform helper | Not needed yet | ❌ add only if used |
 
 ## 5. Tools on this machine

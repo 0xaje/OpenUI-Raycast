@@ -152,6 +152,8 @@ export function createMonid(options: MonidOptions) {
         searchTerms: [String(a.query ?? "")],
         maxItems: Math.min(20, Math.max(1, Number(a.maxItems ?? 10))),
       });
+      // A provider failure is a failed query (shown as such), never an empty list of posts.
+      if (!r.ok) throw new MonidError(`X search failed${r.httpStatus ? ` (the scraper answered ${r.httpStatus})` : ""}${r.error ? `: ${r.error}` : "."}`, r.httpStatus ?? 502);
       return { ...r, items: asItems(r.output).map(tweet) };
     },
   };
