@@ -107,18 +107,12 @@ function toolInstructions(tools: NonNullable<PromptOptions["tools"]>): string {
 }
 
 export function useOpenUIStream(options: UseOpenUIStreamOptions): StreamState & { restart: () => void; stop: () => void } {
-  // The first frame already looks like the run that is about to start: an edit keeps the screen it
-  // edits, and a new answer is waiting. (Starting empty flashed "Nothing to show" for a moment.)
+  // An edit keeps the screen it edits from the very first frame (starting empty flashed "Nothing to
+  // show"). A new answer starts idle on purpose: Raycast for Windows draws a List that is loading from
+  // its first render blank, without its "Building the answer…" empty view (seen live, 19 Dec 2026).
   const [state, setState] = useState<StreamState>(() => {
-    const starting = options.enabled !== false;
-    return {
-      response: starting && options.edit ? options.edit.base : null,
-      patch: null,
-      isStreaming: starting,
-      isWaiting: starting && !options.edit,
-      error: null,
-      timing: {},
-    };
+    const editing = options.enabled !== false && !!options.edit;
+    return { response: editing ? options.edit!.base : null, patch: null, isStreaming: editing, isWaiting: false, error: null, timing: {} };
   });
   const [run, setRun] = useState(0);
   const abortRef = useRef<AbortController | null>(null);

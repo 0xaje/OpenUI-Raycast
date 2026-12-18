@@ -254,7 +254,7 @@ describe("grid colour tiles", () => {
 });
 
 describe("the first frame of a run", () => {
-  it("an edit shows the screen it edits from its very first render, and a new answer starts as waiting", () => {
+  it("an edit shows the screen it edits from its very first render, and a new answer starts idle", () => {
     const base = `root = List([s])\ns = Section("Picks", [Item("Air 13")])`;
     const seen: StreamState[] = [];
     function Probe({ edit }: { edit?: { base: string } }) {
@@ -268,7 +268,8 @@ describe("the first frame of a run", () => {
     seen.length = 0;
     render(<Probe />);
     expect(seen[0].response).toBeNull();
-    expect(seen[0].isWaiting).toBe(true);
+    expect(seen[0].isStreaming).toBe(false);
+    expect(seen.at(-1)!.isWaiting).toBe(true);
   });
 });
 
