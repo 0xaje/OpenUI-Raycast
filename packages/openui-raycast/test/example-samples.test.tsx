@@ -30,3 +30,18 @@ describe("Browse Examples samples", () => {
     });
   }
 });
+
+describe("a table with a heading", () => {
+  it("keeps its column names on screen, next to the heading", async () => {
+    const dashboard = SAMPLES.find((x) => x.standard)!;
+    const { container } = render(
+      <MockRaycast>
+        <OpenUIView response={dashboard.program} isStreaming={false} library={standardLibrary} />
+      </MockRaycast>,
+    );
+    await act(async () => void (await new Promise((r) => setTimeout(r, 120))));
+    const section = container.querySelector('[data-rc="List.Section"][data-title="Q4 revenue"]')!;
+    expect(section.getAttribute("data-subtitle")).toBe("Plan · Customers · Revenue (€k)");
+  });
+});
+

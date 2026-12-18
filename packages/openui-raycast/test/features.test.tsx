@@ -4,10 +4,10 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { OpenUIView } from "../src/components/OpenUIView";
 import { raycastLibrary } from "../src/library/raycast";
-import { CHART_THEMES, chartFile, chartSvg } from "../src/render/charts";
+import { CHART_THEMES, chartFile, chartSvg, colorTileFile } from "../src/render/charts";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { RAYCAST_EDIT_RULES } from "../src/library/prompt";
+import { RAYCAST_EDIT_RULES, RAYCAST_EXAMPLES } from "../src/library/prompt";
 import { persistableState } from "../src/runtime/persist";
 import { raycastAI, replay, SourceError } from "../src/stream/sources";
 import { applyEdit, completeStatements, editMessage, raycastPrompts, useOpenUIStream, type StreamState } from "../src/stream/useOpenUIStream";
@@ -211,3 +211,45 @@ describe("charts", () => {
     expect(readFileSync(fileURLToPath(url), "utf8")).toContain("<svg");
   });
 });
+
+describe("streamed forms in Raycast", () => {
+  it("a dropdown keeps the answer's default although Raycast reports the first option when it appears", async () => {
+    const meeting = RAYCAST_EXAMPLES.find((e) => e.includes('Dropdown("length"'))!;
+    function Probe() {
+      // A small delay between pieces, like a model, so every half-arrived state is drawn.
+      const s = useOpenUIStream({ source: replay(meeting, { chunkSize: 3, intervalMs: 2 }), messages: [{ role: "user", content: "meeting" }], flushMs: 1 });
+      return <OpenUIView response={s.response} isStreaming={s.isStreaming} />;
+    }
+    const { container } = render(
+      <MockRaycast>
+        <Probe />
+      </MockRaycast>,
+    );
+    await act(async () => void (await new Promise((r) => setTimeout(r, 2500))));
+    await settle();
+    expect((container.querySelector('[data-field-id="length"] select') as HTMLSelectElement).value).toBe("30");
+  });
+});
+
+describe("grid colour tiles", () => {
+  it("a colour is drawn as an image of the grid's shape, so it fills the whole cell", () => {
+    const url = colorTileFile("#FF5A1F", "4/3", environment.supportPath)!;
+    const svg = readFileSync(fileURLToPath(url), "utf8");
+    expect(svg).toContain('width="480" height="360"');
+    expect(svg).toContain('fill="#FF5A1F"');
+  });
+  it("anything but a #hex colour is refused, so nothing can be written into the image", () => {
+    expect(colorTileFile('red"/><script>', "1", environment.supportPath)).toBeNull();
+  });
+  it("the Plan a Trip tiles render with image content", async () => {
+    const program = `root = Grid([Tile("#FF5A1F", "Day 1", "Alfama")], 3, "4/3")`;
+    const { container } = render(
+      <MockRaycast>
+        <OpenUIView response={program} isStreaming={false} />
+      </MockRaycast>,
+    );
+    await settle();
+    expect(container.querySelector('[data-rc="Grid.Item"] [data-rc="content"]')!.textContent).toMatch(/"source":"file:.*tile-.*\.svg"/);
+  });
+});
+

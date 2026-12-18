@@ -1,9 +1,9 @@
 /** UI Answers' Answer screen: follow-ups and edits ask the model, never the replayed sample. */
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { Answer } from "../../../examples/ui-answers/src/answer";
-import { sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
-import { replay } from "../src/stream/sources";
+import { Answer, needsSettings } from "../../../examples/ui-answers/src/answer";
+import { missingMonidTools, NO_MONID_KEY, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
+import { replay, SourceError } from "../src/stream/sources";
 import { MockRaycast, mock } from "./raycast-mock";
 
 beforeAll(() => void ((globalThis as any).IS_REACT_ACT_ENVIRONMENT = true));
@@ -76,3 +76,26 @@ describe("UI Answers", () => {
     await expect(run()).rejects.toThrow("OpenUI Gateway needs an API key. Add it in the extension preferences.");
   });
 });
+
+describe("keys that are missing", () => {
+  it("a missing or refused key sends you to the preferences first", () => {
+    expect(needsSettings(new SourceError("x", 401, "missing-key"))).toBe(true);
+    expect(needsSettings(new SourceError("x", 403, "no-raycast-ai"))).toBe(true);
+    expect(needsSettings(new SourceError("x", 503))).toBe(false);
+    expect(needsSettings(new Error("network down"))).toBe(false);
+  });
+  it("live data without a Monid key says to add one instead of showing an empty screen", async () => {
+    await expect(missingMonidTools.search_x_posts()).rejects.toThrow(NO_MONID_KEY);
+    const program = `root = List([s])\nposts = Query("search_x_posts", {query: "raycast"}, {items: []})\ns = Section("Posts", @Each(posts.items, "p", Item(p.text)))`;
+    const { container } = render(
+      <MockRaycast>
+        <Answer messages={[{ role: "user", content: "x" }]} source={{ source: replay(program, { chunkSize: 500, intervalMs: 0 }), label: "Sample", model: "none" }} />
+      </MockRaycast>,
+    );
+    await settle(300);
+    expect(container.textContent).toContain("Live data didn't load");
+    expect(container.textContent).toContain("needs a Monid API key");
+    expect(container.textContent).toContain("Open Extension Preferences");
+  });
+});
+

@@ -7,7 +7,7 @@ import {
   type ChatMessage, type StreamSource,
 } from "openui-raycast";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { monidFromPrefs, saveAnswer, sourceFromPrefs, type SavedAnswer } from "./lib/config";
+import { missingMonidTools, monidFromPrefs, saveAnswer, sourceFromPrefs, type SavedAnswer } from "./lib/config";
 
 const SOURCE_SHORTCUT: Keyboard.Shortcut = { macOS: { modifiers: ["cmd"], key: "u" }, Windows: { modifiers: ["ctrl"], key: "u" } };
 const EDIT_SHORTCUT: Keyboard.Shortcut = { macOS: { modifiers: ["cmd"], key: "e" }, Windows: { modifiers: ["ctrl"], key: "e" } };
@@ -51,7 +51,7 @@ export function Answer({ messages, source, library, title, edit, initialState, r
     isStreaming: stream.isStreaming,
     isWaiting: stream.isWaiting,
     library,
-    tools: monid?.tools ?? null,
+    tools: monid?.tools ?? missingMonidTools,
     initialState,
     onError: setErrors,
     onStateUpdate: (next) => {
@@ -97,6 +97,8 @@ export function Answer({ messages, source, library, title, edit, initialState, r
           />
         ) : null}
         <Action title="Regenerate" icon={Icon.ArrowClockwise} shortcut={Keyboard.Shortcut.Common.Refresh} onAction={stream.restart} />
+        {/* Without a Monid key, live data can't load; this is where the key goes. */}
+        {monid ? null : <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />}
       </>
     ),
   });
@@ -153,8 +155,18 @@ export function Answer({ messages, source, library, title, edit, initialState, r
         markdown={`## ${src.label} couldn't answer\n\n${stream.error.message}`}
         actions={
           <ActionPanel>
-            <Action title="Try Again" icon={Icon.ArrowClockwise} onAction={stream.restart} />
-            <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
+            {/* A missing or refused key is fixed in the preferences, so that comes first. */}
+            {needsSettings(stream.error) ? (
+              <>
+                <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
+                <Action title="Try Again" icon={Icon.ArrowClockwise} onAction={stream.restart} />
+              </>
+            ) : (
+              <>
+                <Action title="Try Again" icon={Icon.ArrowClockwise} onAction={stream.restart} />
+                <Action title="Open Extension Preferences" icon={Icon.Gear} onAction={openExtensionPreferences} />
+              </>
+            )}
           </ActionPanel>
         }
       />
@@ -244,4 +256,10 @@ export function SourceView({ text, errors }: { text: string; errors: OpenUIError
       }
     />
   );
+}
+
+/** Errors fixed in the extension preferences: a missing, wrong or not-allowed key or model. */
+export function needsSettings(error: unknown): boolean {
+  const e = error as { code?: string; status?: number } | null;
+  return !!e && (e.code === "missing-key" || e.code === "no-raycast-ai" || e.status === 401 || e.status === 403);
 }

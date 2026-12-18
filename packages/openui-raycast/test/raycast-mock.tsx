@@ -7,7 +7,7 @@
  */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { createContext, useContext, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
 
 type Props = Record<string, any> & { children?: ReactNode };
 
@@ -237,7 +237,7 @@ export const List = Object.assign(
   {
     Item: ListItem,
     Section: (p: Props) => (
-      <section data-rc="List.Section" data-title={p.title}>
+      <section data-rc="List.Section" data-title={p.title} data-subtitle={p.subtitle}>
         {p.title ? <h2>{p.title}</h2> : null}
         {p.children}
       </section>
@@ -277,6 +277,32 @@ export const Grid = Object.assign(
 
 // ─── Form ───
 
+/**
+ * Like Raycast's Form.Dropdown (seen in Raycast for Windows 2.18): it decides on its first render
+ * whether it is controlled. Drawn first with no value, it keeps showing its own choice and ignores
+ * a value given later ("changing from an uncontrolled input to be controlled"). When it appears,
+ * it also reports the option it shows through onChange, although the user picked nothing.
+ */
+function MountReportingSelect(p: Props) {
+  const ref = useRef<HTMLSelectElement>(null);
+  const controlled = useRef(p.value !== undefined).current;
+  useEffect(() => {
+    const shown = p.value ?? ref.current?.value;
+    if (shown !== undefined && shown !== "") p.onChange?.(shown);
+    // Only on mount, like Raycast.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return controlled ? (
+    <select ref={ref} value={p.value ?? ""} onChange={(e) => p.onChange?.(e.target.value)}>
+      {p.children}
+    </select>
+  ) : (
+    <select ref={ref} onChange={(e) => p.onChange?.(e.target.value)}>
+      {p.children}
+    </select>
+  );
+}
+
 function field(rc: string, render: (p: Props) => ReactElement) {
   return function Field(p: Props) {
     return (
@@ -307,11 +333,7 @@ export const Form = Object.assign(
       <input type="checkbox" checked={!!p.value} onChange={(e) => p.onChange?.(e.target.checked)} />
     )),
     Dropdown: Object.assign(
-      field("Form.Dropdown", (p) => (
-        <select value={p.value} onChange={(e) => p.onChange?.(e.target.value)}>
-          {p.children}
-        </select>
-      )),
+      field("Form.Dropdown", (p) => <MountReportingSelect {...p} />),
       { Item: (p: Props) => <option value={p.value}>{p.title}</option>, Section: (p: Props) => <>{p.children}</> },
     ),
     TagPicker: Object.assign(

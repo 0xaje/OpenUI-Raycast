@@ -98,6 +98,26 @@ export function chartFile(chart: ChartSpec, folder: string, appearance: "light" 
   return pathToFileURL(file).href;
 }
 
+/**
+ * Raycast for Windows draws a colour tile as a square, even in a wide or tall Grid. A colour drawn
+ * as an image of the Grid's shape fills the whole cell. Returns null for anything but a #hex colour.
+ */
+export function colorTileFile(hex: string, aspectRatio: string | undefined, folder: string): string | null {
+  if (!/^#[0-9a-f]{3,8}$/i.test(hex)) return null;
+  const [w, h] = (aspectRatio ?? "1").split("/").map(Number);
+  const width = 120 * (w || 1);
+  const height = 120 * (h || 1);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${hex}"/></svg>`;
+  const name = `tile-${createHash("sha1").update(svg).digest("hex").slice(0, 16)}.svg`;
+  const dir = join(folder, "openui-charts");
+  const file = join(dir, name);
+  if (!existsSync(file)) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, svg);
+  }
+  return pathToFileURL(file).href;
+}
+
 /** Replace `openui-chart:<id>` placeholders in markdown with drawn chart URLs. */
 export function withCharts(markdown: string, charts: ChartSpec[], folder: string, appearance: "light" | "dark"): string {
   let md = markdown;

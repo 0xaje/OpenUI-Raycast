@@ -51,6 +51,18 @@ export function monidFromPrefs(p: Prefs = prefs(), onCost?: (usd: number) => voi
   return { tools: monid.tools, specs: MONID_TOOL_SPECS };
 }
 
+/** Monid's error for screens that ask for live data before a Monid key was added. */
+export const NO_MONID_KEY = "Live data needs a Monid API key. Add it in the extension preferences, then press Try Again.";
+
+/**
+ * Stand-in tools for when there is no Monid key: a Query that asks for live data fails with a
+ * message that says why, instead of quietly showing an empty screen. Their specs are never sent to
+ * the model, so it only meets them in a replayed sample or an earlier answer.
+ */
+export const missingMonidTools: Record<string, () => Promise<never>> = Object.fromEntries(
+  MONID_TOOL_SPECS.map((s) => [s.name, () => Promise.reject(new Error(NO_MONID_KEY))]),
+);
+
 // ─── The last answer, for Inspect Answer ───
 
 export interface SavedAnswer {

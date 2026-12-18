@@ -21,6 +21,7 @@ never assumed.
 | A12 | Failed live data is shown as failed | ✅ verified | Placeholder values hidden, reason shown, Try Again refetches (`test/adversarial.test.tsx`); a failed X search throws instead of returning an empty list (`test/monid.test.ts`) |
 | A13 | Edit mode | ✅ test | Patches merged with `mergeStatements`; only whole statements while streaming; the screen never goes blank (`test/features.test.tsx`, `test/example-answer.test.tsx`). Live run needs a key |
 | A14 | Typed values survive reopening | ✅ test | `initialState` restores fields; passwords never saved (`test/features.test.tsx`) |
+| A16 | Checked by hand in Raycast for Windows, samples only | ✅ verified | Found and fixed in Raycast: a form dropdown showed its first option, not the answer's default (Raycast fixes a dropdown as controlled or not on its first draw); colour tiles were squares in a 4:3 grid (now drawn as images of the grid's shape); a table under a heading hid its column names; live data with no Monid key showed an empty list (now says to add a key); a missing key's screen opened Try Again first (now Preferences); a long label was cut off; Inspect Answer counted one failed query twice. Tests added for all but the dropdown, which is checked in Raycast only |
 | A15 | A broken screen never crashes the command | ✅ test | Safety net shows a message and reports `render-error`; Raycast AI without Pro asks for another source (`test/features.test.tsx`) |
 
 ## Milestones
@@ -30,7 +31,10 @@ never assumed.
    script, adversarial tests: ✅ built and tested; live runs need keys.
 3. **Finish everything that needs no keys.** Failed live data, safety net, edit mode, remembered values, action
    status, shortcuts, Inspect Answer, package and example READMEs, changelogs, architecture diagram, demo script
-   and submission drafts: ✅ built and tested (313 tests).
+   and submission drafts: ✅ built and tested (320 tests).
+   Checked by hand in Raycast for Windows with the samples (18 Dec 2026): every sample streams, the action
+   menu, shortcuts, details, Show Source, typing during a stream, charts, the missing-key messages and Inspect
+   Answer work. Seven faults found there and fixed (see A16).
 4. **Live testing with keys, then recording.** ⏳ next: Raycast AI, OpenUI Gateway, Nebius and Monid live, both
    themes, then the demo clips (`docs/submission/demo-script.md`).
 5. **Launch.** npm publish, public repo, video upload, posts, submission: ⏳ each needs the owner's approval.

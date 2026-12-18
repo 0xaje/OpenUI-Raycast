@@ -40,7 +40,7 @@ function Replay({ sample }: { sample: Sample }) {
       title={sample.title}
       messages={[{ role: "user", content: sample.title }]}
       library={sample.standard ? standardLibrary : undefined}
-      source={{ source: replay(sample.program, { chunkSize: 5, intervalMs: 30 }), label: LABEL, model: "none" }}
+      source={{ source: replay(sample.program, { chunkSize: 5, intervalMs: 30 }), label: "Replayed sample", model: "none, written by hand" }}
     />
   );
 }

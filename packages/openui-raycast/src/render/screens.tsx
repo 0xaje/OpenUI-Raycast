@@ -6,7 +6,7 @@ import type {
   Accessory, DetailBody, DetailScreen, FieldSpec, FormScreen, GridScreen, ListScreen, MetaSpec, Screen,
 } from "../lower/types";
 import { actionPanel, type ActionHooks } from "./actions";
-import { withCharts } from "./charts";
+import { colorTileFile, withCharts } from "./charts";
 import { color, icon } from "./icons";
 import type { Session, SessionSnapshot } from "./session";
 import { escapeMd } from "../lower/util";
@@ -78,10 +78,16 @@ function FieldView({ field, snapshot, error, clearError }: {
       return <Form.PasswordField {...common} placeholder={field.placeholder} value={asString(state.value)} onChange={set} />;
     case "dropdown": {
       const options = field.options ?? [];
+      // Raycast decides on its first render whether a dropdown is controlled: draw it only once it
+      // has an option, so it always starts with a value ("uncontrolled to controlled" otherwise).
+      if (!options.length) return null;
       const current = asString(state.value ?? defaultValue);
       const value = options.some((o) => o.value === current) ? current : options[0]?.value;
+      // Raycast reports the option it shows when a dropdown appears and keeps showing it, so: ignore
+      // reports that change nothing, and draw it again when its options or default arrive mid-stream.
+      const redraw = `${options.map((o) => o.value).join("|")}=${asString(defaultValue)}`;
       return (
-        <Form.Dropdown {...common} value={value} onChange={set}>
+        <Form.Dropdown {...common} key={redraw} value={value} onChange={(v) => v !== value && set(v)}>
           {options.map((o) => (
             <Form.Dropdown.Item key={o.value} value={o.value} title={o.title} icon={icon(o.icon)} />
           ))}
@@ -200,6 +206,7 @@ function accessories(list: Accessory[]): List.Item.Accessory[] {
 function SearchDropdown({ field, snapshot, kind }: { field: FieldSpec; snapshot: SessionSnapshot; kind: "list" | "grid" }) {
   const state = fieldState(field, snapshot);
   const options = field.options ?? [];
+  if (!options.length) return null; // see FieldView: Raycast fixes controlled or not on first render
   const current = asString(state.value);
   const value = options.some((o) => o.value === current) ? current : options[0]?.value;
   const D = kind === "list" ? List.Dropdown : Grid.Dropdown;
@@ -266,6 +273,18 @@ export function ListView({ screen, session, snapshot }: ViewProps<ListScreen>) {
 
 // ─── Grid ───
 
+function tileContent(content: GridScreen["sections"][number]["items"][number]["content"], aspect: string | undefined, folder: string) {
+  if ("image" in content) return { source: content.image };
+  if (!("color" in content)) return content.emoji;
+  let file: string | null = null;
+  try {
+    file = colorTileFile(content.color, aspect, folder);
+  } catch {
+    file = null; // no writable folder: a square colour is still better than nothing
+  }
+  return file ? { source: file } : { color: content.color };
+}
+
 export function GridView({ screen, session, snapshot }: ViewProps<GridScreen>) {
   const hooks: ActionHooks = { session };
   const count = screen.sections.reduce((n, s) => n + s.items.length, 0);
@@ -291,7 +310,7 @@ export function GridView({ screen, session, snapshot }: ViewProps<GridScreen>) {
               title={it.title}
               subtitle={it.subtitle}
               keywords={it.keywords}
-              content={"image" in it.content ? { source: it.content.image } : "color" in it.content ? { color: it.content.color } : it.content.emoji}
+              content={tileContent(it.content, screen.aspectRatio, session.handlers.supportPath)}
               actions={actionPanel(it.actions, screen.actions, hooks)}
             />
           ))}

@@ -310,10 +310,13 @@ function tableList(root: ElementNode, table: ElementNode, top: ElementNode[], ct
   for (const t of top) {
     if (!["Table", "Text", "Metric", "Tag", "Button"].includes(t.typeName)) ctx.unsupported.add(t.typeName);
   }
+  // The column names are always on screen: in the title, or next to the heading when there is one
+  // (a tooltip alone only shows them on hover).
+  const columns = cols.map((c) => text(c.props.label)).join(" · ");
   const tableSection: ListSection = {
     id: tid,
-    title: heading ? text(heading.props.text) : cols.map((c) => text(c.props.label)).join(" · "),
-    subtitle: intro ? text(intro.props.text) : undefined,
+    title: heading ? text(heading.props.text) : columns,
+    subtitle: [intro ? text(intro.props.text) : "", heading ? columns : ""].filter(Boolean).join(" — ") || undefined,
     items,
   };
   return {

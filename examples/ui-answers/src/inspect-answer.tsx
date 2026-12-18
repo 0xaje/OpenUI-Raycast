@@ -17,7 +17,8 @@ export default function InspectAnswer() {
   const queryErrors = answer.queryErrors ?? [];
   const problems = [
     ...queryErrors.map((e) => `- **Live data** \`${e.toolName ?? e.statementId ?? "query"}\`: ${e.message}`),
-    ...answer.errors.map((e) => `- \`${e.code}\`${e.statementId ? ` in \`${e.statementId}\`` : ""}: ${e.message}`),
+    // A failed query is also reported as a tool-error; list it once, as live data.
+    ...answer.errors.filter((e) => !(e.code === "tool-error" && queryErrors.some((q) => q.message === e.message))).map((e) => `- \`${e.code}\`${e.statementId ? ` in \`${e.statementId}\`` : ""}: ${e.message}`),
   ];
   const statements = answer.response.split("\n").filter((l) => /^\$?\w+\s*=/.test(l)).length;
   const markdown = [
