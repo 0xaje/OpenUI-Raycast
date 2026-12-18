@@ -33,9 +33,11 @@ model (plain data) → React. Pure functions mean snapshot tests, predictable ou
 Raycast keeps selection by item id, and form fields keep value and focus across re-renders when their ids are
 stable (verified live). Statement ids are stable while text streams in.
 
-### D7. Placeholders never first
-Probe 1 showed Raycast selects a placeholder row when it is the only row, and then follows it. We show
-`isLoading` and add placeholder rows only after real rows.
+### D7. No placeholder rows: the loading bar instead
+OpenUI Lang 1.0, section 4.5: an unresolved reference is left out, "not shown as a hole or skeleton". Probe 1
+also showed that Raycast selects a placeholder row when it is the only row and then follows it. So while text
+streams, screens show Raycast's `isLoading` bar and only real, resolved content. (This replaces the brief's
+skeleton-row idea.)
 
 ### D8. Charts as SVG in `supportPath` with `file://` URLs
 Verified: SVG and PNG render through `file://` URLs; raw paths render nothing. SVG is text, small and crisp.
