@@ -1,0 +1,68 @@
+{
+  "name": "openui-raycast",
+  "version": "0.1.0",
+  "description": "Render OpenUI Lang as native Raycast UI while it streams: List, Grid, Detail, Form and actions.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "openui",
+    "openui-lang",
+    "raycast",
+    "raycast-extension",
+    "generative-ui",
+    "renderer",
+    "streaming"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "coverage:spec": "node scripts/coverage.mjs"
+  },
+  "peerDependencies": {
+    "@openuidev/lang-core": "1.3.1",
+    "@raycast/api": ">=2.18.0",
+    "react": ">=19",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@openuidev/lang-core": "1.3.1",
+    "@raycast/api": "2.18.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "jsdom": "^27.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  }
+}
