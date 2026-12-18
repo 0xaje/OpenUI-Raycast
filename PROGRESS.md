@@ -17,7 +17,7 @@ never assumed.
 | A8 | Monid powers real data | 🟡 partly | Unit tests for discover, price check, async polling, errors. No live call yet (no key) |
 | A9 | Errors never crash the screen | ✅ verified | `test/adversarial.test.tsx`: garbage, unknown component, failing tool, stream drop, bad URL, deep nesting, markdown injection |
 | A10 | Others can install and run it | ✅ verified | Fresh clone, README steps only: install, build, `ray build` of the example and all 295 tests pass. The example also loads with `ray develop` |
-| A11 | Looks right in both themes | ⏳ to do | Screenshots in Raycast light and dark |
+| A11 | Looks right in both themes | ✅ verified | Checked by hand in Raycast for Windows, dark and Raycast Light (18 Dec 2026): every sample, details, the form, the chart (drawn in its light colours), Show Source and Inspect Answer read clearly. Screenshots for the README come from the live round |
 | A12 | Failed live data is shown as failed | ✅ verified | Placeholder values hidden, reason shown, Try Again refetches (`test/adversarial.test.tsx`); a failed X search throws instead of returning an empty list (`test/monid.test.ts`) |
 | A13 | Edit mode | ✅ test | Patches merged with `mergeStatements`; only whole statements while streaming; the screen never goes blank (`test/features.test.tsx`, `test/example-answer.test.tsx`). Live run needs a key |
 | A14 | Typed values survive reopening | ✅ test | `initialState` restores fields; passwords never saved (`test/features.test.tsx`) |
