@@ -12,6 +12,7 @@ export const RAYCAST_RULES = [
   "Give every Item a screen when there is more to say: usually a Detail with content and metadata.",
   "Buttons use Title Case verbs: Open in Browser, Copy Price, Ask Follow-up. The first Button is the primary action.",
   "Use @OpenUrl only with https URLs you are confident exist. Never invent URLs; leave them out instead.",
+  "The names in the examples are placeholders that show the syntax. Answer with real products, places and facts for the user's question, never the example's names.",
   "Use @ToAssistant for follow-ups the user may want next, e.g. @ToAssistant(\"Compare the two cheapest\").",
   "Use @Copy(text) to copy a value and @Paste(text) to paste generated text into the user's app.",
   "In a Form, give each field a name and do not bind it to a $variable: the form's field values are sent with its submit Button, usually @ToAssistant saying what to do with them.",

@@ -171,3 +171,16 @@ go = Button("Sign Up", @ToAssistant("Sign up"))`;
     expect(seen.some((ids) => ids.length > 0 && ids.length < 3)).toBe(true);
   });
 });
+
+describe("the prompt's example names", () => {
+  // Seen live (Nebius, 19 Dec 2026): the model answered with the example's made-up laptops.
+  it("tells the model they are placeholders and to answer with real things", async () => {
+    const { RAYCAST_RULES } = await import("../src/library/prompt");
+    const { raycastPrompts } = await import("../src/stream/useOpenUIStream");
+    const { system, cloudSystem } = raycastPrompts();
+    const rule = RAYCAST_RULES.find((r) => r.includes("placeholders"));
+    expect(rule).toMatch(/real products/);
+    expect(system).toContain(rule!);
+    expect(cloudSystem).toContain(rule!);
+  });
+});
