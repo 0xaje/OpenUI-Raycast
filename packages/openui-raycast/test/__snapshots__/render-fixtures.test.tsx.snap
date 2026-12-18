@@ -1,0 +1,1685 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/001-several-actions 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "bump",
+        "kind": "openui",
+        "message": "Bump",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Bump",
+      },
+      {
+        "formName": undefined,
+        "id": "go",
+        "kind": "openui",
+        "message": "Go",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Go",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/002-one-action 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "save",
+        "kind": "openui",
+        "message": "Save",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Save",
+      },
+      {
+        "formName": undefined,
+        "id": "pick",
+        "kind": "openui",
+        "message": "Pick B",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Pick B",
+      },
+      {
+        "formName": undefined,
+        "id": "docs",
+        "kind": "openui",
+        "message": "Docs",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Docs",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/003-event-context-any-value 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "save",
+        "kind": "openui",
+        "message": "Save",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Save",
+      },
+      {
+        "formName": undefined,
+        "id": "zero",
+        "kind": "openui",
+        "message": "Zero",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Zero",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/004-event-form-state-per-action 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "send",
+        "kind": "openui",
+        "message": "Send",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Send",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/006-query-rerun-on-state 1`] = `
+{
+  "rule": "S0 page form",
+  "screen": {
+    "actions": [],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "filter",
+        "kind": "text",
+        "name": "status",
+        "placeholder": "Status",
+        "rules": undefined,
+        "title": "Status",
+        "value": "[plan]",
+      },
+      {
+        "componentType": "metric",
+        "formName": undefined,
+        "id": "root.0",
+        "kind": "description",
+        "name": "root.0",
+        "text": "0",
+        "title": "Tickets",
+      },
+    ],
+    "id": "root",
+    "kind": "form",
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/007-mutation-run 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "create",
+        "kind": "openui",
+        "message": "Create",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Create",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/008-tool-not-found-stops-plan 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "create",
+        "kind": "openui",
+        "message": "Create",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Create",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/009-custom-action 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "copy",
+        "kind": "openui",
+        "message": "Copy",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Copy",
+      },
+      {
+        "formName": undefined,
+        "id": "both",
+        "kind": "openui",
+        "message": "Both",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Both",
+      },
+      {
+        "formName": undefined,
+        "id": "share",
+        "kind": "openui",
+        "message": "Share",
+        "plan": null,
+        "style": "default",
+        "title": "Share",
+      },
+      {
+        "formName": undefined,
+        "icon": "Upload",
+        "id": "share.share",
+        "kind": "openui",
+        "message": "Share",
+        "plan": "[plan]",
+        "title": "Share…",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/010-one-action-by-reference 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "go",
+        "kind": "openui",
+        "message": "Go",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Go",
+      },
+      {
+        "formName": undefined,
+        "id": "ask",
+        "kind": "openui",
+        "message": "Ask",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Ask",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > actions/011-action-list-is-data 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "save",
+        "kind": "openui",
+        "message": "Save",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Save",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > editing/001-replace-and-add 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "A
+
+B",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > editing/002-delete-and-gc 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "A
+
+B
+
+C",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > editing/003-state-delete 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "A",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > editing/005-fenced-patch 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "A
+
+B",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > editing/006-no-root-statement-no-gc 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "page",
+    "kind": "detail",
+    "markdown": "A",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/001-root-statement 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "Hi",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/002-first-calls-root-component 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "page",
+    "kind": "detail",
+    "markdown": "Orders",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/003-root-component-later 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "page",
+    "kind": "detail",
+    "markdown": "Orders",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/004-root-not-a-component 1`] = `
+{
+  "rule": "empty",
+  "screen": {
+    "actions": [],
+    "id": "openui-empty",
+    "kind": "list",
+    "sections": [],
+    "showDetail": false,
+    "source": "none",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/005-first-is-state-declaration 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "page",
+    "kind": "detail",
+    "markdown": "A",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/006-ternary-root-multiline 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "lightPage",
+    "kind": "detail",
+    "markdown": "# Light",
+    "metadata": [],
+    "source": "Card",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > entry/007-no-root-component-call 1`] = `
+{
+  "rule": "empty",
+  "screen": {
+    "actions": [],
+    "id": "openui-empty",
+    "kind": "list",
+    "sections": [],
+    "showDetail": false,
+    "source": "none",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/001-unknown-component-dropped 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/002-unknown-function-null 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "was null",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/003-no-root-unresolved-root 1`] = `
+{
+  "rule": "empty",
+  "screen": {
+    "actions": [],
+    "id": "openui-empty",
+    "kind": "list",
+    "sections": [],
+    "showDetail": false,
+    "source": "none",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/005-shape-missing-required-metric 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/006-null-required-dropped 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/007-type-mismatch-enum 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "\`x\`",
+    "metadata": [
+      {
+        "kind": "tags",
+        "tags": [
+          {
+            "color": undefined,
+            "text": "x",
+          },
+        ],
+        "title": "Tags",
+      },
+    ],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/008-type-mismatch-bare-list 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "card",
+    "kind": "detail",
+    "markdown": "# T",
+    "metadata": [],
+    "source": "Card",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/009-excess-args-dropped 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/010-inline-reserved-array 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/012-validate-array-elements 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/013-validate-component-slot-data 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a
+
+### T
+
+b",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > errors/014-function-literal-args 1`] = `
+{
+  "rule": "S0 page form",
+  "screen": {
+    "actions": [],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "a",
+        "kind": "text",
+        "name": "a",
+        "placeholder": "X",
+        "rules": undefined,
+        "title": "A",
+        "value": undefined,
+      },
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "b",
+        "kind": "text",
+        "name": "b",
+        "placeholder": undefined,
+        "rules": undefined,
+        "title": "B",
+        "value": undefined,
+      },
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "c",
+        "kind": "text",
+        "name": "c",
+        "placeholder": undefined,
+        "rules": undefined,
+        "title": "C",
+        "value": undefined,
+      },
+    ],
+    "id": "root",
+    "kind": "form",
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/001-kind-classify 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "root.1",
+        "kind": "openui",
+        "message": "Go",
+        "plan": "[plan]",
+        "style": "default",
+        "title": "Go",
+      },
+    ],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "Count: 2
+
+null",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/003-ref-cycle 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "a",
+    "kind": "detail",
+    "markdown": "# A
+
+### B",
+    "metadata": [],
+    "source": "Card",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/004-duplicate-later-wins 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "second",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/005-op-coerce-values 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [
+              {
+                "text": "0",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "10",
+          },
+          {
+            "accessories": [
+              {
+                "text": "0",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "0",
+          },
+          {
+            "accessories": [
+              {
+                "text": "a1",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": "2",
+          },
+          {
+            "accessories": [
+              {
+                "text": "3x",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row3",
+            "title": "1",
+          },
+          {
+            "accessories": [
+              {
+                "text": "fallback",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row4",
+            "title": "a",
+          },
+          {
+            "accessories": [
+              {
+                "text": "0",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row5",
+            "title": "Yes",
+          },
+          {
+            "accessories": [
+              {
+                "text": "Yes",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row6",
+            "title": "Yes",
+          },
+          {
+            "accessories": [
+              {
+                "text": "-3",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row7",
+            "title": "No",
+          },
+          {
+            "accessories": [
+              {
+                "text": "Yes",
+                "tooltip": "op",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row8",
+            "title": " ",
+          },
+        ],
+        "subtitle": undefined,
+        "title": "coerce · op",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/006-member-pluck-and-null 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [
+              {
+                "text": "1",
+                "tooltip": "ns",
+              },
+              {
+                "text": "2",
+                "tooltip": "misc",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "a",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "ns",
+              },
+              {
+                "text": "b",
+                "tooltip": "misc",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "b",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "ns",
+              },
+              {
+                "text": "v",
+                "tooltip": "misc",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": " ",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "ns",
+              },
+              {
+                "text": "",
+                "tooltip": "misc",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row3",
+            "title": " ",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "ns",
+              },
+              {
+                "text": "",
+                "tooltip": "misc",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row4",
+            "title": " ",
+          },
+        ],
+        "subtitle": undefined,
+        "title": "names · ns · misc",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/008-builtin-sort-locale 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "a, b, B, é, Z",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "9, 10, 100",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": "{"n":3,"id":"b"}, {"n":2,"id":"c"}, {"n":1,"id":"a"}",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row3",
+            "title": "x",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row4",
+            "title": "{"k":null}, {"k":"a"}, {"k":"b"}",
+          },
+        ],
+        "subtitle": undefined,
+        "title": "sorted",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/010-function-registered 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "HI
+
+2",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/011-function-null-required-arg 1`] = `
+{
+  "rule": "S0 page form",
+  "screen": {
+    "actions": [],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "a",
+        "kind": "text",
+        "name": "a",
+        "placeholder": undefined,
+        "rules": undefined,
+        "title": "A",
+        "value": undefined,
+      },
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "b",
+        "kind": "text",
+        "name": "b",
+        "placeholder": undefined,
+        "rules": undefined,
+        "title": "B",
+        "value": undefined,
+      },
+      {
+        "componentType": "text",
+        "formName": undefined,
+        "id": "t",
+        "kind": "description",
+        "name": "t",
+        "text": "null",
+        "title": undefined,
+      },
+    ],
+    "id": "root",
+    "kind": "form",
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > evaluation/012-kind-query-dollar-name 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "**n:** 0",
+    "metadata": [
+      {
+        "kind": "label",
+        "text": "0",
+        "title": "n",
+      },
+    ],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/003-fence-multiple-joined 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "use \`\`\` here
+
+B",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/004-comment-strip 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a // not a comment
+
+b # not a comment either
+
+line one
+
+// still inside the string",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/005-lex-escapes 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "q"d\\b	tA
+
+it's
+
+x
+
+y",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/006-lex-minus-and-skip 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "-1",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "3",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": "3",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row3",
+            "title": "-5",
+          },
+        ],
+        "subtitle": undefined,
+        "title": "n",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/008-expr-precedence-and-keys 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [
+              {
+                "text": "{"2":"two","name":"x","quoted key":1,"s":3,"Card":4}",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "5",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "6",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": "3",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row3",
+            "title": "5",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row4",
+            "title": "Yes",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row5",
+            "title": "ok",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row6",
+            "title": "1",
+          },
+          {
+            "accessories": [
+              {
+                "text": "",
+                "tooltip": "o",
+              },
+            ],
+            "actions": [],
+            "id": "root.0.row7",
+            "title": "9",
+          },
+        ],
+        "subtitle": "end",
+        "title": "v · o",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/009-member-digits-field 1`] = `
+{
+  "rule": "S3 table",
+  "screen": {
+    "actions": [],
+    "id": "root",
+    "kind": "list",
+    "sections": [
+      {
+        "id": "root.0",
+        "items": [
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row0",
+            "title": "3",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row1",
+            "title": "zero",
+          },
+          {
+            "accessories": [],
+            "actions": [],
+            "id": "root.0.row2",
+            "title": "1, 3",
+          },
+        ],
+        "subtitle": undefined,
+        "title": "d",
+      },
+    ],
+    "showDetail": false,
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > grammar/010-roundtrip-tree 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "## Title
+
+### Details
+
+Body
+
+\`new\`",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > state/001-store-auto-declare 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "anon
+
+x",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > state/002-binding-two-way 1`] = `
+{
+  "rule": "S0 page form",
+  "screen": {
+    "actions": [],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "search",
+        "kind": "text",
+        "name": "search",
+        "placeholder": "Search",
+        "rules": undefined,
+        "title": "Search",
+        "value": "[plan]",
+      },
+      {
+        "componentType": "text",
+        "formName": undefined,
+        "id": "root.0",
+        "kind": "description",
+        "name": "root.0",
+        "text": "You typed: ",
+        "title": undefined,
+      },
+    ],
+    "id": "root",
+    "kind": "form",
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > state/003-form-scope 1`] = `
+{
+  "rule": "S1 form",
+  "screen": {
+    "actions": [
+      {
+        "formName": "contact",
+        "id": "send",
+        "kind": "openui",
+        "message": "Send",
+        "plan": "[plan]",
+        "style": "default",
+        "submit": true,
+        "title": "Send",
+      },
+    ],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": "contact",
+        "id": "email",
+        "kind": "text",
+        "name": "email",
+        "placeholder": "Email",
+        "rules": undefined,
+        "title": "Email",
+        "value": undefined,
+      },
+    ],
+    "formName": "contact",
+    "id": "root.0",
+    "kind": "form",
+    "source": "Form",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > state/004-form-page-level 1`] = `
+{
+  "rule": "S0 page form",
+  "screen": {
+    "actions": [
+      {
+        "formName": undefined,
+        "id": "send",
+        "kind": "openui",
+        "message": "Send",
+        "plan": "[plan]",
+        "style": "default",
+        "submit": true,
+        "title": "Send",
+      },
+    ],
+    "fields": [
+      {
+        "componentType": "input",
+        "formName": undefined,
+        "id": "note",
+        "kind": "text",
+        "name": "note",
+        "placeholder": "Note",
+        "rules": undefined,
+        "title": "Note",
+        "value": undefined,
+      },
+    ],
+    "id": "root",
+    "kind": "form",
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > streaming/001-worked-example 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "## Tickets",
+    "metadata": [
+      {
+        "kind": "label",
+        "text": "0",
+        "title": "Open",
+      },
+      {
+        "kind": "label",
+        "text": "8",
+        "title": "Closed",
+      },
+    ],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > streaming/003-multiline-ternary-across-chunks 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "none",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > streaming/005-fence-arrives-late 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
+
+exports[`lowering snapshots (evaluated by the runtime, as rendered) > streaming/006-truncated-string-escape 1`] = `
+{
+  "rule": "S4 detail",
+  "screen": {
+    "actions": [],
+    "charts": [],
+    "id": "root",
+    "kind": "detail",
+    "markdown": "a\\",
+    "metadata": [],
+    "source": "Stack",
+  },
+  "unsupported": [],
+}
+`;
