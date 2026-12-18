@@ -3,9 +3,13 @@ import type { ElementNode } from "@openuidev/lang-core";
 export const isEl = (v: unknown): v is ElementNode =>
   !!v && typeof v === "object" && (v as ElementNode).type === "element";
 
-/** Elements in a prop, in order. Unresolved references and nulls are already left out by lang-core. */
+/**
+ * Elements in a prop, in order. Unresolved references and nulls are already left out by lang-core.
+ * Nested lists are flattened: `List([$sort == "price" ? [a, b] : [c]])` puts a list inside the list,
+ * and models write it (seen live from Nebius, 19 Dec 2026).
+ */
 export const els = (v: unknown): ElementNode[] =>
-  Array.isArray(v) ? v.filter(isEl) : isEl(v) ? [v] : [];
+  Array.isArray(v) ? v.flatMap((x) => (Array.isArray(x) ? els(x) : isEl(x) ? [x] : [])) : isEl(v) ? [v] : [];
 
 /** Stable id: statement id, else the component call id, else a fallback derived from the parent. */
 export const idOf = (el: ElementNode, fallback: string): string => el.statementId ?? el.componentId ?? fallback;
