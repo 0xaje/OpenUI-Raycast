@@ -5,9 +5,15 @@
   "description": "Ask anything and get a native Raycast screen back: lists, grids, forms and reports that fill in live as the answer streams.",
   "icon": "icon.png",
   "author": "openui-raycast",
-  "categories": ["Productivity", "Developer Tools"],
+  "categories": [
+    "Productivity",
+    "Developer Tools"
+  ],
   "license": "MIT",
-  "platforms": ["macOS", "Windows"],
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
   "commands": [
     {
       "name": "ask-with-ui",
@@ -45,12 +51,21 @@
       "type": "dropdown",
       "required": false,
       "title": "Model",
-      "description": "Which model answers. Raycast AI needs Raycast Pro; the others need their own key below.",
-      "default": "raycast",
+      "description": "Which model answers. OpenUI Gateway is OpenUI's own service with a free model (needs its free key below). Raycast AI needs Raycast Pro.",
+      "default": "gateway",
       "data": [
-        { "title": "Raycast AI", "value": "raycast" },
-        { "title": "OpenUI Gateway", "value": "gateway" },
-        { "title": "Nebius Token Factory", "value": "nebius" }
+        {
+          "title": "OpenUI Gateway",
+          "value": "gateway"
+        },
+        {
+          "title": "Raycast AI",
+          "value": "raycast"
+        },
+        {
+          "title": "Nebius Token Factory",
+          "value": "nebius"
+        }
       ]
     },
     {

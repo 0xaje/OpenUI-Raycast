@@ -21,17 +21,19 @@ From a real test run (`npm run coverage:spec`), against the official OpenUI Lang
 | Level 2, interactions typed and clicked through the Raycast renderer | **12/12** |
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
-All 309 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
+All 310 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT).
 
 ## Use it in your extension
 
 ```tsx
-import { OpenUIView, raycastAI, useOpenUIStream } from "openui-raycast";
+import { getPreferenceValues } from "@raycast/api";
+import { OpenUIView, openUIGateway, useOpenUIStream } from "openui-raycast";
 
 export default function Command() {
-  const answer = useOpenUIStream({ source: raycastAI(), messages: [{ role: "user", content: "Plan a trip to Lisbon" }] });
+  const { apiKey } = getPreferenceValues<{ apiKey: string }>(); // a password preference in your manifest
+  const answer = useOpenUIStream({ source: openUIGateway({ apiKey }), messages: [{ role: "user", content: "Plan a trip to Lisbon" }] });
   return <OpenUIView response={answer.response} isStreaming={answer.isStreaming} isWaiting={answer.isWaiting} />;
 }
 ```
@@ -39,9 +41,9 @@ export default function Command() {
 - **Libraries.** `raycastLibrary` (the default) has components shaped like Raycast: `List`, `Grid`, `Detail`,
   `Form` and their parts. `standardLibrary` is OpenUI's general components (`Stack`, `Card`, `Table`, …), mapped
   onto Raycast by the rules in [docs/lowering.md](docs/lowering.md). `raycastPrompt()` gives the system prompt.
-- **Model sources.** `raycastAI()` (Raycast Pro), `openUIGateway({ apiKey })` (OpenUI Cloud, free model by
-  default, corrects output against the library while it streams), `nebius({ apiKey })`, `openAICompatible({...})`,
-  and `replay(text)`.
+- **Model sources.** `openUIGateway({ apiKey })` (OpenUI's own service and the default: free model, corrects
+  output against the library while it streams), `raycastAI()` (Raycast Pro, no key), `nebius({ apiKey })`,
+  `openAICompatible({...})`, and `replay(text)`.
 - **Live data.** `createMonid({ apiKey })` gives `Query()` and `Mutation()` tools backed by
   [Monid](https://monid.ai). Every run is priced first and refused above your limit.
 - **Edit mode.** Say what to change, and the model sends only the statements that change. They are merged into
@@ -70,9 +72,9 @@ npm install
 npm run dev
 ```
 
-Raycast opens the extension in development mode. Pick the model in the extension preferences: Raycast AI needs
-Raycast Pro; the OpenUI Gateway, Nebius and Monid need keys from their own sites, typed into Raycast's preferences
-(they are stored by Raycast and sent only to that provider).
+Raycast opens the extension in development mode. The default model is the OpenUI Gateway: get a free key at
+console.thesys.dev and type it into the extension preferences. You can switch to Raycast AI (needs Raycast Pro, no
+key) or Nebius. Keys for the Gateway, Nebius and Monid are stored by Raycast and sent only to that provider.
 
 ## Status
 

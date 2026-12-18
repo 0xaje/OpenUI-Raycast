@@ -5,7 +5,7 @@ import {
 } from "openui-raycast";
 
 export interface Prefs {
-  source: "raycast" | "gateway" | "nebius";
+  source?: "gateway" | "raycast" | "nebius";
   thesysApiKey?: string;
   gatewayModel?: string;
   nebiusApiKey?: string;
@@ -25,16 +25,17 @@ export interface SourceInfo {
 /** The model source the user picked in preferences. Keys come from Raycast's password preferences. */
 export function sourceFromPrefs(p: Prefs = prefs()): SourceInfo {
   switch (p.source) {
-    case "gateway": {
-      const model = p.gatewayModel?.trim() || GATEWAY_FREE_MODEL;
-      return { source: openUIGateway({ apiKey: p.thesysApiKey ?? "", model }), label: "OpenUI Gateway", model };
-    }
+    case "raycast":
+      return { source: raycastAI(), label: "Raycast AI", model: "Raycast default" };
     case "nebius": {
       const model = p.nebiusModel?.trim() || NEBIUS_DEFAULT_MODEL;
       return { source: nebius({ apiKey: p.nebiusApiKey ?? "", model }), label: "Nebius Token Factory", model };
     }
-    default:
-      return { source: raycastAI(), label: "Raycast AI", model: "Raycast default" };
+    default: {
+      // OpenUI Gateway, the default: OpenUI's own service, free model, works without Raycast Pro.
+      const model = p.gatewayModel?.trim() || GATEWAY_FREE_MODEL;
+      return { source: openUIGateway({ apiKey: p.thesysApiKey ?? "", model }), label: "OpenUI Gateway", model };
+    }
   }
 }
 

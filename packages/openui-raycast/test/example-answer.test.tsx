@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { Answer } from "../../../examples/ui-answers/src/answer";
+import { sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
 import { replay } from "../src/stream/sources";
 import { MockRaycast, mock } from "./raycast-mock";
 
@@ -62,5 +63,16 @@ describe("UI Answers", () => {
     fireEvent.click(container.querySelector('[data-title="Apply Edit"]')!);
     await settle(0);
     expect(container.querySelector('[data-field-id="change"]')!.getAttribute("data-error")).toBe("Say what should change");
+  });
+
+  it("the OpenUI Gateway is the default model, and asks for its key in plain words", async () => {
+    const src = sourceFromPrefs({});
+    expect(src.label).toBe("OpenUI Gateway");
+    expect(src.model).toBe("google/gemini-4-hydrogen-free");
+    expect(sourceFromPrefs({ source: "raycast" }).label).toBe("Raycast AI");
+    const run = async () => {
+      for await (const _ of src.source({ system: "", messages: [], signal: new AbortController().signal })) void _;
+    };
+    await expect(run()).rejects.toThrow("OpenUI Gateway needs an API key. Add it in the extension preferences.");
   });
 });

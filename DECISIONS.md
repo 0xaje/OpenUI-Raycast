@@ -42,10 +42,12 @@ skeleton-row idea.)
 ### D8. Charts as SVG in `supportPath` with `file://` URLs
 Verified: SVG and PNG render through `file://` URLs; raw paths render nothing. SVG is text, small and crisp.
 
-### D9. Model sources: Raycast AI first, OpenUI Gateway as the free fallback
-Raycast AI needs Pro. OpenUI Gateway (the organiser's own inference) has a free model and corrects output against
-our library while it streams (`cloud: true`). Nebius and any OpenAI-compatible endpoint are also offered. All are
-plain `fetch` + SSE, with no SDK dependency.
+### D9. Model sources: OpenUI Gateway first, Raycast AI as an option
+Changed 18 Dec 2026 (owner's decision). The rules allow "Any LLM" and never mention Raycast AI. OpenUI Gateway is the
+organiser's own inference: it has a free model, works without Raycast Pro, and corrects output against our library
+while it streams (`cloud: true`). So it is the default in UI Answers and in the demo. Raycast AI stays as a no-key
+option for Pro users. Nebius and any OpenAI-compatible endpoint are also offered. All are plain `fetch` + SSE, with
+no SDK dependency.
 
 ### D10. Monid behind Query/Mutation, never on its own
 Monid tools are exposed as an OpenUI `ToolProvider`, so the model reaches live data only through `Query()` (read)

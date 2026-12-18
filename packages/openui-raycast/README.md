@@ -22,11 +22,13 @@ npm install openui-raycast @openuidev/lang-core zod
 ## Quick start
 
 ```tsx
-import { OpenUIView, raycastAI, useOpenUIStream } from "openui-raycast";
+import { getPreferenceValues } from "@raycast/api";
+import { OpenUIView, openUIGateway, useOpenUIStream } from "openui-raycast";
 
 export default function Command() {
+  const { apiKey } = getPreferenceValues<{ apiKey: string }>(); // a password preference in your manifest
   const answer = useOpenUIStream({
-    source: raycastAI(),
+    source: openUIGateway({ apiKey }), // OpenUI's own service; free model by default
     messages: [{ role: "user", content: "Compare three light laptops" }],
   });
   return <OpenUIView response={answer.response} isStreaming={answer.isStreaming} isWaiting={answer.isWaiting} />;
@@ -62,8 +64,8 @@ A source turns a request into a stream of text. Keys are only sent to that provi
 
 | Source | Needs |
 |---|---|
+| `openUIGateway({ apiKey, model? })` | A free OpenUI Cloud key. Recommended: OpenUI's own service, free model by default, output corrected against the library while it streams |
 | `raycastAI({ model?, creativity? })` | Raycast Pro or the AI add-on; without it, a plain message says to pick another source |
-| `openUIGateway({ apiKey, model? })` | An OpenUI Cloud key. Uses OpenUI's managed prompt; free model by default |
 | `nebius({ apiKey, model? })` | A Nebius Token Factory key |
 | `openAICompatible({ baseUrl, apiKey, model })` | Any OpenAI-compatible chat completions API |
 | `replay(text, { chunkSize?, intervalMs? })` | Nothing: plays back recorded text at model speed |

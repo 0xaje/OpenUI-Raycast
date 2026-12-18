@@ -28,8 +28,8 @@ On Windows, use Ctrl instead of ⌘.
 
 | Preference | What it does |
 |---|---|
-| Model | Raycast AI (needs Raycast Pro), OpenUI Gateway or Nebius |
-| OpenUI Gateway Key | From console.thesys.dev. Leave the model empty for the free one |
+| Model | OpenUI Gateway (the default: OpenUI's own service, free model), Raycast AI (needs Raycast Pro) or Nebius |
+| OpenUI Gateway Key | Free, from console.thesys.dev. Leave the model empty for the free one |
 | Nebius Key | From tokenfactory.nebius.com |
 | Monid Key | From app.monid.ai. Lets answers show live data, such as recent posts on X |
 | Monid Limit per Call | Calls priced above this (default $0.05) are refused before they run |
