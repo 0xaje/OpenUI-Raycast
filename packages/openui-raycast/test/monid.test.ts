@@ -112,5 +112,19 @@ describe("Monid tools", () => {
   it("estimates per-result prices from maxItems", () => {
     expect(estimateCost({ type: "PER_CALL", amount: 0.003, currency: "USD" }, {})).toBe(0.003);
     expect(estimateCost({ type: "PER_RESULT", amount: 0.001, flatFee: 0.002, currency: "USD" }, { maxItems: 10 })).toBeCloseTo(0.012);
+    expect(estimateCost({ type: "PER_RESULT", amount: 0.003, currency: "USD" }, { keywords: "AI", maxResults: 5 })).toBeCloseTo(0.015);
+    // A per-result price with no result limit has no knowable cost.
+    expect(estimateCost({ type: "PER_RESULT", amount: 0.003, currency: "USD" }, { searchStringsArray: ["cafes"] })).toBeNull();
+  });
+
+  it("never runs a per-result endpoint without a result limit (Monid has no cap of its own)", async () => {
+    const { fetch, log } = fakeMonid({
+      "POST /v1/inspect": () => ({ status: 200, json: { price: { type: "PER_RESULT", amount: 0.003, currency: "USD" } } }),
+    });
+    const monid = createMonid({ apiKey: "k", fetch });
+    await expect(monid.tools.monid_run({ provider: "apify", endpoint: "/damilo/google-maps-scraper", input: { searchStringsArray: ["cafes in Lisbon"] } })).rejects.toThrow(
+      "priced per result and the request sets no result limit",
+    );
+    expect(log.map((l) => l.path)).toEqual(["/v1/inspect"]);
   });
 });

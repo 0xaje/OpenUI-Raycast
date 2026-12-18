@@ -30,7 +30,7 @@ never assumed.
    script, adversarial tests: ✅ built and tested; live runs need keys.
 3. **Finish everything that needs no keys.** Failed live data, safety net, edit mode, remembered values, action
    status, shortcuts, Inspect Answer, package and example READMEs, changelogs, architecture diagram, demo script
-   and submission drafts: ✅ built and tested (310 tests).
+   and submission drafts: ✅ built and tested (313 tests).
 4. **Live testing with keys, then recording.** ⏳ next: Raycast AI, OpenUI Gateway, Nebius and Monid live, both
    themes, then the demo clips (`docs/submission/demo-script.md`).
 5. **Launch.** npm publish, public repo, video upload, posts, submission: ⏳ each needs the owner's approval.

@@ -4,6 +4,9 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { OpenUIView } from "../src/components/OpenUIView";
 import { raycastLibrary } from "../src/library/raycast";
+import { CHART_THEMES, chartFile, chartSvg } from "../src/render/charts";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { RAYCAST_EDIT_RULES } from "../src/library/prompt";
 import { persistableState } from "../src/runtime/persist";
 import { raycastAI, replay, SourceError } from "../src/stream/sources";
@@ -189,5 +192,22 @@ describe("safety net", () => {
     await expect(run()).rejects.toBeInstanceOf(SourceError);
     await expect(run()).rejects.toMatchObject({ code: "no-raycast-ai" });
     await expect(run()).rejects.toThrow(/OpenUI Gateway/);
+  });
+});
+
+describe("charts", () => {
+  const chart = { id: "c1", type: "bar" as const, title: "Sales", unit: "€", labels: ['<script>alert(1)</script>', "B & C"], values: [3, 5] };
+
+  it("escapes the model's labels inside the image", () => {
+    const svg = chartSvg(chart, CHART_THEMES.dark);
+    expect(svg).not.toContain("<script>");
+    expect(svg).toContain("&#60;script&#62;");
+    expect(svg).toContain("B &#38; C");
+  });
+
+  it("writes the image and links it with a file:// URL that points back to the file", () => {
+    const url = chartFile(chart, environment.supportPath, "light");
+    expect(url.startsWith("file:///")).toBe(true);
+    expect(readFileSync(fileURLToPath(url), "utf8")).toContain("<svg");
   });
 });

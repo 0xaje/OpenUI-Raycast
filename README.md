@@ -21,7 +21,7 @@ From a real test run (`npm run coverage:spec`), against the official OpenUI Lang
 | Level 2, interactions typed and clicked through the Raycast renderer | **12/12** |
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
-All 310 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
+All 313 tests pass (`npm test`, 18 Dec 2026). The fixtures are vendored unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT).
 

@@ -13,3 +13,6 @@ Thumbs.db
 .vscode/
 .idea/
 coverage.json
+
+# Screen recordings and screenshots (may show private things; copy reviewed ones into docs/media)
+evidence/

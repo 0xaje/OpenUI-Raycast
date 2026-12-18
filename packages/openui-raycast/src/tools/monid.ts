@@ -50,10 +50,18 @@ const HINTS: Record<number, string> = {
 };
 
 /** Estimated cost of one run before it happens. */
-export function estimateCost(price: MonidPrice, input: Record<string, unknown>): number {
-  if (price.type === "PER_CALL") return price.amount;
-  const n = typeof input.maxItems === "number" ? input.maxItems : typeof input.limit === "number" ? input.limit : 10;
-  return (price.flatFee ?? 0) + price.amount * n;
+/** Input fields that cap how many results a run returns (from Monid's documented examples). */
+const RESULT_LIMITS = ["maxItems", "maxResults", "limit"] as const;
+
+/**
+ * The most a run can cost, in USD, or null when it can't be known: a per-result price with no
+ * result limit in the input. Monid has no spending cap of its own, so an unknown cost is never run.
+ */
+export function estimateCost(price: MonidPrice, input: Record<string, unknown>): number | null {
+  if (price.type === "PER_CALL") return (price.flatFee ?? 0) + price.amount;
+  const limit = RESULT_LIMITS.map((k) => input[k]).find((v) => typeof v === "number" && Number.isFinite(v) && v > 0) as number | undefined;
+  if (limit === undefined) return null;
+  return (price.flatFee ?? 0) + price.amount * limit;
 }
 
 export function createMonid(options: MonidOptions) {
@@ -111,6 +119,12 @@ export function createMonid(options: MonidOptions) {
     const price = prices.get(key);
     if (!price) throw new MonidError(`Monid didn't give a price for ${key}, so it wasn't run.`);
     const estimate = estimateCost(price, input);
+    if (estimate === null) {
+      throw new MonidError(
+        `${key} is priced per result and the request sets no result limit (${RESULT_LIMITS.join(", ")}), so its cost can't be known and it wasn't run.`,
+        400,
+      );
+    }
     if (estimate > cap) {
       throw new MonidError(`${key} would cost about $${estimate.toFixed(4)}, over your limit of $${cap.toFixed(2)} a call. Raise the limit in the extension preferences to allow it.`, 400);
     }
@@ -214,7 +228,7 @@ export const MONID_TOOL_SPECS: ToolSpec[] = [
   },
   {
     name: "monid_run",
-    description: "Run a Monid endpoint found with monid_discover. Returns { ok, output, resultCount, costUsd, error }. Refused above the user's cost limit.",
+    description: "Run a Monid endpoint found with monid_discover. Returns { ok, output, resultCount, costUsd, error }. Refused above the user's cost limit. For endpoints priced per result, always set a result limit in input (maxItems, maxResults or limit), or the run is refused.",
     inputSchema: {
       type: "object",
       properties: { provider: { type: "string" }, endpoint: { type: "string" }, input: { type: "object" } },
