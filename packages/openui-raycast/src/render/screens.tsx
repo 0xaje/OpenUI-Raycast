@@ -231,6 +231,8 @@ export function ListView({ screen, session, snapshot }: ViewProps<ListScreen>) {
       searchBarAccessory={screen.dropdown ? <SearchDropdown field={screen.dropdown} snapshot={snapshot} kind="list" /> : undefined}
       actions={actionPanel(screen.actions, [], hooks)}
     >
+      {/* While the answer builds, say so: an empty list otherwise reads "No Results" in Raycast for Windows. */}
+      {count === 0 && snapshot.isLoading ? <List.EmptyView title={BUILDING} icon={Icon.Stars} actions={actionPanel(screen.actions, [], hooks)} /> : null}
       {count === 0 && !snapshot.isLoading ? (
         <List.EmptyView
           title={screen.empty?.title ?? "Nothing to show"}
@@ -273,6 +275,9 @@ export function ListView({ screen, session, snapshot }: ViewProps<ListScreen>) {
 
 // ─── Grid ───
 
+/** Shown in an empty List or Grid while the answer or its live data is still arriving. */
+const BUILDING = "Building the answer…";
+
 function tileContent(content: GridScreen["sections"][number]["items"][number]["content"], aspect: string | undefined, folder: string) {
   if ("image" in content) return { source: content.image };
   if (!("color" in content)) return content.emoji;
@@ -298,6 +303,7 @@ export function GridView({ screen, session, snapshot }: ViewProps<GridScreen>) {
       searchBarAccessory={screen.dropdown ? <SearchDropdown field={screen.dropdown} snapshot={snapshot} kind="grid" /> : undefined}
       actions={actionPanel(screen.actions, [], hooks)}
     >
+      {count === 0 && snapshot.isLoading ? <Grid.EmptyView title={BUILDING} icon={Icon.Stars} /> : null}
       {count === 0 && !snapshot.isLoading ? (
         <Grid.EmptyView title={screen.empty?.title ?? "Nothing to show"} description={screen.empty?.description} icon={icon(screen.empty?.icon)} />
       ) : null}

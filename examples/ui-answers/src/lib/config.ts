@@ -91,7 +91,16 @@ export interface SavedAnswer {
 }
 
 const KEY = "last-answer";
-export const saveAnswer = (a: SavedAnswer) => LocalStorage.setItem(KEY, JSON.stringify(a));
+const saved = new Set<(a: SavedAnswer) => void>();
+/** Hear about every saved answer, so a screen already open (Ask with UI's Last Answer) stays current. */
+export function onAnswerSaved(listener: (a: SavedAnswer) => void): () => void {
+  saved.add(listener);
+  return () => void saved.delete(listener);
+}
+export async function saveAnswer(a: SavedAnswer) {
+  await LocalStorage.setItem(KEY, JSON.stringify(a));
+  for (const l of saved) l(a);
+}
 export async function loadAnswer(): Promise<SavedAnswer | null> {
   const raw = await LocalStorage.getItem<string>(KEY);
   try {

@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Icon, LaunchProps, List, LocalStorage } from "@raycast/api";
 import { useEffect, useState } from "react";
 import { Answer, ReopenedAnswer } from "./answer";
-import { loadAnswer, sourceFromPrefs, type SavedAnswer } from "./lib/config";
+import { loadAnswer, onAnswerSaved, sourceFromPrefs, type SavedAnswer } from "./lib/config";
 
 const RECENT = "recent-questions";
 const IDEAS = [
@@ -36,6 +36,8 @@ function AskList() {
   useEffect(() => {
     void LocalStorage.getItem<string>(RECENT).then((r) => setRecent(r ? JSON.parse(r) : []));
     void loadAnswer().then(setLast);
+    // Coming back from an answer: show it as the last one without reopening the command.
+    return onAnswerSaved(setLast);
   }, []);
   const { label } = sourceFromPrefs();
   const ask = (q: string) => (
