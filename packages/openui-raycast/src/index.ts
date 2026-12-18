@@ -9,3 +9,10 @@ export type * from "./lower/types";
 export { ScreenView, PushedScreen } from "./render/screens";
 export { Session, findScreen, type SessionSnapshot } from "./render/session";
 export { chartSvg, CHART_THEMES } from "./render/charts";
+export {
+  openAICompatible, openUIGateway, nebius, raycastAI, replay, sseData, SourceError,
+  GATEWAY_URL, GATEWAY_FREE_MODEL, NEBIUS_URL, NEBIUS_DEFAULT_MODEL,
+  type ChatMessage, type StreamRequest, type StreamSource,
+} from "./stream/sources";
+export { useOpenUIStream, followUpMessage, raycastPrompts, type StreamState } from "./stream/useOpenUIStream";
+export { createMonid, estimateCost, MonidError, MONID_URL, MONID_TOOL_SPECS, type MonidOptions } from "./tools/monid";

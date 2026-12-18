@@ -4,7 +4,7 @@
  * Every component maps one to one onto a Raycast primitive (see src/lower/raycast.ts), so the
  * model writes screens Raycast can draw exactly. Positional order = key order of each schema.
  */
-import { action, createLibrary, defineAction, defineComponent } from "@openuidev/lang-core";
+import { action, createLibrary, defineAction, defineComponent, type PromptOptions } from "@openuidev/lang-core";
 import { reactive } from "@openuidev/lang-core/runtime";
 import { z } from "zod";
 import { RAYCAST_PREAMBLE, RAYCAST_RULES, RAYCAST_EXAMPLES, RAYCAST_TOOL_EXAMPLES } from "./prompt";
@@ -299,7 +299,7 @@ export const raycastLibrary = createLibrary({
 });
 
 /** The system prompt for raycastLibrary: lang-core's generator plus Raycast-specific rules and examples. */
-export function raycastPrompt(options: { tools?: Parameters<typeof raycastLibrary.prompt>[0] extends infer O ? O extends { tools?: infer T } ? T : never : never } = {}): string {
+export function raycastPrompt(options: { tools?: PromptOptions["tools"] } = {}): string {
   const hasTools = !!options.tools?.length;
   return raycastLibrary.prompt({
     preamble: RAYCAST_PREAMBLE,

@@ -14,7 +14,7 @@ export const RAYCAST_RULES = [
   "Use @OpenUrl only with https URLs you are confident exist. Never invent URLs; leave them out instead.",
   "Use @ToAssistant for follow-ups the user may want next, e.g. @ToAssistant(\"Compare the two cheapest\").",
   "Use @Copy(text) to copy a value and @Paste(text) to paste generated text into the user's app.",
-  "In a Form, give each field a name; the submit Button usually sends @ToAssistant with what to do with the values.",
+  "In a Form, give each field a name and do not bind it to a $variable: the form's field values are sent with its submit Button, usually @ToAssistant saying what to do with them.",
   "Use Detail content blocks for rich answers: Heading, Markdown, Stat, Table, BarChart, LineChart, Callout, Code.",
   "Use a Dropdown as a List's dropdown to filter by category: bind it to a $variable and choose children with a ternary.",
   "Do not use emoji in titles. Icons are Raycast icon names such as Star, Clock, Globe, Calendar, Person, Document, Link, Bolt.",
@@ -32,14 +32,11 @@ asterInfo = Detail([Heading("Aster 14"), Markdown("Light, quiet and the longest 
 kestrelInfo = Detail([Heading("Kestrel Air"), Markdown("The lightest, with the best screen of the three.")], [Label("Price", "€1,249"), Label("Weight", "1.2 kg")])
 vantaInfo = Detail([Heading("Vanta Pro 16"), Markdown("Heavier, but it has a real graphics card.")], [Label("Price", "€1,499"), Label("Weight", "2.1 kg")])`,
   `root = Form("meeting", [who, when, length, notes], send)
-who = TextField("who", "With", "Name or email", $who)
-when = DatePicker("when", "When", $when)
-length = Dropdown("length", "Length", [Option("15", "15 minutes"), Option("30", "30 minutes"), Option("60", "1 hour")], $length)
+who = TextField("who", "With", "Name or email")
+when = DatePicker("when", "When")
+length = Dropdown("length", "Length", [Option("15", "15 minutes"), Option("30", "30 minutes"), Option("60", "1 hour")], "30")
 notes = TextArea("notes", "Agenda", "What do you want to cover?")
-send = Button("Draft Invite", @ToAssistant("Draft the meeting invite from these details"), "Calendar")
-$who = ""
-$when = ""
-$length = "30"`,
+send = Button("Draft Invite", @ToAssistant("Draft the meeting invite from these details"), "Calendar")`,
   `root = Detail([title, summary, chart, table], [Label("Period", "Q4 2026"), Label("Revenue", "€4.2M"), TagList("Status", [Tag("Ahead of plan", "green")])], [Button("Copy Summary", @Copy("Q4 revenue €4.2M, up 18%"))])
 title = Heading("Q4 at a glance")
 summary = Markdown("Revenue grew **18%** on Q3, led by the Pro plan.")
@@ -48,9 +45,9 @@ table = Table(["Plan", "Customers", "Revenue"], [["Free", 8200, "€0"], ["Pro",
 ];
 
 export const RAYCAST_TOOL_EXAMPLES = [
-  `root = List([results], "Search Hacker News", topic)
-topic = Dropdown("topic", "Topic", [Option("ai", "AI"), Option("rust", "Rust")], $topic)
-$topic = "ai"
-hits = Query("search", {query: $topic}, {items: []})
-results = Section("Top stories", @Each(hits.items, "s", Item(s.title, s.source, [Note(s.points + " points", "ArrowUp")], "Document", [Button("Open in Browser", @OpenUrl(s.url))])))`,
+  `root = List([results], "Filter posts", topic)
+topic = Dropdown("topic", "Topic", [Option("raycast", "Raycast"), Option("openui", "OpenUI")], $topic)
+$topic = "raycast"
+posts = Query("search_x_posts", {query: $topic, maxItems: 10}, {items: []})
+results = Section("Latest on X", @Each(posts.items, "p", Item(p.text, "@" + p.author, [Note(p.likes + "", "Heart")], "Person", [Button("Open Post", @OpenUrl(p.url)), Button("Copy Text", @Copy(p.text))])))`,
 ];
