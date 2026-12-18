@@ -16,7 +16,7 @@ never assumed.
 | A7 | Every model source streams | 🟡 partly | Adapter tests on SSE for Gateway and Nebius; Raycast AI streamed live in probe 4. Live runs with the Gateway and Nebius keys not done yet (no keys) |
 | A8 | Monid powers real data | 🟡 partly | Unit tests for discover, price check, async polling, errors. No live call yet (no key) |
 | A9 | Errors never crash the screen | ✅ verified | `test/adversarial.test.tsx`: garbage, unknown component, failing tool, stream drop, bad URL, deep nesting, markdown injection |
-| A10 | Others can install and run it | 🟡 partly | The example builds with `ray build` and loads with `ray develop`; a clean-clone run following only the README is still to do |
+| A10 | Others can install and run it | ✅ verified | Fresh clone, README steps only: install, build, `ray build` of the example and all 295 tests pass. The example also loads with `ray develop` |
 | A11 | Looks right in both themes | ⏳ to do | Screenshots in Raycast light and dark |
 
 ## Milestones
