@@ -16,3 +16,6 @@ coverage.json
 
 # Screen recordings and screenshots (may show private things; copy reviewed ones into docs/media)
 evidence/
+
+# Private keys, never committed
+.secrets/
