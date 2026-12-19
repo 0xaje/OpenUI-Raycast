@@ -16,7 +16,7 @@
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
 ![License](https://img.shields.io/badge/license-MIT-8C847D)
 
-**[▶ Watch the 1-minute demo](#-demo)** · **[Try it with no key](#-try-it-in-two-minutes)** · **[How we built it](docs/HOW-WE-BUILT-IT.md)** · **[Guides](docs/GUIDE.md)**
+**[▶ Watch the 1-minute demo](https://youtu.be/P37s8ca5dy4)** · **[Try it with no key](#-try-it-in-two-minutes)** · **[How we built it](docs/HOW-WE-BUILT-IT.md)** · **[Guides](docs/GUIDE.md)**
 
 <br />
 
@@ -99,7 +99,9 @@ Inspect picture.</sub>
 
 ## 🎬 Demo
 
-**[VIDEO]**: 59.6 seconds, told in captions, every Raycast screen a live recording. The video is built from the
+<a href="https://youtu.be/P37s8ca5dy4"><img src="docs/media/video.png" width="640" alt="Watch the 1-minute demo on YouTube: Burn the chat. AI answers as native Raycast UI" /></a>
+
+**[▶ Watch on YouTube](https://youtu.be/P37s8ca5dy4)**: 59.6 seconds, told in captions, every Raycast screen a live recording. The video is built from the
 recordings by [`scripts/video/make_demo.py`](scripts/video/make_demo.py), with the shot list in
 [docs/submission/demo-script.md](docs/submission/demo-script.md).
 

@@ -1,7 +1,7 @@
 # Submission drafts
 
 Drafts only. The owner reviews, edits and sends everything; nothing here is posted or submitted automatically.
-The [VIDEO] links are filled in once the video is uploaded.
+The video is at https://youtu.be/P37s8ca5dy4.
 
 ## Entry form
 
@@ -12,7 +12,7 @@ The [VIDEO] links are filled in once the video is uploaded.
 - **Also:** Best Use of Monid (live data through `Query()` and `Mutation()`, priced before every call)
 - **Link:** https://github.com/0xaje/OpenUI-Raycast (submit this one)
 - **Package:** https://www.npmjs.com/package/openui-raycast
-- **Video:** [VIDEO]
+- **Video:** https://youtu.be/P37s8ca5dy4
 
 ## Post for X (tag @openuidev)
 
@@ -21,7 +21,7 @@ The [VIDEO] links are filled in once the video is uploaded.
 >
 > 59/59 + 12/12 on the official OpenUI Lang fixtures. #BurnTheChat @openuidev
 >
-> [VIDEO] https://github.com/0xaje/OpenUI-Raycast
+> https://youtu.be/P37s8ca5dy4 https://github.com/0xaje/OpenUI-Raycast
 
 Checked to fit X's 280 characters (each link counts as 23).
 
@@ -41,4 +41,4 @@ Checked to fit X's 280 characters (each link counts as 23).
 > - Proven live in Raycast for Windows with Nebius and Monid; every recording was checked frame by frame and
 >   every fault it found was fixed with a test.
 >
-> It's a package plus a complete example extension, UI Answers. Video and code: [VIDEO] https://github.com/0xaje/OpenUI-Raycast
+> It's a package plus a complete example extension, UI Answers. Video and code: https://youtu.be/P37s8ca5dy4 https://github.com/0xaje/OpenUI-Raycast
