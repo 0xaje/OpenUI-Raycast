@@ -1,7 +1,7 @@
 # Submission drafts
 
 Drafts only. The owner reviews, edits and sends everything; nothing here is posted or submitted automatically.
-Links marked [REPO] and [VIDEO] are filled in once the repo is public and the video is uploaded.
+The [VIDEO] links are filled in once the video is uploaded.
 
 ## Entry form
 
@@ -10,7 +10,7 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
   streams, on the official lang-core runtime. 59/59 and 12/12 on the official fixtures.
 - **Track:** Renderer (Firestarter)
 - **Also:** Best Use of Monid (live data through `Query()` and `Mutation()`, priced before every call)
-- **Link:** [REPO]
+- **Link:** https://github.com/0xaje/OpenUI-Raycast
 - **Video:** [VIDEO]
 
 ## Post for X (tag @openuidev)
@@ -22,7 +22,7 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
 >
 > 59/59 + 12/12 on the official OpenUI Lang fixtures, 325 tests. #BurnTheChat @openuidev
 >
-> [VIDEO] [REPO]
+> [VIDEO] https://github.com/0xaje/OpenUI-Raycast
 
 @openuidev is the handle named in the rules. Add other tags only after checking the handles yourself.
 
@@ -41,4 +41,4 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
 > - Proven live in Raycast for Windows with Nebius and Monid; every recording was checked frame by frame and
 >   every fault it found was fixed with a test.
 >
-> It's a package plus a complete example extension, UI Answers. Video and code: [VIDEO] [REPO]
+> It's a package plus a complete example extension, UI Answers. Video and code: [VIDEO] https://github.com/0xaje/OpenUI-Raycast

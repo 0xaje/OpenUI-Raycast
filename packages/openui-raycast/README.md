@@ -16,7 +16,7 @@ interactions, and all 58 renderable programs drawn as Raycast UI.
 The package is not on npm yet. Build it from this repository and add it to your extension by path:
 
 ```sh
-git clone <this repository> openui-raycast
+git clone https://github.com/0xaje/OpenUI-Raycast.git openui-raycast
 cd openui-raycast
 export OPENUI_TELEMETRY_DISABLED=1   # optional: keeps lang-core's anonymous install stats off
 npm install && npm run build

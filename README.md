@@ -47,6 +47,8 @@ You need Node 22.22.2 or newer and Raycast (macOS, or Raycast for Windows 2.18 o
 
 ```sh
 export OPENUI_TELEMETRY_DISABLED=1   # optional: lang-core's install script sends anonymous stats otherwise
+git clone https://github.com/0xaje/OpenUI-Raycast.git
+cd OpenUI-Raycast
 npm install
 npm run build
 cd examples/ui-answers
