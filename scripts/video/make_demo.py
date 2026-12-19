@@ -202,7 +202,7 @@ def s01_burn():
 
 @seg
 def s02_title():
-    d = 3.8
+    d = 3.4
     vf = words_line("So I burned the chat.", 0.05, 470, 72, {"burned"}, step=0.14, until=1.35)
     tw = right_edge("openui-raycast", BOLD, 132)
     vf += [
@@ -220,7 +220,7 @@ def s02_title():
 
 @seg
 def s03_how():
-    d = 6.2
+    d = 5.7
     bw, bh, gap, y = 360, 170, 80, 330
     x0 = (W - (4 * bw + 3 * gap)) // 2
     boxes = [("You ask", "in Raycast"), ("Nebius", "writes OpenUI Lang"),
@@ -236,7 +236,7 @@ def s03_how():
             f"drawbox=x={x}:y={yy}:w={bw}:h=6:color={accent}:t=fill:{en}",
             f"drawtext=fontfile={fpath(BOLD)}:textfile={textfile(title)}:fontsize=40:fontcolor={PAPER}"
             f":x={x}+({bw}-text_w)/2:y={yy + 46}:{a}:{en}",
-            f"drawtext=fontfile={fpath(REG)}:textfile={textfile(sub)}:fontsize=28:fontcolor={ASH}"
+            f"drawtext=fontfile={fpath(REG)}:textfile={textfile(sub)}:fontsize=30:fontcolor=0xC9C0B8"
             f":x={x}+({bw}-text_w)/2:y={yy + 104}:{a}:{en}",
         ]
 
@@ -335,7 +335,7 @@ def s05_stream():
 @seg
 def s06_details():
     return clip_seg(
-        [("02-edit-answer.mp4", 27.4, 31.2)],
+        [("02-edit-answer.mp4", 27.4, 30.7)],
         zooms=[(0.0, 1.0, 1.3, 1.45, LIST, PANEL)],
         captions=[(0.1, "Real Raycast details, tables and actions. No chat bubble.", {"real", "no"})],
     )
@@ -344,7 +344,7 @@ def s06_details():
 @seg
 def s07_edit():
     return clip_seg(
-        [("02-edit-answer.mp4", 34.8, 38.2), ("02-edit-answer.mp4", 41.0, 44.2)],
+        [("02-edit-answer.mp4", 34.8, 38.2), ("02-edit-answer.mp4", 41.0, 43.8)],
         zooms=[(0.0, 0.01, 1.0, 1.0, (0.5, 0.5), (0.5, 0.5)), (3.3, 4.3, 1.0, 1.45, (0.5, 0.5), LIST)],
         captions=[(0.15, "Change it in plain words.", {"plain"}),
                   (3.4, "Only that part is rewritten, in place.", {"only", "place"})],
@@ -364,7 +364,7 @@ def s08_added():
 @seg
 def s09_monid():
     return clip_seg(
-        [("03-monid-live-posts.mp4", 4.3, 6.1), ("03-monid-live-posts.mp4", 42.2, 47.4)],
+        [("03-monid-live-posts.mp4", 4.3, 6.1), ("03-monid-live-posts.mp4", 42.2, 46.8)],
         zooms=[(0.0, 0.01, 1.0, 1.0, (0.5, 0.5), (0.5, 0.5)), (2.0, 3.2, 1.0, 1.3, (0.5, 0.5), (0.38, 0.2))],
         captions=[(0.15, "Live data: Monid pulls real posts from X.", {"monid", "real"})],
         keys=[(1.2, "Enter")],
@@ -383,19 +383,19 @@ def s10_cost():
 @seg
 def s11_form():
     return clip_seg(
-        [("04-form-submit.mp4", 7.7, 9.7), ("04-form-submit.mp4", 13.7, 15.6),
-         ("04-form-submit.mp4", 30.2, 32.6), ("05-form-result.mp4", 0.4, 4.6)],
-        zooms=[(0.0, 0.01, 1.0, 1.0, (0.5, 0.5), (0.5, 0.5)), (2.0, 3.0, 1.0, 1.15, (0.5, 0.5), (0.5, 0.36)),
-               (5.6, 6.25, 1.15, 1.0, (0.5, 0.36), (0.5, 0.5))],
+        [("04-form-submit.mp4", 7.9, 9.5), ("04-form-submit.mp4", 13.7, 15.6),
+         ("04-form-submit.mp4", 31.2, 33.2), ("05-form-result.mp4", 0.4, 4.4)],
+        zooms=[(0.0, 0.01, 1.0, 1.0, (0.5, 0.5), (0.5, 0.5)), (1.7, 2.6, 1.0, 1.15, (0.5, 0.5), (0.5, 0.36)),
+               (4.85, 5.45, 1.15, 1.0, (0.5, 0.36), (0.5, 0.5))],
         captions=[(0.15, "Ask for a meeting, get a real form.", {"real"}),
-                  (6.35, "What you type goes straight back to the model.", {"straight", "back"})],
-        keys=[(1.4, "Enter"), (5.9, "Enter")],
+                  (5.55, "What you type goes straight back to the model.", {"straight", "back"})],
+        keys=[(1.25, "Enter"), (5.05, "Enter")],
     )
 
 
 @seg
 def s12_close():
-    d = 6.0
+    d = 5.6
     vf = [
         f"drawtext=fontfile={fpath(BOLD)}:textfile={textfile('openui-raycast')}:fontsize=120:fontcolor={PAPER}"
         f":x=(w-text_w)/2:y=300:alpha='clip(t/0.3\\,0\\,1)'",
