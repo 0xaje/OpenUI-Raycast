@@ -8,6 +8,11 @@
 - Monid: a run with two result limits is priced by the larger one, and a limit that isn't a plain positive
   number means the cost is unknown, so the run is refused.
 - Monid results are fully typed (`MonidEndpoint`, `MonidInspection`, `MonidRunResult`).
+- Streaming: a cut-off expression at the very end of a streaming answer (`m[`, `o.`, `1 +`) is held back until
+  its next characters arrive. Before, rows built from it could appear, vanish and come back (5 of the 58 official
+  programs). Text inside strings is never held back.
+- `npm run report:streaming`: every official program and sample streamed one character at a time, measured for
+  removed rows, reordered rows, screen switches and time to first content.
 - A refused `@OpenUrl` (not http or https) now shows a toast instead of doing nothing.
 - UI Answers: the Monid limit is never raised by mistake. 0 means no paid calls, "$0.01" and "0,01" read as
   0.01, and unreadable input allows no paid calls (it used to fall back to $0.05).

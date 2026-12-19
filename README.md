@@ -230,12 +230,34 @@ streaming. All **328 tests** pass (`npm test`, 19 Dec 2026). The fixtures are co
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT, licence included) and are never edited to make a test pass.
 
+## Streaming quality: measured, not just shown
+
+From `npm run report:streaming`. Every official program and every Browse Examples sample is streamed **one
+character at a time**, and the screen is read after every character: about 10,000 screens in all.
+
+| Measure | Official programs (58) | Samples shaped like real answers (6) |
+|---|---|---|
+| A row or field removed while streaming | **0** | **0** |
+| Rows or fields reordered while streaming | **0** | **0** |
+| Screen type switched while streaming | 3 | 1 |
+| First content on screen, median | after **50%** of the text | after **12%** of the text |
+
+How we got the zeros: the first run of this report found 5 official programs whose rows flickered. A half-written
+expression such as `m[` was briefly read as empty values, so rows appeared, vanished and came back. While an
+answer streams, a cut-off expression at the very end is now held back until its next characters arrive. Text
+inside a string is never held back, so words still appear as they are written. The test fails if any row is ever
+removed or reordered again.
+
+The screen switches are honest too. They only happen with the general components, where the screen type is chosen
+from what has arrived so far (a text-only start shows as a page, then becomes a list when the list arrives).
+Answers written for Raycast name their screen first (`List`, `Grid`, `Detail`, `Form`), so they never switch.
+
 ### For the judges: where to look
 
 | Criterion | What to check | Where |
 |---|---|---|
 | **Spec coverage** | The four results above, reproducible with one command | `npm run coverage:spec` · [conformance.test.ts](packages/openui-raycast/test/conformance.test.ts) · [interactions.test.tsx](packages/openui-raycast/test/interactions.test.tsx) |
-| **Streaming** | Stable ids, no fake rows, stream equals one-shot, typed text survives | [render-fixtures.test.tsx](packages/openui-raycast/test/render-fixtures.test.tsx) · the GIF above · [probe findings](spikes/raycast-probe/FINDINGS.md) |
+| **Streaming** | Stable ids, no fake rows, no flicker (measured), stream equals one-shot, typed text survives | `npm run report:streaming` · [streaming-quality.test.tsx](packages/openui-raycast/test/streaming-quality.test.tsx) · [render-fixtures.test.tsx](packages/openui-raycast/test/render-fixtures.test.tsx) · the GIF above · [probe findings](spikes/raycast-probe/FINDINGS.md) |
 | **Code quality** | A pure compiler, one hook, one component, strict TypeScript, adversarial tests | [src/lower](packages/openui-raycast/src/lower) · [docs/lowering.md](docs/lowering.md) · [adversarial.test.tsx](packages/openui-raycast/test/adversarial.test.tsx) |
 | **Install and example** | Clone, install and run, following this README only (checked on a fresh clone) | [Try it](#try-it-in-two-minutes) · [examples/ui-answers](examples/ui-answers) |
 | **Best Use of Monid** | Live data only through `Query`/`Mutation`, priced first, shown in the demo | [src/tools/monid.ts](packages/openui-raycast/src/tools/monid.ts) · [monid.test.ts](packages/openui-raycast/test/monid.test.ts) |

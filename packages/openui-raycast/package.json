@@ -48,6 +48,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "coverage:spec": "node scripts/coverage.mjs",
+    "report:streaming": "node scripts/streaming-report.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "peerDependencies": {

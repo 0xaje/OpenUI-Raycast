@@ -14,6 +14,7 @@ import {
   type ToolProviderInput,
 } from "@openuidev/lang-core/runtime";
 import { useEffect, useLayoutEffect, useReducer, useRef } from "react";
+import { settledPrefix } from "./settled";
 
 export interface RuntimeInputs {
   library: Library<any, any>;
@@ -61,8 +62,10 @@ export function useOpenUIRuntime(inputs: RuntimeInputs): RuntimeOutput {
   }
   const h = holder.current;
 
-  // render() is memoized: it returns the same objects while nothing changed.
-  const out = h.runtime.render(inputs.response, inputs.isStreaming);
+  // render() is memoized: it returns the same objects while nothing changed. While streaming, a cut-off
+  // expression at the very end is held back, so half-written values never flash on screen (settled.ts).
+  const text = inputs.isStreaming && inputs.response ? settledPrefix(inputs.response) : inputs.response;
+  const out = h.runtime.render(text, inputs.isStreaming);
 
   // After every render: mount the first time, commit afterwards (keyed inside; repeats are no-ops).
   useLayoutEffect(() => {

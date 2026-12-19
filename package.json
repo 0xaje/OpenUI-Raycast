@@ -10,7 +10,8 @@
     "build": "npm run build -w openui-raycast",
     "test": "npm test -w openui-raycast",
     "typecheck": "npm run typecheck -w openui-raycast",
-    "coverage:spec": "npm run coverage:spec -w openui-raycast"
+    "coverage:spec": "npm run coverage:spec -w openui-raycast",
+    "report:streaming": "npm run report:streaming -w openui-raycast"
   },
   "engines": {
     "node": ">=22.22.2"

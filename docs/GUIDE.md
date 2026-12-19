@@ -116,12 +116,17 @@ The full API is in the [package README](../packages/openui-raycast/README.md), a
 ```sh
 npm test               # all 328 tests
 npm run coverage:spec  # the official OpenUI Lang 1.0 suite
+npm run report:streaming  # streaming quality, one character at a time
 ```
 
 `coverage:spec` prints the four results in the README: 59/59 Level-1 cases, 59/59 through `standardLibrary`,
 12/12 interactions, and 58/58 programs streamed in chunks ending on the one-shot screen. The fixtures in
 `packages/openui-raycast/test/fixtures/1.0` are OpenUI's own, copied unchanged with their MIT licence, and never
 edited to make a test pass.
+
+`report:streaming` streams every official program and every sample one character at a time and reads the screen
+after each character. It prints how many rows were removed or reordered mid-stream (0 is required; the test fails
+otherwise), how often the screen type switched, and how early the first content appeared.
 
 ## 8. Rebuild the demo video
 

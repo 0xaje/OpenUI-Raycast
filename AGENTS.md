@@ -37,6 +37,7 @@ npm run build                # the package (tsup); first, because the type check
 npm test                     # vitest (the package's tests)
 npm run typecheck
 npm run coverage:spec        # the official OpenUI Lang 1.0 suite
+npm run report:streaming     # streaming quality: no row removed or reordered, one character at a time
 cd examples/ui-answers && npm install && npm run dev    # run the extension in Raycast
 python scripts/video/make_demo.py                      # rebuild the demo video (FFmpeg, evidence/)
 ```

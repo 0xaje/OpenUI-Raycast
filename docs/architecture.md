@@ -14,7 +14,9 @@ flowchart LR
 
 1. **The model writes OpenUI Lang.** `useOpenUIStream` sends the question with a system prompt generated from
    the component library, then collects the answer as it streams. It hands the text on at most every 100 ms.
-2. **lang-core runs it.** The official runtime parses the text so far, evaluates it, keeps form state and
+2. **lang-core runs it.** While the answer streams, a cut-off expression at the very end (`m[`, `o.`, `1 +`) is
+   held back until its next characters arrive, so half-written values never flash on screen
+   ([settled.ts](../packages/openui-raycast/src/runtime/settled.ts)). The official runtime parses the text so far, evaluates it, keeps form state and
    `$variables`, runs queries once streaming ends, and runs action plans when a button is pressed.
 3. **`lower()` compiles it.** The evaluated tree becomes a Screen model: plain data saying which Raycast screen
    to draw, with its sections, rows, fields, markdown and actions. It is pure and deterministic, so every official
