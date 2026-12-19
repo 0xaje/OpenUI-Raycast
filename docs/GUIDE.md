@@ -16,7 +16,8 @@ Everything you need, one area at a time. Each guide is a few steps you can follo
 
 ## 1. Run the example in Raycast
 
-You need Node 22.22.2 or newer and Raycast (macOS, or Raycast for Windows 2.18 or newer).
+You need Node 22.22.2 or newer and Raycast. Everything was tested on Raycast for Windows 2.18. macOS uses the
+same extension API, but we haven't tested it ourselves.
 
 ```sh
 export OPENUI_TELEMETRY_DISABLED=1   # optional: lang-core's install script sends anonymous stats otherwise

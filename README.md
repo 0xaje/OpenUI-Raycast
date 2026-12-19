@@ -11,7 +11,7 @@
 ![Spec](https://img.shields.io/badge/OpenUI%20Lang%201.0-59%2F59%20%C2%B7%2012%2F12-FF5A1F)
 ![Tests](https://img.shields.io/badge/tests-325%20passing-2FBF71)
 ![Built on](https://img.shields.io/badge/built%20on-%40openuidev%2Flang--core%201.3.1-16120F)
-![Raycast](https://img.shields.io/badge/Raycast-macOS%20%C2%B7%20Windows-FF6363)
+![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
 ![License](https://img.shields.io/badge/license-MIT-8C847D)
 
 **[▶ Watch the 1-minute demo](#-demo)** · **[Try it with no key](#-try-it-in-two-minutes)** · **[How we built it](docs/HOW-WE-BUILT-IT.md)** · **[Guides](docs/GUIDE.md)**
@@ -157,7 +157,8 @@ results = Section("Latest on X", @Each(posts.items, "p",
 
 ## 🚀 Try it in two minutes
 
-You need **Node 22.22.2+** and **Raycast** (macOS, or Raycast for Windows 2.18+).
+You need **Node 22.22.2+** and **Raycast** (Raycast for Windows 2.18+, where we tested everything, or macOS,
+which uses the same extension API but which we haven't tested ourselves).
 
 ```sh
 git clone https://github.com/0xaje/OpenUI-Raycast.git
