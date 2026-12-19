@@ -322,7 +322,7 @@ example extension. The extension builds with Raycast's CLI and runs in Raycast f
 Nebius, Monid and the OpenUI Gateway. Raycast AI was verified in a probe. **Honest note:** the Gateway's free
 models failed upstream on the morning of 19 Dec 2026, when the demo was recorded, so Nebius answered the demo. The
 same day, after the provider recovered, the Gateway answered live too. **On npm:**
-[openui-raycast 0.1.0](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
+[openui-raycast 0.1.1](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026; 0.1.0 came first the same day), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
 
 ## Roadmap
 

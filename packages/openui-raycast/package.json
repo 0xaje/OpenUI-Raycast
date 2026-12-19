@@ -1,6 +1,6 @@
 {
   "name": "openui-raycast",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Render OpenUI Lang as native Raycast UI while it streams: List, Grid, Detail, Form and actions.",
   "author": "Aje Oluwaseun Isaac (https://github.com/0xaje)",
   "repository": {

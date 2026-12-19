@@ -52,7 +52,7 @@ comes from that round.
    ✅ OpenUI Gateway live (later on 19 Dec, after failing upstream that morning). Not done: the Monid limit-refusal test with a real key
    (B6; covered by unit tests), extra Monid tools (B5).
 5. **Launch.** ✅ Public repo: github.com/0xaje/OpenUI-Raycast (pushed with the owner's yes, 19 Dec). ⏳ Video
-   upload, post tagging @openuidev, submission with Best Use of Monid: each needs the owner. ✅ npm: openui-raycast 0.1.0 published by the owner (19 Dec), checked by building UI Answers against the npm copy.
+   upload, post tagging @openuidev, submission with Best Use of Monid: each needs the owner. ✅ npm: openui-raycast 0.1.1 (after 0.1.0) published by the owner (19 Dec), checked by building UI Answers against the npm copy.
 
 ## Money spent on the live round
 
