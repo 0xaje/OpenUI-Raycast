@@ -80,6 +80,13 @@ It's two things in one repo:
 
 <table>
 <tr>
+<td width="50%"><img src="docs/media/edit.gif" alt="Edit Answer: 'Add a fourth laptop under €900' is typed and applied; the same list keeps its three laptops and gains a fourth, the Acer Aspire 14 AI at €849" /><br /><sub><b>Edit in place, live.</b> "Add a fourth laptop under €900": the same screen gains one row, and the rest stay put.</sub></td>
+<td width="50%"><img src="docs/media/form.gif" alt="A meeting form streams in field by field, a title is typed, and the form is submitted; the model drafts the invite from the typed values" /><br /><sub><b>A form, live.</b> The fields stream in, you type, and what you typed goes back to the model.</sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
 <td width="50%"><img src="docs/media/list.png" alt="A native Raycast list of three light laptops with price tags and battery life, from a live Nebius answer" /><br /><sub><b>Compare.</b> A native List with tags and a "Decide" section, from a live Nebius answer.</sub></td>
 <td width="50%"><img src="docs/media/comparison.png" alt="A side-by-side table of three laptops: price, weight, chip, RAM, display, battery" /><br /><sub><b>Go deeper.</b> Enter pushes a Detail: a side-by-side table with metadata.</sub></td>
 </tr>
@@ -93,9 +100,9 @@ It's two things in one repo:
 </tr>
 </table>
 
-<sub>All screenshots: Raycast for Windows 2.18, dark theme, 18–19 Dec 2026, live answers from Nebius
-(`deepseek-ai/DeepSeek-V4.1-Flash-1017`) and Monid. The only change: the mouse pointer was removed from the
-Inspect picture.</sub>
+<sub>All screenshots and GIFs: Raycast for Windows 2.18, dark theme, 18–19 Dec 2026, live answers from Nebius
+(`deepseek-ai/DeepSeek-V4.1-Flash-1017`) and Monid. The GIFs are cut from the same recordings, with only waiting time
+removed. The only other change: the mouse pointer was removed from the Inspect picture.</sub>
 
 ## Demo
 
