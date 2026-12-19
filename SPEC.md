@@ -35,7 +35,8 @@ neither lets the model choose the screen.
 tested, so a developer can predict exactly what any OpenUI program becomes. Streaming is stable: ids come from
 OpenUI statement ids, so rows, selection and typed values survive every chunk.
 
-**Shortest path to value.** `npm i openui-raycast`, then one component:
+**Shortest path to value.** `npm i openui-raycast` (once it is on npm; until then, install from the repo by path,
+see the package README), then one component:
 
 ```tsx
 <OpenUIView prompt={question} model={raycastAI()} />
@@ -55,7 +56,8 @@ OpenUI statement ids, so rows, selection and typed values survive every chunk.
 ## 3. Users, use cases and flows
 
 ### 3.1 Developer flow (package)
-1. Install: `npm i openui-raycast @openuidev/lang-core zod` inside a Raycast extension.
+1. Install: `npm i openui-raycast @openuidev/lang-core zod` inside a Raycast extension (before the npm
+   release: build this repo and install `packages/openui-raycast` by path).
 2. Render: `<OpenUIView prompt={…} model={…} />`, optionally with `library`, `tools`, `onAction`.
 3. Customise: extend `raycastLibrary` with their own components (`library.extend`) or write a pure lowering for a
    component.

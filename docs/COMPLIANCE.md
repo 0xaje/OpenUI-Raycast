@@ -1,6 +1,6 @@
 # Compliance checklist: Burn The Chat 2026, Renderer track
 
-Checked 18 Dec 2026 against burnthechat.com (home, rules, FAQ, Monid panel, leaderboard), openui.com/docs/integrations,
+Checked 18 Dec 2026 (rules re-read 19 Dec) against burnthechat.com (home, rules, FAQ, Monid panel, leaderboard), openui.com/docs/integrations,
 the OpenUI Lang 1.0 spec and fixtures (github.com/thesysdev/openui/spec), the official cookbook
 (github.com/thesysdev/burn-the-chat-cookbook) and the OpenUI agent skill (github.com/thesysdev/skills).
 Status key: ✅ done · 🔨 to build · 🔑 needs the user (account/key) · ⏳ at submission.
@@ -22,11 +22,11 @@ Status key: ✅ done · 🔨 to build · 🔑 needs the user (account/key) · �
 | Reads OpenUI Lang and draws **native** UI in the stack | ✅ List, Grid, Detail, Form, action panels, pushed screens |
 | Renders **while the answer streams**, not only at the end | ✅ 58/58 programs streamed in chunks end on the one-shot screen; probes 1, 2, 5 in Raycast |
 | Others can **install it and run your example**; **install steps** included | ✅ fresh clone following only the README installs, builds and passes every test |
-| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | ✅ 59/59 · 12/12 · 58/58, 325 tests; ✅ checked in Raycast for Windows with the samples; ⏳ live check with keys |
+| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | ✅ 59/59 · 12/12 · 58/58, 325 tests; ✅ checked in Raycast for Windows with the samples; ✅ live with Nebius and Monid (19 Dec) |
 
 Spec coverage is measured against the language, so the official suite is the yardstick:
-**58 Level-1 program cases** across 8 areas (actions, editing, entry, errors, evaluation, grammar, state, streaming)
-and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Target: 58/58 and 12/12, published with a runnable harness.
+**59 Level-1 cases** (58 programs and 1 library check) across 8 areas (actions, editing, entry, errors, evaluation, grammar, state, streaming)
+and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Result: 59/59 and 12/12, with a runnable harness (`npm run coverage:spec`).
 
 ## 3. Submission (⏳)
 
@@ -42,12 +42,12 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Target: 58/58 and 1
 |---|---|---|---|
 | **OpenUI `@openuidev/lang-core` 1.3.1** | Mandatory | Parser, streaming parser, evaluator, `library.prompt()`, `createRendererRuntime` (state, queries, mutations, actions) | ✅ installed (probe) |
 | **OpenUI Lang 1.0 conformance fixtures** | The spec | Conformance harness (Level 1 + Level 2) | ✅ vendored unchanged in `test/fixtures/1.0` |
-| **OpenUI Gateway** (`https://api.thesys.dev/v1`, OpenAI-compatible, `THESYS_API_KEY`) | Organiser's own inference; free model `google/gemini-4-hydrogen-free`, free plan 3,000 calls/month; `cloud: true` prompts are **validated and corrected against the library while streaming** | ✅ `openUIGateway()` source with the cloud prompt; ⏳ live run | 🔑 user creates key (`npx @openuidev/cli@latest generate-api-key` or console.thesys.dev) |
+| **OpenUI Gateway** (`https://api.thesys.dev/v1`, OpenAI-compatible, `THESYS_API_KEY`) | Organiser's own inference; free model `google/gemini-4-hydrogen-free`, free plan 3,000 calls/month; `cloud: true` prompts are **validated and corrected against the library while streaming** | ✅ `openUIGateway()` source with the cloud prompt; 🟡 key valid, free models failed upstream on 19 Dec (PROGRESS.md, A7) | ✅ key created by the owner |
 | **OpenUI agent skill** (`npx skills add thesysdev/skills`) | Recommended on "Get started" | Reference for us while building (already read from the repo) | ❌ not installed (optional) |
 | **Raycast** `@raycast/api` 2.18.0 + Raycast for Windows 2.18 | The platform | Native UI target | ✅ both installed and verified |
 | **Raycast AI** (`AI.ask`) | Platform | Zero-key model for Pro users | ✅ verified streaming (Pro trial) |
-| **Monid** (tool layer: 4,500+ tools, REST `https://api.monid.ai`, MCP `https://mcp.monid.ai/v1`, `MONID_API_KEY`) | **$1,500 Best Use of Monid** bonus, any track; $10 credits for new accounts | ✅ `createMonid()` tools (`search_x_posts`, `monid_discover`, `monid_run`), priced first; ⏳ live run | ❌ not installed; 🔑 user creates account + key, claims $10 |
-| **Nebius Token Factory** (`NEBIUS_API_KEY`, model `deepseek-ai/DeepSeek-V4.1-Flash-1017`) | Credits partner: $50 to every participant + up to $50 via AI Builder Program | ✅ `nebius()` source; ⏳ live run | no package needed; 🔑 user claims credits + key |
+| **Monid** (tool layer: 4,500+ tools, REST `https://api.monid.ai`, MCP `https://mcp.monid.ai/v1`, `MONID_API_KEY`) | **$1,500 Best Use of Monid** bonus, any track; $10 credits for new accounts | ✅ `createMonid()` tools (`search_x_posts`, `monid_discover`, `monid_run`), priced first; ✅ live X search, $0.0076 | no package needed (REST); ✅ key created, $10 claimed |
+| **Nebius Token Factory** (`NEBIUS_API_KEY`, model `deepseek-ai/DeepSeek-V4.1-Flash-1017`) | Credits partner: $50 to every participant + up to $50 via AI Builder Program | ✅ `nebius()` source; ✅ every live answer in the demo | no package needed; ✅ key created |
 | `@raycast/utils` 2.3.3 | Platform helper | Not needed yet | ❌ add only if used |
 
 ## 5. Tools on this machine
@@ -55,9 +55,9 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Target: 58/58 and 1
 | Tool | Status |
 |---|---|
 | Node 26.14, npm 11.21, git 2.45 | ✅ |
-| GitHub CLI (`gh`) | ❌ not installed; needed to create the private repo |
-| npm account for publishing `openui-raycast` | 🔑 user |
-| API keys in environment | none set (`THESYS_API_KEY`, `MONID_API_KEY`, `NEBIUS_API_KEY` all absent) |
+| GitHub CLI (`gh`) | not needed: the owner creates the repo on github.com |
+| npm account for publishing `openui-raycast` | not planned before judging |
+| API keys | typed by the owner into Raycast's preferences; never in the repo, environment files or chat |
 
 ## 6. Privacy and safety notes
 

@@ -15,4 +15,14 @@ First version of `openui-raycast`.
 - Restored form values (`initialState`); `persistableState` never keeps passwords.
 - Progress and failure reasons for mutations; ⌘1 to ⌘9 for the model's actions.
 - A safety net: a screen that throws shows a message instead of crashing the command.
-- Conformance: 59/59 programs, 59/59 through `standardLibrary`, 12/12 interactions, 58/58 rendered.
+- Conformance: 59/59 Level-1 cases, 59/59 through `standardLibrary`, 12/12 interactions, 58/58 rendered.
+
+Fixed after checking in Raycast for Windows and in the live round (18–19 Dec 2026):
+
+- "Building the answer…" while a List or Grid waits for its first row (it said "No Results").
+- An edit keeps its screen until the patch arrives (it flashed "Nothing to show").
+- Children written as a list inside a list are drawn, in order.
+- When a List asks for a side panel, an item's Detail in its `screen` slot fills the panel.
+- The prompt says its example names are placeholders, so answers use real products.
+- A form dropdown starts on the answer's default; colour tiles keep the grid's shape; a table under a heading
+  keeps its column names.

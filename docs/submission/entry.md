@@ -7,7 +7,7 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
 
 - **Name:** openui-raycast
 - **One line:** OpenUI Lang rendered as native Raycast UI (lists, grids, forms and reports) while the answer
-  streams, on the official lang-core runtime.
+  streams, on the official lang-core runtime. 59/59 and 12/12 on the official fixtures.
 - **Track:** Renderer (Firestarter)
 - **Also:** Best Use of Monid (live data through `Query()` and `Mutation()`, priced before every call)
 - **Link:** [REPO]
@@ -20,7 +20,7 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
 > Ask a question, get a real Raycast List, Grid, Form or report, built row by row. Edit it in place, and pull
 > live data through Monid.
 >
-> 59/59 + 12/12 on the official OpenUI Lang fixtures. #BurnTheChat @openuidev
+> 59/59 + 12/12 on the official OpenUI Lang fixtures, 325 tests. #BurnTheChat @openuidev
 >
 > [VIDEO] [REPO]
 
@@ -38,4 +38,7 @@ Links marked [REPO] and [VIDEO] are filled in once the repo is public and the vi
 > - Edit mode: say what to change, and the model sends only a patch that updates the screen in place.
 > - Live data through Monid, with every call priced first and refused above your limit.
 >
-> It's an npm package plus a complete example extension, UI Answers. Video and code: [VIDEO] [REPO]
+> - Proven live in Raycast for Windows with Nebius and Monid; every recording was checked frame by frame and
+>   every fault it found was fixed with a test.
+>
+> It's a package plus a complete example extension, UI Answers. Video and code: [VIDEO] [REPO]

@@ -1,5 +1,11 @@
 # Demo video script (about 1 minute)
 
+**Built.** The final cut is made by `scripts/video/make_demo.py` (59.6 s, text only, word-by-word captions,
+self-made sound effects) from the live recordings. The plan below was the starting point; the cut follows it
+except where noted in the script: Nebius answered instead of the Gateway, and the end card shows the test
+results instead of `npm i` (the package is not on npm yet); the repo link goes on it once the repo is public.
+
+
 Recorded in Raycast with real model answers. Every shot is a real screen; nothing is mocked. Captions on screen,
 no voice needed. Each shot is recorded as its own clip, so one retake doesn't need a new session.
 

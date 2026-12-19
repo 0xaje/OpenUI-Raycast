@@ -63,3 +63,25 @@ landing page.
 Package `openui-raycast` (says exactly what it is, free on npm). Example extension **UI Answers** (a noun, per
 Raycast naming), with commands *Ask with UI*, *Browse Examples* and *Inspect Answer*. Sponsors are credited in the
 README; no sponsor logos in the extension, and nothing implies endorsement.
+
+### D13. Nebius answers the live demo; the Gateway stays the default (19 Dec 2026)
+On 19 Dec the Gateway's free models failed upstream: a 403 from the provider's billing account, then an
+internal server error. The `:free` models ask for credits or your own provider key. Our key itself was valid. The
+rules say "Any LLM", so every live answer in the video comes from Nebius, which worked every time. The Gateway
+stays the default in UI Answers because it is the organiser's service and a refused request (401 or 403) opens
+the preferences first, where Nebius is one choice away. *Would change if:* the owner prefers Nebius as the default.
+
+### D14. Only real recordings, and fix what the camera finds
+Every screen in the video is a live recording; nothing is mocked or edited to look better. Recordings were checked
+frame by frame, and each fault found that way (eight in total) was fixed in the code with a test, not cut around.
+Test pictures from before the live round were never used as evidence.
+
+### D15. A text-only video, built by a script
+No voice: captions reveal word by word, key words in ember, with key caps for the shortcuts. The video is drawn
+by `scripts/video/make_demo.py` with FFmpeg, and the sound effects are synthesised there, so there is no
+third-party audio and any change is a rebuild. Kept under 60 seconds because the rules ask for "about a minute".
+
+### D16. Tolerant of how models really write
+Live answers used shapes the examples never showed: a list inside a list, and an Item's Detail in its `screen`
+slot. The renderer accepts both (flattening, and using that Detail as the side panel when the List asks for one)
+instead of failing quietly, and the prompt now says the example names are placeholders.

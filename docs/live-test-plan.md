@@ -40,3 +40,21 @@ Follow `docs/submission/demo-script.md`. Record each shot as its own clip, capti
 `scripts/video/caption.sh`, and join the parts with `scripts/video/build.sh`. The cards come from
 `scripts/video/card.sh`. Check the final cut with `frames.sh` and keep it to about a minute. The owner reviews
 it before uploading.
+
+## Results (18 and 19 Dec 2026, Raycast for Windows 2.18)
+
+| # | Result |
+|---|---|
+| A1–A9 | ✅ Passed with the samples, in dark and light. Seven faults found and fixed first (PROGRESS.md, A16) |
+| B1 | 🟡 OpenUI Gateway: the key is valid, but its free models failed upstream (a 403 from the provider's billing account, then an internal server error; the `:free` models ask for credits or your own key). Nebius was used for every live answer instead |
+| B2 | ✅ Edit Answer, "Add a fourth laptop under €900": one laptop added, the other rows kept, in place |
+| B3 | ✅ The meeting form: values typed and picked were submitted, and the model drafted the invite from them |
+| B4 | ✅ Monid: a real X post through `Query()`; Inspect Answer showed 1 call, $0.0076 (limit $0.01) |
+| B5 | Not run (extra Monid tools are optional) |
+| B6 | Not run with a real key; the refusal above the limit is covered by `test/monid.test.ts` |
+| B7 | ✅ Nebius (`deepseek-ai/DeepSeek-V4.1-Flash-1017`): every live answer in the video |
+| B8 | Raycast AI streamed in probe 4 (Pro trial); not repeated in the live round |
+| C | ✅ The video is built by `scripts/video/make_demo.py` from these recordings (59.6 s) |
+
+Eight more faults surfaced in the live round, all fixed (PROGRESS.md, A17). Screenshots and clips stay in the
+git-ignored `evidence/` folder until the owner approves copying some into `docs/media/`.

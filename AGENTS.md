@@ -23,17 +23,20 @@ example and a ~1-minute video on YouTube or Loom. Rules and sources are in `docs
 ```
 packages/openui-raycast/   the npm package (src/{library,lower,runtime,render,stream,tools,components}, test/)
 examples/ui-answers/       the Raycast extension that uses it
-docs/                      COMPLIANCE, BRAND, lowering rules, coverage (generated)
+docs/                      GUIDE, HOW-WE-BUILT-IT, architecture, lowering rules, COMPLIANCE, BRAND, submission drafts
+scripts/video/             screen recording and the demo video builder
 spikes/raycast-probe/      the go/no-go probes and their findings (evidence; don't delete)
 ```
 
 ## Commands
 ```
 npm install                  # root; telemetry off: set OPENUI_TELEMETRY_DISABLED=1
-npm test                     # vitest, all packages
+npm test                     # vitest (the package's tests)
 npm run typecheck
-npm run build                # package (tsup) + extension (ray build)
-npm run dev -w ui-answers    # run the extension in Raycast
+npm run build                # the package (tsup)
+npm run coverage:spec        # the official OpenUI Lang 1.0 suite
+cd examples/ui-answers && npm install && npm run dev    # run the extension in Raycast
+python scripts/video/make_demo.py                      # rebuild the demo video (FFmpeg, evidence/)
 ```
 
 ## Coding standards
