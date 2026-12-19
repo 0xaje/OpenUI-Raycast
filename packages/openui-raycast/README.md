@@ -8,7 +8,7 @@ jumps, and what the user types survives every update.
 
 Parsing, state, queries, mutations and actions run on the official
 [`@openuidev/lang-core`](https://www.npmjs.com/package/@openuidev/lang-core) runtime, so they behave like
-OpenUI's reference renderer. Checked against the official OpenUI Lang 1.0 fixtures: 59/59 programs, 12/12
+OpenUI's reference renderer. Checked against the official OpenUI Lang 1.0 fixtures: 59/59 Level-1 cases, 12/12
 interactions, and all 58 renderable programs drawn as Raycast UI.
 
 ## Install
@@ -72,9 +72,9 @@ A source turns a request into a stream of text. Keys are only sent to that provi
 
 | Source | Needs |
 |---|---|
-| `openUIGateway({ apiKey, model? })` | A free OpenUI Cloud key. Recommended: OpenUI's own service, free model by default, output corrected against the library while it streams |
+| `openUIGateway({ apiKey, model? })` | An OpenUI Cloud key. OpenUI's own service, free model by default, output corrected against the library while it streams (its free models failed upstream for us on 19 Dec 2026) |
 | `raycastAI({ model?, creativity? })` | Raycast Pro or the AI add-on; without it, a plain message says to pick another source |
-| `nebius({ apiKey, model? })` | A Nebius Token Factory key |
+| `nebius({ apiKey, model? })` | A Nebius Token Factory key. Every live answer in our demo came from here |
 | `openAICompatible({ baseUrl, apiKey, model })` | Any OpenAI-compatible chat completions API |
 | `replay(text, { chunkSize?, intervalMs? })` | Nothing: plays back recorded text at model speed |
 

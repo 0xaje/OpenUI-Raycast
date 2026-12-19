@@ -51,8 +51,8 @@ comes from that round.
    ✅ The demo video is built from those recordings (`scripts/video/make_demo.py`, 59.6 s, text only).
    Not done: OpenUI Gateway live (its free models failed upstream), the Monid limit-refusal test with a real key
    (B6; covered by unit tests), extra Monid tools (B5).
-5. **Launch.** Public repo, video upload, post tagging @openuidev, submission with Best Use of Monid: ⏳ each needs
-   the owner's approval. npm publish: not planned before judging; install from the repo.
+5. **Launch.** ✅ Public repo: github.com/0xaje/OpenUI-Raycast (pushed with the owner's yes, 19 Dec). ⏳ Video
+   upload, post tagging @openuidev, submission with Best Use of Monid: each needs the owner. npm publish: not planned before judging; install from the repo.
 
 ## Money spent on the live round
 
@@ -61,6 +61,4 @@ Gateway $0 (the account refuses overage, so it cannot charge).
 
 ## Needed from the owner
 
-- The GitHub repo address, then a yes before the first push.
-- Your Raycast username (for the manifest `author`) and the name for the MIT copyright line.
 - The video uploaded to YouTube or Loom, the post on X or LinkedIn, and the submission.

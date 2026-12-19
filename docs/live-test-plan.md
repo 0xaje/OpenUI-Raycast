@@ -36,10 +36,10 @@ A step passes only when the screenshot shows it. Any failure is fixed, retested 
 
 ## Part C: the demo video
 
-Follow `docs/submission/demo-script.md`. Record each shot as its own clip, caption it with
-`scripts/video/caption.sh`, and join the parts with `scripts/video/build.sh`. The cards come from
-`scripts/video/card.sh`. Check the final cut with `frames.sh` and keep it to about a minute. The owner reviews
-it before uploading.
+Follow `docs/submission/demo-script.md`. Record each shot as its own clip with `scripts/video/record.sh`, then
+build the cut with `scripts/video/make_demo.py` (it replaced the first toolkit: `caption.sh`, `card.sh`,
+`build.sh`, kept for quick one-off clips). Check the final cut with `frames.sh` and keep it under a minute. The
+owner reviews it before uploading.
 
 ## Results (18 and 19 Dec 2026, Raycast for Windows 2.18)
 

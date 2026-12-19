@@ -25,8 +25,9 @@ chart SVGs, tag colours and README media. Chart colours were chosen to read on b
 
 ## Type
 
-Raycast draws all UI text in its own system font, so there's nothing to choose there. README and media headings:
-**Inter** (semibold, tight tracking). Code and OpenUI Lang: **JetBrains Mono**.
+Raycast draws all UI text in its own system font, so there's nothing to choose there. The video uses **Segoe UI**
+(Semibold for headings), the Windows system font it was built on. Code and OpenUI Lang: the reader's monospace
+font.
 
 ## Iconography
 

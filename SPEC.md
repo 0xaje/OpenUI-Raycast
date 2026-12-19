@@ -8,14 +8,15 @@ screens (List, Grid, Detail, Form, ActionPanel, push navigation) and keeps those
 into before the answer ends, selection that never jumps, actions that run OpenUI's action plans, and queries
 backed by real tools.
 
-Facts come from official sources read on 18 Dec 2026 (see `docs/COMPLIANCE.md`). Anything not yet verified on a
-running Raycast is marked **(to verify)**.
+Facts come from official sources read on 18 Dec 2026 (see `docs/COMPLIANCE.md`). This is the plan we built
+from; what is proven, and how, is in `PROGRESS.md`. Where the build differs from the plan, this file now
+describes the build.
 
 ---
 
 ## 1. Product story
 
-**The problem.** Raycast is where people already go for quick answers: 20,000+ developers build extensions for it.
+**The problem.** Raycast is where people already go for quick answers, and developers extend it with their own commands.
 But when an AI command answers, it answers in paragraphs. A question that needs "three options to compare, with
 actions" gets a wall of markdown. Extension developers who want better have to hand-code every screen for every
 possible answer, which is impossible for open-ended AI output.
@@ -39,7 +40,8 @@ OpenUI statement ids, so rows, selection and typed values survive every chunk.
 see the package README), then one component:
 
 ```tsx
-<OpenUIView prompt={question} model={raycastAI()} />
+const answer = useOpenUIStream({ source: nebius({ apiKey }), messages });
+return <OpenUIView response={answer.response} isStreaming={answer.isStreaming} isWaiting={answer.isWaiting} />;
 ```
 
 ## 2. Scope: what we build and what we leave out
@@ -58,9 +60,10 @@ see the package README), then one component:
 ### 3.1 Developer flow (package)
 1. Install: `npm i openui-raycast @openuidev/lang-core zod` inside a Raycast extension (before the npm
    release: build this repo and install `packages/openui-raycast` by path).
-2. Render: `<OpenUIView prompt={…} model={…} />`, optionally with `library`, `tools`, `onAction`.
-3. Customise: extend `raycastLibrary` with their own components (`library.extend`) or write a pure lowering for a
-   component.
+2. Render: `useOpenUIStream({ source, messages })` streams the answer and `<OpenUIView response={…} />` draws it,
+   optionally with `library`, `tools`, `hostActions` and `onError`.
+3. Customise: pick `raycastLibrary` or `standardLibrary`, add host actions, or call the pure `lower()` and draw
+   the Screen model with `ScreenView`.
 4. Test: `lower(tree)` is pure, so they snapshot-test their screens without Raycast.
 
 ### 3.2 End-user flow (example extension "UI Answers")
@@ -69,8 +72,8 @@ Commands (Raycast naming: verb + noun):
 | Command | What it does |
 |---|---|
 | **Ask with UI** | Type a question; the answer streams in as a native screen. Follow-ups (`@ToAssistant`) stream the next screen in place, with Esc to go back. |
-| **Browse Examples** | Gallery of recorded, real model answers replayed at real speed, with no key needed. Shows every screen type and interaction. |
-| **Inspect Answer** | Split view: the raw OpenUI Lang on the left, the parsed tree, errors, unresolved references and the lowering decision on the right. Makes the renderer verifiable. |
+| **Browse Examples** | Gallery of hand-written sample answers, labelled as samples and replayed at model speed, with no key needed. Shows every screen type and interaction. |
+| **Inspect Answer** | The last answer's OpenUI Lang, with metadata: model, timing, health, the Raycast screen rule chosen, unsupported components, saved values, the edit, and Monid calls and cost. Makes the renderer verifiable. |
 
 Each command has: loading (`isLoading` + placeholder after real rows), empty (`EmptyView` with a next step), error
 (toast plus a recoverable screen showing what failed and a Retry action), disconnected/no-key (a screen that
@@ -129,9 +132,9 @@ Verified in the probe: Raycast keeps selection by id, and form fields keep value
 ## 5. Data model
 
 No database. State lives in lang-core's `Store` per message (`$variables` and form fields), which the runtime
-seeds from `stateDeclarations`. The example extension keeps conversation history and recorded answers with
-Raycast `LocalStorage` / `Cache` (local to the user's machine). Recordings are JSON: `{ prompt, model, chunks:
-[{ t, text }] }`, with real timings, labelled "recorded" in the UI.
+seeds from `stateDeclarations`. The example extension keeps recent questions and the last answer (with its saved form
+values, never passwords) in Raycast `LocalStorage`, local to the user's machine. Samples are OpenUI Lang text
+written by hand, replayed with `replay()` and labelled as samples in the UI.
 
 ## 6. Integrations (all verified in official docs on 18 Dec 2026)
 
@@ -147,7 +150,7 @@ Raycast `LocalStorage` / `Cache` (local to the user's machine). Recordings are J
 ## 7. Security and privacy
 
 - Keys are Raycast `password` preferences: stored by Raycast, never in the repo, never logged, never in screenshots.
-  `.env.example` exists only for tests and holds placeholders.
+  `.env.example` holds no keys, only the telemetry opt-out.
 - The model can't trigger side effects alone. `Mutation()` runs only after an explicit user action (a button or
   submit). `Query()` runs when the answer has finished streaming, with read-only tools only. Monid has no
   server-side cost cap, so every run is priced with `/v1/inspect` first and refused above the user's per-call
@@ -180,8 +183,8 @@ Raycast `LocalStorage` / `Cache` (local to the user's machine). Recordings are J
    *Browse Examples*, verified live in Raycast.
 2. **Milestone 2: sponsors and depth.** Nebius and OpenAI-compatible adapters, Monid tool provider and a live-data
    example, *Inspect Answer*, charts, coverage generator, adversarial tests.
-3. **Milestone 3: launch.** README with GIFs and install steps, coverage and conformance tables, npm publish (with
-   approval), demo video, submission (with approval).
+3. **Milestone 3: launch.** README with pictures and install steps, coverage and conformance tables, public repo,
+   demo video, submission (each with approval). npm publish comes after judging.
 
 ## 10. Maintenance
 

@@ -34,7 +34,7 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Result: 59/59 and 1
 - Public post on **X or LinkedIn tagging @openuidev / OpenUI** with the link; the build counts once the post is verified.
 - Edits are allowed until submissions close (**Dec 20**). A new repo or package link needs a new post and review: freeze both first.
 - Select **Best Use of Monid** on the entry if we use Monid, and show it in the demo.
-- Keep **Leaderboard** selected (Hottest Build; openui-solid leads with 1,263 upvotes, so this is not a realistic target).
+- Keep **Leaderboard** selected (Hottest Build; on 18 Dec openui-solid led with 1,263 upvotes, so this is not a realistic target).
 
 ## 4. Sponsor and platform technology
 
@@ -55,14 +55,14 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Result: 59/59 and 1
 | Tool | Status |
 |---|---|
 | Node 26.14, npm 11.21, git 2.45 | ✅ |
-| GitHub CLI (`gh`) | not needed: the owner creates the repo on github.com |
+| GitHub CLI (`gh`) | not needed: the owner created the repo on github.com; pushed over HTTPS |
 | npm account for publishing `openui-raycast` | not planned before judging |
 | API keys | typed by the owner into Raycast's preferences; never in the repo, environment files or chat |
 
 ## 6. Privacy and safety notes
 
 - lang-core's postinstall sends pseudonymous install telemetry unless `OPENUI_TELEMETRY_DISABLED=1` or `DO_NOT_TRACK=1`.
-  npm 11 blocks install scripts by default. Our README will say so.
+  npm 11 blocks install scripts by default. The README and GUIDE say so.
 - All keys live in Raycast preferences (`password` type), never in the repo.
 - Monid `run` calls are billed per call from the user's wallet. The client prices each run with `/v1/inspect` and
   refuses it above the user's limit; Mutations need an explicit user action; Queries run only after streaming ends.

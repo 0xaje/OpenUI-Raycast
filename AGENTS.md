@@ -16,12 +16,13 @@ example and a ~1-minute video on YouTube or Loom. Rules and sources are in `docs
 - Ids are OpenUI statement ids. Never use array indexes as keys for items, fields or sections.
 - No secrets in git, logs, tests, screenshots or chat. Keys are Raycast `password` preferences.
 - The model never triggers side effects alone: mutations and paid tool calls need a user action.
-- No fabricated results: recordings are real model output, labelled "recorded"; numbers in docs come from scripts.
+- No fabricated results: samples are hand-written and labelled as samples; live recordings are real model output;
+  numbers in docs come from scripts and test runs.
 - Ask the owner before every push, public release, publish or submission.
 
 ## Layout
 ```
-packages/openui-raycast/   the npm package (src/{library,lower,runtime,render,stream,tools,components}, test/)
+packages/openui-raycast/   the package (src/{library,lower,runtime,render,stream,tools,components}, test/)
 examples/ui-answers/       the Raycast extension that uses it
 docs/                      GUIDE, HOW-WE-BUILT-IT, architecture, lowering rules, COMPLIANCE, BRAND, submission drafts
 scripts/video/             screen recording and the demo video builder

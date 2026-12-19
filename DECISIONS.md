@@ -3,8 +3,8 @@
 Newest last. Each entry: the decision, why, and what would change it.
 
 ### D1. Target Raycast, on Windows (18 Dec 2026)
-Raycast has no OpenUI renderer (checked on openui.com/integrations and the leaderboard). It has 20,000+ extension
-developers and a strictly native UI model, so a renderer here is new work, not a port of the React DOM renderer.
+Raycast has no OpenUI renderer (checked on openui.com/integrations and the leaderboard). It has a large extension
+community and a strictly native UI model, so a renderer here is new work, not a port of the React DOM renderer.
 All five probes passed on Raycast for Windows 2.18 (`spikes/raycast-probe/FINDINGS.md`), so we build and demo on
 Windows. *Would change if:* a Raycast renderer appears on the integrations page.
 
@@ -60,7 +60,7 @@ Raycast is the product surface. The Store forbids external analytics and we don'
 landing page.
 
 ### D12. Product names
-Package `openui-raycast` (says exactly what it is, free on npm). Example extension **UI Answers** (a noun, per
+Package `openui-raycast` (says exactly what it is; the name was free on npm on 18 Dec 2026). Example extension **UI Answers** (a noun, per
 Raycast naming), with commands *Ask with UI*, *Browse Examples* and *Inspect Answer*. Sponsors are credited in the
 README; no sponsor logos in the extension, and nothing implies endorsement.
 

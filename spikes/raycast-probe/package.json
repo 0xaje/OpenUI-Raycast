@@ -4,7 +4,7 @@
   "title": "OpenUI Raycast Probe",
   "description": "Throwaway go/no-go probes for openui-raycast: streaming lists, form focus, chart images, AI.ask streaming and lang-core.",
   "icon": "icon.png",
-  "author": "openui-raycast",
+  "author": "0xaje",
   "categories": ["Developer Tools"],
   "license": "MIT",
   "platforms": ["macOS", "Windows"],
