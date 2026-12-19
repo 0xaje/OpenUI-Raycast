@@ -4,7 +4,8 @@
  * lang-core's renderer runtime parses, evaluates, keeps state and runs queries and actions;
  * lower() turns the evaluated tree into a Screen; the Session shares it with pushed screens.
  */
-import type { ActionEvent, Library, OpenUIError } from "@openuidev/lang-core";
+import type { OpenUILibrary } from "../library/types";
+import type { ActionEvent, OpenUIError } from "@openuidev/lang-core";
 import { Clipboard, environment, open, showHUD, showToast, Toast } from "@raycast/api";
 import { useLayoutEffect, useMemo, useRef, type ReactElement } from "react";
 import { lower } from "../lower";
@@ -17,7 +18,7 @@ import { useOpenUIRuntime, type RuntimeInputs } from "./useOpenUIRuntime";
 export interface UseOpenUIOptions extends Omit<RuntimeInputs, "library" | "response" | "isStreaming"> {
   response: string | null;
   isStreaming: boolean;
-  library?: Library<any, any>;
+  library?: OpenUILibrary;
   /** The model hasn't sent anything yet (shows Raycast's loading bar). */
   isWaiting?: boolean;
   /**

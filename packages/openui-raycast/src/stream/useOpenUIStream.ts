@@ -4,7 +4,8 @@
  * Text is flushed to React at most every 100 ms (≤ 10 renders a second, smooth in Raycast) and
  * immediately when the stream ends, so the last render always has the full text.
  */
-import { generateSystemPrompt, mergeStatements, type ActionEvent, type Library, type PromptOptions } from "@openuidev/lang-core";
+import type { OpenUILibrary } from "../library/types";
+import { generateSystemPrompt, mergeStatements, type ActionEvent, type PromptOptions } from "@openuidev/lang-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { raycastLibrary, raycastPrompt } from "../library/raycast";
 import { RAYCAST_EDIT_RULES, RAYCAST_EXAMPLES, RAYCAST_PREAMBLE, RAYCAST_RULES, RAYCAST_TOOL_EXAMPLES } from "../library/prompt";
@@ -28,7 +29,7 @@ export interface UseOpenUIStreamOptions {
   messages: ChatMessage[];
   /** Start right away (default true). */
   enabled?: boolean;
-  library?: Library<any, any>;
+  library?: OpenUILibrary;
   system?: string;
   /** Tools the model may call through Query()/Mutation() (printed in the prompt). */
   toolSpecs?: PromptOptions["tools"];

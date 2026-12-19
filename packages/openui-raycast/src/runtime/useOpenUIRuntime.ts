@@ -5,7 +5,8 @@
  * tools, a permanent subscription that renders again, render → mount (first time) or commit, and a
  * new runtime for a new library. State, queries, mutations and action plans are lang-core's.
  */
-import type { ActionEvent, Library, OpenUIError, ParseResult } from "@openuidev/lang-core";
+import type { OpenUILibrary } from "../library/types";
+import type { ActionEvent, OpenUIError, ParseResult } from "@openuidev/lang-core";
 import {
   createRendererRuntime,
   type RendererRuntime,
@@ -17,7 +18,7 @@ import { useEffect, useLayoutEffect, useReducer, useRef } from "react";
 import { settledPrefix } from "./settled";
 
 export interface RuntimeInputs {
-  library: Library<any, any>;
+  library: OpenUILibrary;
   /** OpenUI Lang text so far. */
   response: string | null;
   isStreaming: boolean;
@@ -41,7 +42,7 @@ export function useOpenUIRuntime(inputs: RuntimeInputs): RuntimeOutput {
   latest.current = inputs;
 
   const [, rerender] = useReducer((n: number) => n + 1, 0);
-  const holder = useRef<{ runtime: RendererRuntime; library: Library<any, any>; mounted: boolean; stop: () => void } | null>(null);
+  const holder = useRef<{ runtime: RendererRuntime; library: OpenUILibrary; mounted: boolean; stop: () => void } | null>(null);
 
   // A new library needs a new runtime.
   if (!holder.current || holder.current.library !== inputs.library) {

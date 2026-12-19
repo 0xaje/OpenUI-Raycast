@@ -6,6 +6,7 @@ export { persistableState } from "./runtime/persist";
 export { raycastLibrary, raycastPrompt, RAYCAST_SCREENS } from "./library/raycast";
 export { RAYCAST_EXAMPLES, RAYCAST_TOOL_EXAMPLES, RAYCAST_PREAMBLE, RAYCAST_RULES, RAYCAST_EDIT_RULES } from "./library/prompt";
 export { standardLibrary, STANDARD_COMPONENTS } from "./library/standard";
+export type { OpenUILibrary } from "./library/types";
 export { lower, EMPTY_SCREEN, type LowerOptions } from "./lower";
 export type * from "./lower/types";
 export { ScreenView, PushedScreen, QueryFailedView } from "./render/screens";

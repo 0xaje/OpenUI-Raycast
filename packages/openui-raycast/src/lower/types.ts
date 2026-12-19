@@ -149,7 +149,7 @@ export interface FieldSpec {
   componentType: string;
 }
 
-export type ActionSpec = OpenUIAction | PushAction | CopyAction | PasteAction | OpenUrlAction;
+export type ActionSpec = OpenUIAction | PushAction | CopyAction | PasteAction;
 
 interface ActionBase {
   /** Statement id of the OpenUI Button (or a derived id for built-in actions). */
@@ -185,11 +185,6 @@ export interface CopyAction extends ActionBase {
 export interface PasteAction extends ActionBase {
   kind: "paste";
   content: string;
-}
-
-export interface OpenUrlAction extends ActionBase {
-  kind: "open-url";
-  url: string;
 }
 
 /** What lower() returns. */

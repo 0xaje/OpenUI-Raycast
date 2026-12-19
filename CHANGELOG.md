@@ -13,6 +13,8 @@
   programs). Text inside strings is never held back.
 - `npm run report:streaming`: every official program and sample streamed one character at a time, measured for
   removed rows, reordered rows, screen switches and time to first content.
+- Public types: `OpenUILibrary` names the library type, so the public API has no `any` at all. The unused
+  `open-url` action kind was removed (links go through `@OpenUrl`, which checks the address).
 - A refused `@OpenUrl` (not http or https) now shows a toast instead of doing nothing.
 - UI Answers: the Monid limit is never raised by mistake. 0 means no paid calls, "$0.01" and "0,01" read as
   0.01, and unreadable input allows no paid calls (it used to fall back to $0.05).

@@ -106,8 +106,6 @@ export function actionElement(spec: ActionSpec, hooks: ActionHooks, shortcut?: K
       return <Action.CopyToClipboard key={spec.id} title={spec.title} icon={ic} shortcut={shortcut} content={spec.content} />;
     case "paste":
       return <Action.Paste key={spec.id} title={spec.title} icon={ic} shortcut={shortcut} content={spec.content} />;
-    case "open-url":
-      return <Action.OpenInBrowser key={spec.id} title={spec.title} icon={ic} shortcut={shortcut} url={spec.url} />;
   }
 }
 
