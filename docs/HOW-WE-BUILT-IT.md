@@ -150,7 +150,7 @@ day: a 403 from the provider's billing account, then an internal server error. O
 
 ### Step 9. The video, built like the product (19 Dec)
 
-There's no voice: the video speaks in captions. Words appear one by one, key words in ember, with
+The video is told in captions. Words appear one by one, key words in ember, with
 key caps for every shortcut. It opens on a wall of AI text that **burns away**, because the hackathon is called Burn
 The Chat. The whole video is drawn by a script (`scripts/video/make_demo.py`) with FFmpeg, and the click, whoosh,
 crackle and boom are synthesised there too. Any change is a rebuild, and nothing in it belongs to anyone else. It
@@ -160,7 +160,7 @@ runs 59.6 seconds.
 
 The repo went public on GitHub, and the package went to npm as `openui-raycast` 0.1.0. The owner created the
 npm account, turned on two-step login and approved the publish with a security key. A publish always reruns the
-type check, all 325 tests and the build first. To prove it, we copied UI Answers into an empty folder, pointed it
+type check, every test and the build first. To prove it, we copied UI Answers into an empty folder, pointed it
 at the npm package instead of the local one, and built it with Raycast's own tool. It built.
 
 ## What makes it special
@@ -175,7 +175,7 @@ at the npm package instead of the local one, and built it with Raycast's own too
 - **Live data that can't overspend:** every Monid call is priced first and refused above your limit.
 - **Honest by design:** failures are shown as failures, placeholders are never shown as data, and every screen in
   the demo is real.
-- **Tested hard:** 325 tests, including adversarial ones (garbage input, unknown components, failing tools, a
+- **Tested hard:** 326 tests, including adversarial ones (garbage input, unknown components, failing tools, a
   dropped stream, deep nesting, markdown injection).
 
 ## By the numbers
@@ -185,7 +185,7 @@ at the npm package instead of the local one, and built it with Raycast's own too
 | Official Level-1 cases | 59/59 (and 59/59 through `standardLibrary`) |
 | Official interaction cases | 12/12 |
 | Programs streamed in chunks, ending on the one-shot screen | 58/58 |
-| Tests | 325, all passing (19 Dec 2026) |
+| Tests | 326, all passing (19 Dec 2026) |
 | Faults found by hand and by camera, all fixed | 7 + 8 |
 | Package source / tests / example | about 3,300 / 2,000 / 630 lines of TypeScript |
 | Live spend | Monid $0.0076; Nebius from free credits; Gateway $0 |

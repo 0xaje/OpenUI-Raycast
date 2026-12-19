@@ -113,7 +113,7 @@ The full API is in the [package README](../packages/openui-raycast/README.md), a
 ## 7. Check spec coverage yourself
 
 ```sh
-npm test               # all 325 tests
+npm test               # all 326 tests
 npm run coverage:spec  # the official OpenUI Lang 1.0 suite
 ```
 
@@ -141,7 +141,7 @@ things.
 | What you see | Why, and what to do |
 |---|---|
 | "OpenUI Gateway needs an API key" | Add the key in preferences, or switch the Model to Nebius |
-| The Gateway answers with an error | Its free models can fail upstream. Switch the Model to Nebius |
+| The Gateway answers with an error | Its free models can fail on the provider's side. The screen says so; switch the Model to Nebius or Raycast AI |
 | "Needs Raycast Pro" | Raycast AI needs Pro. Pick the Gateway or Nebius |
 | "Live data needs a Monid API key" | Add a Monid key, then press Try Again |
 | A Monid call is refused | It was priced above your limit. Raise **Monid Limit per Call** if you want it to run |

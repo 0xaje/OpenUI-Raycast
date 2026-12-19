@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- When a provider fails on its own side (a 403 about its billing or quota, or a 5xx), the error says your key
+  may be fine and suggests another model, instead of asking you to check the key.
+- CI: type check, tests, the official suite and the builds on macOS, Windows and Linux.
+
 ## 0.1.0 (19 Dec 2026)
 
 First version of `openui-raycast`.

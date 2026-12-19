@@ -64,6 +64,19 @@ describe("OpenAI-compatible sources", () => {
     expect(err.message).not.toContain("secret-123");
   });
 
+  it("a provider's own failure is not blamed on the user's key", async () => {
+    const reply = (status: number, message: string) =>
+      (async () => new Response(JSON.stringify({ error: { message } }), { status })) as unknown as typeof globalThis.fetch;
+    const billing = await collect(openUIGateway({ apiKey: "k", fetch: reply(403, "Provider billing account is not active") })(req())).catch((e) => e);
+    expect(billing.status).toBe(403);
+    expect(billing.message).toContain("your key may be fine");
+    expect(billing.message).not.toContain("Check the API key");
+    const server = await collect(openUIGateway({ apiKey: "k", fetch: reply(500, "Internal server error") })(req())).catch((e) => e);
+    expect(server.message).toContain("your key is likely fine");
+    const refused = await collect(nebius({ apiKey: "k", fetch: reply(403, "Model not allowed") })(req())).catch((e) => e);
+    expect(refused.message).toContain("Check the key, or try another model");
+  });
+
   it("refuses to call a provider without a key", async () => {
     let called = false;
     const fetch = (async () => ((called = true), new Response(""))) as unknown as typeof globalThis.fetch;

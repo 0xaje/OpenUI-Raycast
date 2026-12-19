@@ -76,8 +76,8 @@ Every screen in the video is a live recording; nothing is mocked or edited to lo
 frame by frame, and each fault found that way (eight in total) was fixed in the code with a test, not cut around.
 Test pictures from before the live round were never used as evidence.
 
-### D15. A text-only video, built by a script
-No voice: captions reveal word by word, key words in ember, with key caps for the shortcuts. The video is drawn
+### D15. A video told in captions, built by a script
+Captions reveal word by word, key words in ember, with key caps for the shortcuts. The video is drawn
 by `scripts/video/make_demo.py` with FFmpeg, and the sound effects are synthesised there, so there is no
 third-party audio and any change is a rebuild. Kept under 60 seconds because the rules ask for "about a minute".
 

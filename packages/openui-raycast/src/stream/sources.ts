@@ -80,14 +80,23 @@ function describeError(name: string, status: number, body: string): string {
   } catch {
     detail = body.slice(0, 200);
   }
+  // A 403 or a 5xx is often the provider's problem (its billing, quota or servers), not the user's key, so the
+  // hint says so instead of sending people to re-check a key that works.
+  const upstream = /billing|credit|quota|payment|balance|provider/i.test(detail);
   const hint =
-    status === 401 || status === 403
+    status === 401
       ? "Check the API key in the extension preferences."
-      : status === 429
-        ? "Rate limit reached. Try again shortly or switch the model source."
-        : status === 402
-          ? "The account has no credit left."
-          : "";
+      : status === 403 && upstream
+        ? "The model's provider refused the request on its side (billing or quota), so your key may be fine. Try another model or source."
+        : status === 403
+          ? "The key isn't allowed to use this model. Check the key, or try another model or source."
+          : status === 429
+            ? "Rate limit reached. Try again shortly or switch the model source."
+            : status === 402
+              ? "The account has no credit left."
+              : status >= 500
+                ? "The service failed on its side, so your key is likely fine. Try again shortly, or switch the model source."
+                : "";
   return [`${name} answered ${status}.`, detail, hint].filter(Boolean).join(" ");
 }
 

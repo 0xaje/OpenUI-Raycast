@@ -1,4 +1,4 @@
-"""Build the ~1-minute demo video from the recordings in evidence/ (text only, no voice).
+"""Build the ~1-minute demo video from the recordings in evidence/ (told in captions).
 
     python scripts/video/make_demo.py            # → evidence/demo.mp4
     python scripts/video/make_demo.py 3 5        # rebuild only segments 3 and 5, then join
@@ -403,8 +403,8 @@ def s12_close():
     tw = right_edge("openui-raycast", BOLD, 120)
     vf.append(f"drawbox=x={(W - tw) // 2}:y=470:w='{tw}*clip((t-0.15)/0.45\\,0\\,1)':h=9:color={EMBER}:t=fill"
               f":enable='gte(t\\,0.16)'")
-    vf += words_line("59/59 spec\u00a0programs  •  325 tests  •  built on @openuidev/lang-core", 0.8, 540, 46,
-                     {"59/59", "325"}, font=REG, step=0.1)
+    vf += words_line("59/59 spec\u00a0programs  •  326 tests  •  built on @openuidev/lang-core", 0.8, 540, 46,
+                     {"59/59", "326"}, font=REG, step=0.1)
     vf += words_line("github.com/0xaje/OpenUI-Raycast", 1.9, 640, 44, {"github.com/0xaje/openui-raycast"}, font=BOLD,
                      key_color=SPARK, step=0.08)
     vf += words_line("Burn The Chat 2026  •  Renderer track", 2.4, 730, 34, set(), font=REG, color=ASH, step=0.08)

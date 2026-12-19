@@ -1,0 +1,53 @@
+name: CI
+
+# Runs on every push and pull request, on macOS, Windows and Linux: type check, all tests, the official OpenUI
+# Lang 1.0 suite, the package build, and (on macOS and Windows, where Raycast runs) the example extension built
+# with Raycast's own CLI. No keys are used: nothing here calls a model or Monid.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  OPENUI_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Tests
+        run: npm test
+
+      - name: Official OpenUI Lang 1.0 suite
+        run: npm run coverage:spec
+
+      - name: Build the package
+        run: npm run build
+
+      - name: Build the example extension with Raycast's CLI
+        if: matrix.os != 'ubuntu-latest'
+        working-directory: examples/ui-answers
+        run: |
+          npm ci
+          npx ray build -e dist

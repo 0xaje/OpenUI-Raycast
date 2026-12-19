@@ -1,7 +1,7 @@
 /** UI Answers' Answer screen: follow-ups and edits ask the model, never the replayed sample. */
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { Answer, needsSettings } from "../../../examples/ui-answers/src/answer";
+import { Answer, needsSettings, otherModels } from "../../../examples/ui-answers/src/answer";
 import { loadAnswer, missingMonidTools, NO_MONID_KEY, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
 import { replay, SourceError } from "../src/stream/sources";
 import { editMessage } from "../src";
@@ -84,6 +84,9 @@ describe("keys that are missing", () => {
     expect(needsSettings(new SourceError("x", 403, "no-raycast-ai"))).toBe(true);
     expect(needsSettings(new SourceError("x", 503))).toBe(false);
     expect(needsSettings(new Error("network down"))).toBe(false);
+    expect(otherModels("OpenUI Gateway")).toContain("Nebius Token Factory or Raycast AI");
+    expect(otherModels("OpenUI Gateway")).not.toContain("set **Model** to OpenUI Gateway");
+    expect(otherModels("Nebius Token Factory")).toContain("OpenUI Gateway or Raycast AI");
   });
   it("live data without a Monid key says to add one instead of showing an empty screen", async () => {
     await expect(missingMonidTools.search_x_posts()).rejects.toThrow(NO_MONID_KEY);

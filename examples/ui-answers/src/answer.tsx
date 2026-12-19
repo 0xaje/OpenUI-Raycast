@@ -154,7 +154,7 @@ export function Answer({ messages, source, library, title, edit, initialState, r
     return (
       <Detail
         navigationTitle={title}
-        markdown={`## ${src.label} couldn't answer\n\n${stream.error.message}`}
+        markdown={`## ${src.label} couldn't answer\n\n${stream.error.message}\n\n${otherModels(src.label)}`}
         actions={
           <ActionPanel>
             {/* A missing or refused key is fixed in the preferences, so that comes first. */}
@@ -258,6 +258,14 @@ export function SourceView({ text, errors }: { text: string; errors: OpenUIError
       }
     />
   );
+}
+
+const MODEL_CHOICES = ["OpenUI Gateway", "Nebius Token Factory", "Raycast AI (with Raycast Pro)"];
+
+/** Points to the other model sources, so whoever is testing can pick one they have a key or credit for. */
+export function otherModels(current: string): string {
+  const others = MODEL_CHOICES.filter((m) => !m.startsWith(current));
+  return `**Try another model:** in the extension preferences, set **Model** to ${others.join(" or ")}. **Browse Examples** works with no key at all.`;
 }
 
 /** Errors fixed in the extension preferences: a missing, wrong or not-allowed key or model. */

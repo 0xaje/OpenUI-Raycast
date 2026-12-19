@@ -9,7 +9,8 @@
 **Built for [Burn The Chat 2026](https://burnthechat.com), the OpenUI buildathon** · Renderer track *(Firestarter)* · Best Use of Monid
 
 ![Spec](https://img.shields.io/badge/OpenUI%20Lang%201.0-59%2F59%20%C2%B7%2012%2F12-FF5A1F)
-![Tests](https://img.shields.io/badge/tests-325%20passing-2FBF71)
+[![CI](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml/badge.svg)](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml)
+![Tests](https://img.shields.io/badge/tests-326%20passing-2FBF71)
 [![npm](https://img.shields.io/npm/v/openui-raycast?color=FF5A1F&label=npm)](https://www.npmjs.com/package/openui-raycast)
 ![Built on](https://img.shields.io/badge/built%20on-%40openuidev%2Flang--core%201.3.1-16120F)
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
@@ -98,7 +99,7 @@ Inspect picture.</sub>
 
 ## 🎬 Demo
 
-**[VIDEO]**: 59.6 seconds, captions only, every Raycast screen a live recording. The video is built from the
+**[VIDEO]**: 59.6 seconds, told in captions, every Raycast screen a live recording. The video is built from the
 recordings by [`scripts/video/make_demo.py`](scripts/video/make_demo.py), with the shot list in
 [docs/submission/demo-script.md](docs/submission/demo-script.md).
 
@@ -152,7 +153,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
 | **[OpenUI Gateway](https://openui.com)** | OpenUI's own model service, which can correct output against the library while it streams | The default source. Supported and tested (its free models failed upstream on 19 Dec, see [Status](#-status)) |
 | **Raycast AI** | Raycast's built-in models (`AI.ask`) | A no-key option for Raycast Pro users |
 | **[Monid](https://monid.ai)** | A tool layer: one API for thousands of live-data tools | Live data behind OpenUI's `Query()`/`Mutation()`, priced with `/v1/inspect` before every run |
-| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 325 tests, including the official suite and adversarial cases |
+| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 326 tests, including the official suite and adversarial cases |
 | **tsup** | A small bundler | Builds the package (ESM plus type definitions) |
 | **FFmpeg + Python** | Video tools | The demo video is drawn by a script: captions, key caps and self-made sound effects |
 | **Claude Code** (Anthropic) | An AI engineering partner | Built with the owner; Claude's commits say so with `Co-Authored-By` |
@@ -223,7 +224,7 @@ From `npm run coverage:spec`, against the official OpenUI Lang 1.0 fixtures:
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
 The 59 Level-1 cases cover all 8 areas of the spec: actions, editing, entry, errors, evaluation, grammar, state and
-streaming. All **325 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
+streaming. All **326 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT, licence included) and are never edited to make a test pass.
 
@@ -286,6 +287,16 @@ example extension. The extension builds with Raycast's CLI and runs in Raycast f
 Nebius and Monid. Raycast AI was verified in a probe. **Honest note:** the OpenUI Gateway's free models failed
 upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the demo. **On npm:**
 [openui-raycast 0.1.0](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
+
+## 🛣️ Roadmap
+
+- **macOS, tested by hand.** Every push already runs the tests, the official suite and the Raycast build on
+  macOS, Windows and Linux ([CI](.github/workflows/ci.yml)). What's left is someone clicking through UI Answers in
+  Raycast on a Mac. **Have a Mac?** Run the example and
+  [tell us how it went](https://github.com/0xaje/OpenUI-Raycast/issues/new?title=macOS%20test%20report).
+- **More live-data tools through Monid,** such as LinkedIn posts and Google Maps places, each priced before it runs.
+- **The Raycast Store.** Submit UI Answers once the buildathon is judged.
+- **Follow OpenUI.** Track new lang-core releases, and run the official suite before every upgrade.
 
 ## 📚 Docs
 
