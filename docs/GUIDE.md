@@ -49,7 +49,8 @@ Then open **Ask with UI**, type a question and press ↵. Try "Compare three lig
 ## 3. Live data with Monid
 
 1. Create an account at app.monid.ai and make an API key. New accounts get $10 of credit.
-2. Paste it into **Monid Key (Live Data)** in the preferences, and set **Monid Limit per Call**. We used $0.01.
+2. Paste it into **Monid Key (Live Data)** in the preferences, and set **Monid Limit per Call** in US dollars.
+   We used 0.01. Empty means the default, $0.05; 0 means no paid calls at all.
 3. Ask "What are people saying about Raycast on X?". The model writes a `Query()` that calls Monid's X search,
    and the posts appear as a native List.
 4. Open **Inspect Answer** to see what it cost. Ours: 1 call, $0.0076.
@@ -113,7 +114,7 @@ The full API is in the [package README](../packages/openui-raycast/README.md), a
 ## 7. Check spec coverage yourself
 
 ```sh
-npm test               # all 326 tests
+npm test               # all 328 tests
 npm run coverage:spec  # the official OpenUI Lang 1.0 suite
 ```
 

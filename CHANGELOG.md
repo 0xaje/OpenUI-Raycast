@@ -5,6 +5,12 @@
 - When a provider fails on its own side (a 403 about its billing or quota, or a 5xx), the error says your key
   may be fine and suggests another model, instead of asking you to check the key.
 - CI: type check, tests, the official suite and the builds on macOS, Windows and Linux.
+- Monid: a run with two result limits is priced by the larger one, and a limit that isn't a plain positive
+  number means the cost is unknown, so the run is refused.
+- Monid results are fully typed (`MonidEndpoint`, `MonidInspection`, `MonidRunResult`).
+- A refused `@OpenUrl` (not http or https) now shows a toast instead of doing nothing.
+- UI Answers: the Monid limit is never raised by mistake. 0 means no paid calls, "$0.01" and "0,01" read as
+  0.01, and unreadable input allows no paid calls (it used to fall back to $0.05).
 
 ## 0.1.0 (19 Dec 2026)
 

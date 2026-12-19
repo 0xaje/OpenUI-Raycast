@@ -149,8 +149,9 @@ written by hand, replayed with `replay()` and labelled as samples in the UI.
 
 - Keys are Raycast `password` preferences: stored by Raycast, never in the repo, never logged, never in screenshots.
   `.env.example` holds no keys, only the telemetry opt-out.
-- The model can't trigger side effects alone. `Mutation()` runs only after an explicit user action (a button or
-  submit). `Query()` runs when the answer has finished streaming, with read-only tools only. Monid has no
+- The model can't change anything alone. `Mutation()` runs only after an explicit user action (a button or
+  submit). `Query()` runs when the answer has finished streaming and only fetches data, but a Monid query is a
+  paid call. Monid has no
   server-side cost cap, so every run is priced with `/v1/inspect` first and refused above the user's per-call
   limit (preference, default $0.05). Costs are shown in Inspect Answer.
 - URLs from `@OpenUrl` are opened only for `http(s)`; anything else is refused with a toast.

@@ -117,6 +117,16 @@ describe("Monid tools", () => {
     expect(estimateCost({ type: "PER_RESULT", amount: 0.003, currency: "USD" }, { searchStringsArray: ["cafes"] })).toBeNull();
   });
 
+  it("prices by the largest result limit, and refuses limits it can't trust", () => {
+    const per = { type: "PER_RESULT" as const, amount: 0.001, currency: "USD" };
+    // Two limits: the provider might honour the bigger one, so that is what is priced.
+    expect(estimateCost(per, { maxItems: 1, limit: 1000 })).toBeCloseTo(1);
+    // A limit written as text, a negative or Infinity could mean anything: unknown cost, never run.
+    expect(estimateCost(per, { maxItems: "1000" })).toBeNull();
+    expect(estimateCost(per, { maxItems: 10, limit: -1 })).toBeNull();
+    expect(estimateCost(per, { maxResults: Infinity })).toBeNull();
+  });
+
   it("never runs a per-result endpoint without a result limit (Monid has no cap of its own)", async () => {
     const { fetch, log } = fakeMonid({
       "POST /v1/inspect": () => ({ status: 200, json: { price: { type: "PER_RESULT", amount: 0.003, currency: "USD" } } }),

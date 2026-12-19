@@ -21,4 +21,15 @@ export {
   useOpenUIStream, followUpMessage, raycastPrompts, applyEdit, completeStatements, editMessage,
   type StreamState, type UseOpenUIStreamOptions,
 } from "./stream/useOpenUIStream";
-export { createMonid, estimateCost, MonidError, MONID_URL, MONID_TOOL_SPECS, type MonidOptions } from "./tools/monid";
+export {
+  createMonid,
+  estimateCost,
+  MonidError,
+  MONID_URL,
+  MONID_TOOL_SPECS,
+  type MonidEndpoint,
+  type MonidInspection,
+  type MonidOptions,
+  type MonidPrice,
+  type MonidRunResult,
+} from "./tools/monid";

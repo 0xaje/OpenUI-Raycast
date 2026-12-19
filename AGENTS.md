@@ -15,7 +15,8 @@ example and a ~1-minute video on YouTube or Loom. Rules and sources are in `docs
 - Lowering stays pure (`src/lower`): no React, no Raycast imports, no I/O. Every rule has a snapshot test.
 - Ids are OpenUI statement ids. Never use array indexes as keys for items, fields or sections.
 - No secrets in git, logs, tests, screenshots or chat. Keys are Raycast `password` preferences.
-- The model never triggers side effects alone: mutations and paid tool calls need a user action.
+- The model never changes anything alone: mutations need a user action. Paid reads (Monid queries) are priced
+  first and refused above the user's per-call limit; 0 means none run.
 - No fabricated results: samples are hand-written and labelled as samples; live recordings are real model output;
   numbers in docs come from scripts and test runs.
 - Ask the owner before every push, public release, publish or submission.

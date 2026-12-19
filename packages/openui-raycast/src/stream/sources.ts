@@ -159,7 +159,7 @@ export function raycastAI(options: { model?: AI.ModelSelector; creativity?: AI.C
   return async function* (request) {
     if (!environment.canAccess(AI))
       throw new SourceError(
-        "Raycast AI needs Raycast Pro or the AI add-on. Pick OpenUI Gateway (it has a free model) or Nebius as the model source in the extension preferences.",
+        "Raycast AI needs Raycast Pro or the AI add-on. Pick OpenUI Gateway or Nebius as the model source in the extension preferences.",
         403,
         "no-raycast-ai",
       );

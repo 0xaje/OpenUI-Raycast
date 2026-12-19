@@ -55,6 +55,7 @@ describe("untrusted model output", () => {
     fireEvent.click(container.querySelector('[data-action-id="go"]')!);
     await settle();
     expect(mock.calls.filter((c) => c.fn === "open")).toEqual([]);
+    expect(mock.calls.some((c) => c.fn === "showToast" && JSON.stringify(c.args).includes("Link not opened"))).toBe(true);
   });
 
   it("an https @OpenUrl opens in the browser", async () => {

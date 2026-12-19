@@ -35,6 +35,33 @@ export interface MonidPrice {
   currency: string;
 }
 
+/** One endpoint found by discover(). */
+export interface MonidEndpoint {
+  provider: string;
+  providerName: string | null;
+  endpoint: string;
+  description: string;
+  price: number | null;
+  priceType: string | null;
+}
+
+/** What Monid says about an endpoint before it runs: its input schema and its price. */
+export interface MonidInspection {
+  inputSchema?: unknown;
+  price?: MonidPrice;
+  [field: string]: unknown;
+}
+
+/** The result of one run. */
+export interface MonidRunResult {
+  ok: boolean;
+  httpStatus: number | null;
+  output: unknown;
+  resultCount: number | null;
+  costUsd: number | null;
+  error: string | null;
+}
+
 export class MonidError extends Error {
   constructor(message: string, readonly status?: number) {
     super(message);
@@ -49,7 +76,6 @@ const HINTS: Record<number, string> = {
   408: "Monid timed out running the endpoint.",
 };
 
-/** Estimated cost of one run before it happens. */
 /** Input fields that cap how many results a run returns (from Monid's documented examples). */
 const RESULT_LIMITS = ["maxItems", "maxResults", "limit"] as const;
 
@@ -59,9 +85,11 @@ const RESULT_LIMITS = ["maxItems", "maxResults", "limit"] as const;
  */
 export function estimateCost(price: MonidPrice, input: Record<string, unknown>): number | null {
   if (price.type === "PER_CALL") return (price.flatFee ?? 0) + price.amount;
-  const limit = RESULT_LIMITS.map((k) => input[k]).find((v) => typeof v === "number" && Number.isFinite(v) && v > 0) as number | undefined;
-  if (limit === undefined) return null;
-  return (price.flatFee ?? 0) + price.amount * limit;
+  // Price by the largest limit given: the provider may honour any of them. A limit that isn't a plain positive
+  // number (a string, a negative, Infinity) can't be trusted, so the cost is unknown.
+  const given = RESULT_LIMITS.filter((k) => input[k] !== undefined).map((k) => input[k]);
+  if (!given.length || !given.every((v) => typeof v === "number" && Number.isFinite(v) && v > 0)) return null;
+  return (price.flatFee ?? 0) + price.amount * Math.max(...(given as number[]));
 }
 
 export function createMonid(options: MonidOptions) {
@@ -90,30 +118,30 @@ export function createMonid(options: MonidOptions) {
     return { status: res.status, json: json as T };
   }
 
-  async function discover(query: string, limit = 5) {
+  async function discover(query: string, limit = 5): Promise<{ count: number; results: MonidEndpoint[] }> {
     const { json } = await call<{ results: any[]; count: number }>("POST", "/v1/discover", { query, limit: Math.min(20, Math.max(1, limit)) });
     return {
       count: json?.count ?? 0,
       results: (json?.results ?? []).map((r) => ({
-        provider: r.provider,
-        providerName: r.providerName,
-        endpoint: r.endpoint,
-        description: r.description,
-        price: r.price?.amount ?? null,
-        priceType: r.price?.type ?? null,
+        provider: String(r?.provider ?? ""),
+        providerName: r?.providerName != null ? String(r.providerName) : null,
+        endpoint: String(r?.endpoint ?? ""),
+        description: String(r?.description ?? ""),
+        price: typeof r?.price?.amount === "number" ? r.price.amount : null,
+        priceType: r?.price?.type != null ? String(r.price.type) : null,
       })),
     };
   }
 
-  async function inspect(provider: string, endpoint: string) {
-    const { json } = await call<any>("POST", "/v1/inspect", { provider, endpoint });
+  async function inspect(provider: string, endpoint: string): Promise<MonidInspection> {
+    const { json } = await call<MonidInspection | null>("POST", "/v1/inspect", { provider, endpoint });
     if (json?.price) prices.set(`${provider}:${endpoint}`, json.price);
-    return json;
+    return json ?? {};
   }
 
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-  async function run(provider: string, endpoint: string, input: Record<string, unknown>) {
+  async function run(provider: string, endpoint: string, input: Record<string, unknown>): Promise<MonidRunResult> {
     const key = `${provider}:${endpoint}`;
     if (!prices.has(key)) await inspect(provider, endpoint);
     const price = prices.get(key);
@@ -126,7 +154,7 @@ export function createMonid(options: MonidOptions) {
       );
     }
     if (estimate > cap) {
-      throw new MonidError(`${key} would cost about $${estimate.toFixed(4)}, over your limit of $${cap.toFixed(2)} a call. Raise the limit in the extension preferences to allow it.`, 400);
+      throw new MonidError(`${key} would cost about $${estimate.toFixed(4)}, over your limit of $${cap.toFixed(cap > 0 && cap < 0.01 ? 4 : 2)} a call. Raise the limit in the extension preferences to allow it.`, 400);
     }
     let { status, json } = await call<any>("POST", "/v1/run", { provider, endpoint, input });
     if (status === 202 || json?.status === "RUNNING" || json?.status === "READY") {
@@ -142,14 +170,16 @@ export function createMonid(options: MonidOptions) {
     const costUsd =
       json?.cost?.value ?? (json?.billing?.actualCost?.value != null ? json.billing.actualCost.value / 1_000_000 : null);
     options.onCost?.({ provider, endpoint, costUsd });
-    const httpStatus = json?.providerResponse?.httpStatus ?? null;
+    const status_ = json?.providerResponse?.httpStatus;
+    const httpStatus = typeof status_ === "number" ? status_ : null;
+    const message = json?.providerResponse?.error?.message;
     return {
       ok: httpStatus == null || (httpStatus >= 200 && httpStatus < 300),
       httpStatus,
       output: json?.output ?? null,
-      resultCount: json?.resultCount ?? null,
-      costUsd,
-      error: json?.providerResponse?.error?.message ?? null,
+      resultCount: typeof json?.resultCount === "number" ? json.resultCount : null,
+      costUsd: typeof costUsd === "number" ? costUsd : null,
+      error: message != null ? String(message) : null,
     };
   }
 
@@ -191,7 +221,7 @@ function tweet(t: any) {
 export const MONID_TOOL_SPECS: ToolSpec[] = [
   {
     name: "search_x_posts",
-    description: "Live: recent posts on X (Twitter) for a search. Returns { items: [{ text, author, url, likes, reposts, createdAt }], costUsd }. About $0.003 a call.",
+    description: "Live: recent posts on X (Twitter) for a search. Returns { items: [{ text, author, url, likes, reposts, createdAt }], costUsd }. Paid per call from the user's Monid wallet; priced first and refused above their limit.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "string" }, maxItems: { type: "number", description: "1 to 20, default 10" } },

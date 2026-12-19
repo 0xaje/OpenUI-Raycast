@@ -32,7 +32,7 @@ On Windows, use Ctrl instead of ⌘.
 | OpenUI Gateway Key | Free, from console.thesys.dev. Leave the model empty for the free one |
 | Nebius Key | From tokenfactory.nebius.com |
 | Monid Key | From app.monid.ai. Lets answers show live data, such as recent posts on X |
-| Monid Limit per Call | Calls priced above this (default $0.05) are refused before they run |
+| Monid Limit per Call | Calls priced above this, in US dollars (default 0.05), are refused before they run. 0 means no paid calls |
 
 No key yet? **Browse Examples** works with no key at all.
 

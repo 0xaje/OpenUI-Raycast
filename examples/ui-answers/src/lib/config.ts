@@ -39,13 +39,23 @@ export function sourceFromPrefs(p: Prefs = prefs()): SourceInfo {
   }
 }
 
+/**
+ * The per-call limit the user typed, in USD. Empty means the default ($0.05). "$0.01" and "0,01" are read as
+ * 0.01. Zero, a negative or anything unreadable means no paid calls at all: a limit is never raised by mistake.
+ */
+export function parseMonidLimit(raw: string | undefined): number {
+  const text = (raw ?? "").trim();
+  if (!text) return 0.05;
+  const n = Number(text.replace(/^\$/, "").replace(",", ".").trim());
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 /** Monid live-data tools, when the user added a key. The cost of every run is added up for Inspect Answer. */
 export function monidFromPrefs(p: Prefs = prefs(), onCost?: (usd: number) => void) {
   if (!p.monidApiKey) return null;
-  const limit = Number.parseFloat(p.monidMaxCost ?? "");
   const monid = createMonid({
     apiKey: p.monidApiKey,
-    maxCostUsd: Number.isFinite(limit) && limit > 0 ? limit : 0.05,
+    maxCostUsd: parseMonidLimit(p.monidMaxCost),
     onCost: (run) => run.costUsd != null && onCost?.(run.costUsd),
   });
   return { tools: monid.tools, specs: MONID_TOOL_SPECS };

@@ -5,7 +5,7 @@
  * lower() turns the evaluated tree into a Screen; the Session shares it with pushed screens.
  */
 import type { ActionEvent, Library, OpenUIError } from "@openuidev/lang-core";
-import { Clipboard, environment, open, showHUD } from "@raycast/api";
+import { Clipboard, environment, open, showHUD, showToast, Toast } from "@raycast/api";
 import { useLayoutEffect, useMemo, useRef, type ReactElement } from "react";
 import { lower } from "../lower";
 import type { Lowered } from "../lower/types";
@@ -21,7 +21,7 @@ export interface UseOpenUIOptions extends Omit<RuntimeInputs, "library" | "respo
   /** The model hasn't sent anything yet (shows Raycast's loading bar). */
   isWaiting?: boolean;
   /**
-   * Built-in Raycast handling of events: @OpenUrl opens the browser (https only), @Copy and
+   * Built-in Raycast handling of events: @OpenUrl opens the browser (http and https only; anything else is refused with a toast), @Copy and
    * @CopyToClipboard copy, @Paste pastes. Default true. onAction is called either way.
    */
   builtins?: boolean;
@@ -40,6 +40,7 @@ export async function handleBuiltin(event: ActionEvent): Promise<boolean> {
   switch (event.type) {
     case "open_url":
       if (isHttpUrl(params.url)) await open(params.url);
+      else await showToast({ style: Toast.Style.Failure, title: "Link not opened", message: "Only http and https links open." });
       return true;
     case "Copy":
     case "CopyToClipboard":

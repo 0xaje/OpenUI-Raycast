@@ -10,7 +10,7 @@
 
 ![Spec](https://img.shields.io/badge/OpenUI%20Lang%201.0-59%2F59%20%C2%B7%2012%2F12-FF5A1F)
 [![CI](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml/badge.svg)](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-326%20passing-2FBF71)
+![Tests](https://img.shields.io/badge/tests-328%20passing-2FBF71)
 [![npm](https://img.shields.io/npm/v/openui-raycast?color=FF5A1F&label=npm)](https://www.npmjs.com/package/openui-raycast)
 ![Built on](https://img.shields.io/badge/built%20on-%40openuidev%2Flang--core%201.3.1-16120F)
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
@@ -69,8 +69,8 @@ It's two things in one repo:
   lost, even while the form is still arriving. Proven in Raycast, not just in tests.
 - **Edit in place.** Say "add a fourth laptop under €900". The model sends only the statements that change,
   OpenUI's `mergeStatements` merges them, and the same screen updates.
-- **Live data that can't overspend.** Every Monid call is priced first and refused above your limit.
-  Mutations need a button press. The model can never spend money on its own.
+- **Live data with a hard limit.** Every Monid call is priced before it runs and refused above your per-call
+  limit (set it to 0 for no paid calls). Mutations need a button press.
 - **Honest by design.** Failures are shown as failures. Placeholder values are never passed off as data. A
   broken screen shows a message instead of crashing the command.
 - **Nothing faked.** Every screen in the demo and in this README is a real, live answer. Every fault the camera
@@ -155,7 +155,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
 | **[OpenUI Gateway](https://openui.com)** | OpenUI's own model service, which can correct output against the library while it streams | The default source. Supported and tested (its free models failed upstream on 19 Dec, see [Status](#status)) |
 | **Raycast AI** | Raycast's built-in models (`AI.ask`) | A no-key option for Raycast Pro users |
 | **[Monid](https://monid.ai)** | A tool layer: one API for thousands of live-data tools | Live data behind OpenUI's `Query()`/`Mutation()`, priced with `/v1/inspect` before every run |
-| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 326 tests, including the official suite and adversarial cases |
+| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 328 tests, including the official suite and adversarial cases |
 | **tsup** | A small bundler | Builds the package (ESM plus type definitions) |
 | **FFmpeg + Python** | Video tools | The demo video is drawn by a script: captions, key caps and self-made sound effects |
 | **Claude Code** (Anthropic) | An AI engineering partner | Built with the owner; Claude's commits say so with `Co-Authored-By` |
@@ -226,7 +226,7 @@ From `npm run coverage:spec`, against the official OpenUI Lang 1.0 fixtures:
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
 The 59 Level-1 cases cover all 8 areas of the spec: actions, editing, entry, errors, evaluation, grammar, state and
-streaming. All **326 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
+streaming. All **328 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT, licence included) and are never edited to make a test pass.
 
@@ -275,8 +275,10 @@ The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](doc
 
 - Keys are Raycast password preferences. They're sent only to their own provider, and never logged, committed
   or shown in errors.
-- The model can't cause side effects alone. Mutations need a button press. Queries are read-only and run after
-  the answer finishes. Every Monid run is priced first.
+- The model can't change anything on its own: mutations need a button press. Queries only fetch data, and run
+  after the answer finishes. A Monid query is still a paid call, so every run is priced first and refused above
+  your per-call limit. The limit is per call: a query that runs again (say, when you change a filter) is a
+  new call.
 - `@OpenUrl` opens only `http(s)` links. Model text is escaped before it reaches markdown. Pushed screens stop at
   a safe depth.
 - No analytics. lang-core's install telemetry is turned off with `OPENUI_TELEMETRY_DISABLED=1`; its runtime

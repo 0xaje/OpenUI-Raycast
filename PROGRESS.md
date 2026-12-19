@@ -47,7 +47,7 @@ comes from that round.
 2. **Sponsors and depth.** Nebius, Gateway, OpenAI-compatible, Monid tools, Inspect Answer, charts, coverage
    script, adversarial tests: ✅ built and tested.
 3. **Finish everything that needs no keys.** ✅ built, tested, and checked by hand in Raycast for Windows.
-4. **Live testing with keys, then recording.** ✅ Nebius and Monid live, recorded, faults fixed (326 tests).
+4. **Live testing with keys, then recording.** ✅ Nebius and Monid live, recorded, faults fixed (328 tests now).
    ✅ The demo video is built from those recordings (`scripts/video/make_demo.py`, 59.6 s, told in captions).
    Not done: OpenUI Gateway live (its free models failed upstream), the Monid limit-refusal test with a real key
    (B6; covered by unit tests), extra Monid tools (B5).

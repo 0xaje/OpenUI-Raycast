@@ -172,10 +172,10 @@ at the npm package instead of the local one, and built it with Raycast's own too
 - **Streaming that respects the user:** the selection never jumps and typed text is never lost, proven in Raycast,
   not just in tests.
 - **Edit in place** with OpenUI's own `mergeStatements`.
-- **Live data that can't overspend:** every Monid call is priced first and refused above your limit.
+- **Live data with a hard limit:** every Monid call is priced first and refused above your per-call limit.
 - **Honest by design:** failures are shown as failures, placeholders are never shown as data, and every screen in
   the demo is real.
-- **Tested hard:** 326 tests, including adversarial ones (garbage input, unknown components, failing tools, a
+- **Tested hard:** 328 tests, including adversarial ones (garbage input, unknown components, failing tools, a
   dropped stream, deep nesting, markdown injection).
 
 ## By the numbers
@@ -185,7 +185,7 @@ at the npm package instead of the local one, and built it with Raycast's own too
 | Official Level-1 cases | 59/59 (and 59/59 through `standardLibrary`) |
 | Official interaction cases | 12/12 |
 | Programs streamed in chunks, ending on the one-shot screen | 58/58 |
-| Tests | 326, all passing (19 Dec 2026) |
+| Tests | 328, all passing (19 Dec 2026) |
 | Faults found by hand and by camera, all fixed | 7 + 8 |
 | Package source / tests / example | about 3,300 / 2,000 / 630 lines of TypeScript |
 | Live spend | Monid $0.0076; Nebius from free credits; Gateway $0 |

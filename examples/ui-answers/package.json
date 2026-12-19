@@ -110,7 +110,7 @@
       "type": "textfield",
       "required": false,
       "title": "Monid Limit per Call (USD)",
-      "description": "Calls priced above this are refused before they run.",
+      "description": "Calls priced above this (in USD) are refused before they run. 0 means no paid calls.",
       "default": "0.05"
     }
   ],

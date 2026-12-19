@@ -2,7 +2,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { Answer, needsSettings, otherModels } from "../../../examples/ui-answers/src/answer";
-import { loadAnswer, missingMonidTools, NO_MONID_KEY, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
+import { loadAnswer, missingMonidTools, NO_MONID_KEY, parseMonidLimit, sourceFromPrefs } from "../../../examples/ui-answers/src/lib/config";
 import { replay, SourceError } from "../src/stream/sources";
 import { editMessage } from "../src";
 import { MockRaycast, mock } from "./raycast-mock";
@@ -118,6 +118,18 @@ describe("saving an edited answer", () => {
     );
     await settle(200);
     expect((await loadAnswer())?.question).toBe("laptops (edited)");
+  });
+
+  it("reads the Monid limit safely: it is never raised by mistake", () => {
+    expect(parseMonidLimit(undefined)).toBe(0.05);
+    expect(parseMonidLimit("")).toBe(0.05);
+    expect(parseMonidLimit("0.01")).toBe(0.01);
+    expect(parseMonidLimit(" $0.01 ")).toBe(0.01);
+    expect(parseMonidLimit("0,01")).toBe(0.01);
+    // "0" means spend nothing; unreadable or negative input also allows no paid calls.
+    expect(parseMonidLimit("0")).toBe(0);
+    expect(parseMonidLimit("ten cents")).toBe(0);
+    expect(parseMonidLimit("-1")).toBe(0);
   });
 });
 
