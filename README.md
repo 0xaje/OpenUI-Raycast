@@ -10,6 +10,7 @@
 
 ![Spec](https://img.shields.io/badge/OpenUI%20Lang%201.0-59%2F59%20%C2%B7%2012%2F12-FF5A1F)
 ![Tests](https://img.shields.io/badge/tests-325%20passing-2FBF71)
+[![npm](https://img.shields.io/npm/v/openui-raycast?color=FF5A1F&label=npm)](https://www.npmjs.com/package/openui-raycast)
 ![Built on](https://img.shields.io/badge/built%20on-%40openuidev%2Flang--core%201.3.1-16120F)
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
 ![License](https://img.shields.io/badge/license-MIT-8C847D)
@@ -51,7 +52,8 @@ screens** while the text is still arriving:
 | A quarterly report | A **Detail** with a chart drawn to match your theme, a table and metadata | sample in Browse Examples |
 
 It's two things in one repo:
-1. **`openui-raycast`**, a TypeScript package any Raycast extension can use: one hook and one component.
+1. **[`openui-raycast`](https://www.npmjs.com/package/openui-raycast)**, a TypeScript package on npm that any Raycast extension can use: one hook and
+   one component.
 2. **UI Answers**, a complete Raycast extension built on it, with three commands: *Ask with UI*, *Browse
    Examples* and *Inspect Answer*.
 
@@ -195,8 +197,11 @@ export default function Command() {
 }
 ```
 
-That's the whole integration: one hook, one component. The package isn't on npm yet, so build it from this
-repo and add it by path ([package README](packages/openui-raycast/README.md#install)).
+That's the whole integration: one hook, one component. Install it from [npm](https://www.npmjs.com/package/openui-raycast) inside your extension:
+
+```sh
+npm install openui-raycast @openuidev/lang-core@1.3.1 zod
+```
 
 - **Two libraries.** `raycastLibrary` (the default) has 34 components shaped like Raycast. `standardLibrary` holds
   OpenUI's general components, mapped onto Raycast by rule.
@@ -259,6 +264,7 @@ The full list is in [PROGRESS.md](PROGRESS.md).
 | 7. Hand check | Every sample, dark and light, in the real app: 7 faults found and fixed |
 | 8. Live round | Real keys, real answers, frame-by-frame review: 8 more faults found and fixed |
 | 9. Video | A script draws the whole video from live recordings, in under a minute |
+| 10. Release | Public repo, then npm with two-step login, proven by building UI Answers against the npm copy |
 
 The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](docs/HOW-WE-BUILT-IT.md)**.
 
@@ -278,8 +284,8 @@ The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](doc
 **Working and tested:** the renderer, both libraries, every model source, the Monid tools, edit mode and the
 example extension. The extension builds with Raycast's CLI and runs in Raycast for Windows. **Verified live:**
 Nebius and Monid. Raycast AI was verified in a probe. **Honest note:** the OpenUI Gateway's free models failed
-upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the demo. **Not done yet:** an npm
-release, which comes after judging. Details and proof: [PROGRESS.md](PROGRESS.md).
+upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the demo. **On npm:**
+[openui-raycast 0.1.0](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
 
 ## 📚 Docs
 

@@ -56,7 +56,7 @@ and **12 Level-2 interaction cases** in `spec/fixtures/1.0`. Result: 59/59 and 1
 |---|---|
 | Node 26.14, npm 11.21, git 2.45 | ✅ |
 | GitHub CLI (`gh`) | not needed: the owner created the repo on github.com; pushed over HTTPS |
-| npm account for publishing `openui-raycast` | not planned before judging |
+| npm account for publishing `openui-raycast` | ✅ owner's account (two-step login on); 0.1.0 published 19 Dec: https://www.npmjs.com/package/openui-raycast |
 | API keys | typed by the owner into Raycast's preferences; never in the repo, environment files or chat |
 
 ## 6. Privacy and safety notes

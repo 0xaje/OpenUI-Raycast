@@ -39,7 +39,7 @@ count as evidence.
 | 2. Sponsors and depth | Every model source, Monid live data, Inspect Answer, charts | Each one has tests |
 | 3. Everything without keys | Failures shown honestly, safety net, edit mode, docs | Checked by hand in Raycast |
 | 4. Live round | Real keys, real answers, recordings | Every fault the camera finds is fixed with a test |
-| 5. Launch | Repo, video, post, submission | Only with the owner's yes |
+| 5. Launch | Repo, npm, video, post, submission | Only with the owner's yes |
 
 ## Step by step
 
@@ -155,6 +155,13 @@ key caps for every shortcut. It opens on a wall of AI text that **burns away**, 
 The Chat. The whole video is drawn by a script (`scripts/video/make_demo.py`) with FFmpeg, and the click, whoosh,
 crackle and boom are synthesised there too. Any change is a rebuild, and nothing in it belongs to anyone else. It
 runs 59.6 seconds.
+
+### Step 10. Release (19 Dec)
+
+The repo went public on GitHub, and the package went to npm as `openui-raycast` 0.1.0. The owner created the
+npm account, turned on two-step login and approved the publish with a security key. A publish always reruns the
+type check, all 325 tests and the build first. To prove it, we copied UI Answers into an empty folder, pointed it
+at the npm package instead of the local one, and built it with Raycast's own tool. It built.
 
 ## What makes it special
 

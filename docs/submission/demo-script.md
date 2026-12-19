@@ -26,6 +26,6 @@ The recordings stay in the git-ignored `evidence/` folder.
 ## How it changed from the first plan
 
 - **Nebius answered instead of the OpenUI Gateway**, whose free models failed upstream on the day (PROGRESS.md, A7).
-- **The end card shows the results and the repo link**, not `npm i`: the package is not on npm yet.
+- **The end card shows the results and the repo link**, not `npm i`: the video was made before the npm release.
 - **The theme comparison and the coverage card were left out** to stay under a minute. Both are proven in the repo
   (PROGRESS.md, A11, and `npm run coverage:spec`).

@@ -36,8 +36,7 @@ neither lets the model choose the screen.
 tested, so a developer can predict exactly what any OpenUI program becomes. Streaming is stable: ids come from
 OpenUI statement ids, so rows, selection and typed values survive every chunk.
 
-**Shortest path to value.** `npm i openui-raycast` (once it is on npm; until then, install from the repo by path,
-see the package README), then one component:
+**Shortest path to value.** `npm i openui-raycast`, then one hook and one component:
 
 ```tsx
 const answer = useOpenUIStream({ source: nebius({ apiKey }), messages });
@@ -58,8 +57,7 @@ return <OpenUIView response={answer.response} isStreaming={answer.isStreaming} i
 ## 3. Users, use cases and flows
 
 ### 3.1 Developer flow (package)
-1. Install: `npm i openui-raycast @openuidev/lang-core zod` inside a Raycast extension (before the npm
-   release: build this repo and install `packages/openui-raycast` by path).
+1. Install: `npm i openui-raycast @openuidev/lang-core zod` inside a Raycast extension.
 2. Render: `useOpenUIStream({ source, messages })` streams the answer and `<OpenUIView response={…} />` draws it,
    optionally with `library`, `tools`, `hostActions` and `onError`.
 3. Customise: pick `raycastLibrary` or `standardLibrary`, add host actions, or call the pure `lower()` and draw
@@ -184,7 +182,7 @@ written by hand, replayed with `replay()` and labelled as samples in the UI.
 2. **Milestone 2: sponsors and depth.** Nebius and OpenAI-compatible adapters, Monid tool provider and a live-data
    example, *Inspect Answer*, charts, coverage generator, adversarial tests.
 3. **Milestone 3: launch.** README with pictures and install steps, coverage and conformance tables, public repo,
-   demo video, submission (each with approval). npm publish comes after judging.
+   npm publish, demo video, submission (each with approval).
 
 ## 10. Maintenance
 

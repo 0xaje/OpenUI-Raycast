@@ -13,19 +13,17 @@ interactions, and all 58 renderable programs drawn as Raycast UI.
 
 ## Install
 
-The package is not on npm yet. Build it from this repository and add it to your extension by path:
+Inside your Raycast extension:
 
 ```sh
-git clone https://github.com/0xaje/OpenUI-Raycast.git openui-raycast
-cd openui-raycast
-export OPENUI_TELEMETRY_DISABLED=1   # optional: keeps lang-core's anonymous install stats off
-npm install && npm run build
-cd /path/to/your-extension
-npm install /path/to/openui-raycast/packages/openui-raycast @openuidev/lang-core@1.3.1 zod
+npm install openui-raycast @openuidev/lang-core@1.3.1 zod
 ```
 
-`@raycast/api` (2.x) and `react` (19) come with your Raycast extension. The example extension in
-`examples/ui-answers` is wired up exactly this way (`"openui-raycast": "file:../../packages/openui-raycast"`).
+`@raycast/api` (2.x) and `react` (19) come with your Raycast extension. Optional: set
+`OPENUI_TELEMETRY_DISABLED=1` before installing, to keep lang-core's anonymous install stats off.
+
+A complete example extension, **UI Answers**, and the full docs are in the
+[GitHub repository](https://github.com/0xaje/OpenUI-Raycast).
 
 ## Quick start
 
@@ -63,8 +61,8 @@ An `Item` or `Tile` can carry a `screen`: pressing ↵ pushes it, and it keeps f
 Charts are drawn as SVG images that match Raycast's light or dark theme.
 
 **`standardLibrary`** is OpenUI's general components (`Stack`, `Card`, `Table`, `Input`, `Select`, …), matching
-the official fixture library. They are mapped onto Raycast screens by fixed rules, listed in `docs/lowering.md`
-in the repository. Pass `library={standardLibrary}` to use it.
+the official fixture library. They are mapped onto Raycast screens by fixed rules, listed in
+[docs/lowering.md](https://github.com/0xaje/OpenUI-Raycast/blob/main/docs/lowering.md). Pass `library={standardLibrary}` to use it.
 
 ## Model sources
 

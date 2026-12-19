@@ -10,7 +10,8 @@ The [VIDEO] links are filled in once the video is uploaded.
   streams, on the official lang-core runtime. 59/59 and 12/12 on the official fixtures.
 - **Track:** Renderer (Firestarter)
 - **Also:** Best Use of Monid (live data through `Query()` and `Mutation()`, priced before every call)
-- **Link:** https://github.com/0xaje/OpenUI-Raycast
+- **Link:** https://github.com/0xaje/OpenUI-Raycast (submit this one)
+- **Package:** https://www.npmjs.com/package/openui-raycast
 - **Video:** [VIDEO]
 
 ## Post for X (tag @openuidev)

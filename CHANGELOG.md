@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (19 Dec 2026)
 
 First version of `openui-raycast`.
 

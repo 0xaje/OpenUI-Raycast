@@ -59,10 +59,10 @@ only after the answer has finished streaming. Mutations run only when you press 
 
 ## 4. Use openui-raycast in your own extension
 
-The package is not on npm yet. Build it from this repository, then add it by path:
+Install it from [npm](https://www.npmjs.com/package/openui-raycast) inside your extension:
 
 ```sh
-npm install /path/to/openui-raycast/packages/openui-raycast @openuidev/lang-core@1.3.1 zod
+npm install openui-raycast @openuidev/lang-core@1.3.1 zod
 ```
 
 The smallest command:
