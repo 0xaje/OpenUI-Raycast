@@ -16,7 +16,7 @@
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
 ![License](https://img.shields.io/badge/license-MIT-8C847D)
 
-**[▶ Watch the 1-minute demo](https://youtu.be/P37s8ca5dy4)** · **[Try it with no key](#-try-it-in-two-minutes)** · **[How we built it](docs/HOW-WE-BUILT-IT.md)** · **[Guides](docs/GUIDE.md)**
+**[▶ Watch the 1-minute demo](https://youtu.be/P37s8ca5dy4)** · **[Try it with no key](#try-it-in-two-minutes)** · **[How we built it](docs/HOW-WE-BUILT-IT.md)** · **[Guides](docs/GUIDE.md)**
 
 <br />
 
@@ -28,7 +28,7 @@
 
 ---
 
-## 🔥 The problem
+## The problem
 
 AI still answers you with **walls of text**. Ask "which laptop should I buy?" and you get paragraphs to read,
 compare in your head and copy from. Raycast is where many people already go with a quick question: one hotkey,
@@ -39,7 +39,7 @@ But somebody has to **draw** that interface on each platform. When we started, R
 wasn't on [openui.com/integrations](https://openui.com/docs/integrations), and the Burn The Chat leaderboard had
 zero mentions of it (18 Dec 2026).
 
-## ✨ What we built
+## What we built
 
 **openui-raycast** is a renderer. A model writes OpenUI Lang; openui-raycast turns it into **real Raycast
 screens** while the text is still arriving:
@@ -58,25 +58,25 @@ It's two things in one repo:
 2. **UI Answers**, a complete Raycast extension built on it, with three commands: *Ask with UI*, *Browse
    Examples* and *Inspect Answer*.
 
-## 🏆 Why it's special
+## Why it's special
 
-- 🥇 **First OpenUI renderer for Raycast**, as far as we could find, and a *native* one. It draws Raycast's own
+- **First OpenUI renderer for Raycast**, as far as we could find, and a *native* one. It draws Raycast's own
   List, Grid, Detail, Form and action panels, not a web view in a box.
-- ✅ **It passes OpenUI's own exam.** The official OpenUI Lang 1.0 suite gives **59/59** Level-1 cases and
+- **It passes OpenUI's own exam.** The official OpenUI Lang 1.0 suite gives **59/59** Level-1 cases and
   **12/12** interactions, and **58/58** programs, streamed in chunks, end on exactly the one-shot screen. No
   fixture was ever edited.
-- 🌊 **Streaming that respects you.** Rows append in place, the selection never jumps, and text you type is never
+- **Streaming that respects you.** Rows append in place, the selection never jumps, and text you type is never
   lost, even while the form is still arriving. Proven in Raycast, not just in tests.
-- ✏️ **Edit in place.** Say "add a fourth laptop under €900". The model sends only the statements that change,
+- **Edit in place.** Say "add a fourth laptop under €900". The model sends only the statements that change,
   OpenUI's `mergeStatements` merges them, and the same screen updates.
-- 💸 **Live data that can't overspend.** Every Monid call is priced first and refused above your limit.
+- **Live data that can't overspend.** Every Monid call is priced first and refused above your limit.
   Mutations need a button press. The model can never spend money on its own.
-- 🧯 **Honest by design.** Failures are shown as failures. Placeholder values are never passed off as data. A
+- **Honest by design.** Failures are shown as failures. Placeholder values are never passed off as data. A
   broken screen shows a message instead of crashing the command.
-- 🎥 **Nothing faked.** Every screen in the demo and in this README is a real, live answer. Every fault the camera
+- **Nothing faked.** Every screen in the demo and in this README is a real, live answer. Every fault the camera
   found was fixed with a test, never cut around.
 
-## 📸 See it
+## See it
 
 <table>
 <tr>
@@ -97,7 +97,7 @@ It's two things in one repo:
 (`deepseek-ai/DeepSeek-V4.1-Flash-1017`) and Monid. The only change: the mouse pointer was removed from the
 Inspect picture.</sub>
 
-## 🎬 Demo
+## Demo
 
 <a href="https://youtu.be/P37s8ca5dy4"><img src="docs/media/video.png" width="640" alt="Watch the 1-minute demo on YouTube: Burn the chat. AI answers as native Raycast UI" /></a>
 
@@ -105,7 +105,7 @@ Inspect picture.</sub>
 recordings by [`scripts/video/make_demo.py`](scripts/video/make_demo.py), with the shot list in
 [docs/submission/demo-script.md](docs/submission/demo-script.md).
 
-## ⚙️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
@@ -141,7 +141,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
     [Button("Open Post", @OpenUrl(p.url)), Button("Copy Text", @Copy(p.text))])))
 ```
 
-## 🧰 What we used, and why it matters
+## What we used, and why it matters
 
 | Technology | What it is | Why it matters here |
 |---|---|---|
@@ -152,7 +152,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
 | **React 19 + TypeScript 5.9** | The UI runtime Raycast uses; a strictly typed codebase | Raycast extensions are React. Types keep the package easy to pick up |
 | **Zod 4** | Schemas for each component's props | Defines both libraries, and the prompt that teaches the model is generated from them |
 | **[Nebius Token Factory](https://tokenfactory.nebius.com)** | Hosted open models with an OpenAI-compatible API | Answered every live screen in the demo, quickly and every time |
-| **[OpenUI Gateway](https://openui.com)** | OpenUI's own model service, which can correct output against the library while it streams | The default source. Supported and tested (its free models failed upstream on 19 Dec, see [Status](#-status)) |
+| **[OpenUI Gateway](https://openui.com)** | OpenUI's own model service, which can correct output against the library while it streams | The default source. Supported and tested (its free models failed upstream on 19 Dec, see [Status](#status)) |
 | **Raycast AI** | Raycast's built-in models (`AI.ask`) | A no-key option for Raycast Pro users |
 | **[Monid](https://monid.ai)** | A tool layer: one API for thousands of live-data tools | Live data behind OpenUI's `Query()`/`Mutation()`, priced with `/v1/inspect` before every run |
 | **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 326 tests, including the official suite and adversarial cases |
@@ -160,7 +160,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
 | **FFmpeg + Python** | Video tools | The demo video is drawn by a script: captions, key caps and self-made sound effects |
 | **Claude Code** (Anthropic) | An AI engineering partner | Built with the owner; Claude's commits say so with `Co-Authored-By` |
 
-## 🚀 Try it in two minutes
+## Try it in two minutes
 
 You need **Node 22.22.2+** and **Raycast** (Raycast for Windows 2.18+, where we tested everything, or macOS,
 which uses the same extension API but which we haven't tested ourselves).
@@ -187,7 +187,7 @@ Raycast opens **UI Answers**:
 On every answer: **⌘E** edits it in place, **⌘U** shows the source, **⌘R** regenerates. On Windows, use Ctrl.
 Step-by-step guides for keys, Monid and the rest: **[docs/GUIDE.md](docs/GUIDE.md)**.
 
-## 🧩 Use it in your own extension
+## Use it in your own extension
 
 ```tsx
 import { getPreferenceValues } from "@raycast/api";
@@ -214,7 +214,7 @@ npm install openui-raycast @openuidev/lang-core@1.3.1 zod
 - **Your own actions.** `hostActions` adds your buttons to every action panel.
 - **Testable.** `lower(tree)` is pure, so you can snapshot your screens without Raycast.
 
-## 📊 Spec coverage: the evidence
+## Spec coverage: the evidence
 
 From `npm run coverage:spec`, against the official OpenUI Lang 1.0 fixtures:
 
@@ -237,10 +237,10 @@ streaming. All **326 tests** pass (`npm test`, 19 Dec 2026). The fixtures are co
 | **Spec coverage** | The four results above, reproducible with one command | `npm run coverage:spec` · [conformance.test.ts](packages/openui-raycast/test/conformance.test.ts) · [interactions.test.tsx](packages/openui-raycast/test/interactions.test.tsx) |
 | **Streaming** | Stable ids, no fake rows, stream equals one-shot, typed text survives | [render-fixtures.test.tsx](packages/openui-raycast/test/render-fixtures.test.tsx) · the GIF above · [probe findings](spikes/raycast-probe/FINDINGS.md) |
 | **Code quality** | A pure compiler, one hook, one component, strict TypeScript, adversarial tests | [src/lower](packages/openui-raycast/src/lower) · [docs/lowering.md](docs/lowering.md) · [adversarial.test.tsx](packages/openui-raycast/test/adversarial.test.tsx) |
-| **Install and example** | Clone, install and run, following this README only (checked on a fresh clone) | [Try it](#-try-it-in-two-minutes) · [examples/ui-answers](examples/ui-answers) |
+| **Install and example** | Clone, install and run, following this README only (checked on a fresh clone) | [Try it](#try-it-in-two-minutes) · [examples/ui-answers](examples/ui-answers) |
 | **Best Use of Monid** | Live data only through `Query`/`Mutation`, priced first, shown in the demo | [src/tools/monid.ts](packages/openui-raycast/src/tools/monid.ts) · [monid.test.ts](packages/openui-raycast/test/monid.test.ts) |
 
-## 🧪 Proven live, not just in tests
+## Proven live, not just in tests
 
 On 18 and 19 Dec 2026, in Raycast for Windows, with real keys:
 
@@ -253,7 +253,7 @@ Then we watched every recording frame by frame. It found **eight faults** no tes
 check by hand in Raycast had found **seven**. All fifteen were fixed, each with a test where a test could show it.
 The full list is in [PROGRESS.md](PROGRESS.md).
 
-## 🗺️ How we built it
+## How we built it
 
 | Step | What happened |
 |---|---|
@@ -271,7 +271,7 @@ The full list is in [PROGRESS.md](PROGRESS.md).
 
 The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](docs/HOW-WE-BUILT-IT.md)**.
 
-## 🔒 Safety and privacy
+## Safety and privacy
 
 - Keys are Raycast password preferences. They're sent only to their own provider, and never logged, committed
   or shown in errors.
@@ -282,7 +282,7 @@ The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](doc
 - No analytics. lang-core's install telemetry is turned off with `OPENUI_TELEMETRY_DISABLED=1`; its runtime
   telemetry is opt-in and never enabled.
 
-## 📍 Status
+## Status
 
 **Working and tested:** the renderer, both libraries, every model source, the Monid tools, edit mode and the
 example extension. The extension builds with Raycast's CLI and runs in Raycast for Windows. **Verified live:**
@@ -290,7 +290,7 @@ Nebius and Monid. Raycast AI was verified in a probe. **Honest note:** the OpenU
 upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the demo. **On npm:**
 [openui-raycast 0.1.0](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
 
-## 🛣️ Roadmap
+## Roadmap
 
 - **macOS, tested by hand.** Every push already runs the tests, the official suite and the Raycast build on
   macOS, Windows and Linux ([CI](.github/workflows/ci.yml)). What's left is someone clicking through UI Answers in
@@ -300,7 +300,7 @@ upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the d
 - **The Raycast Store.** Submit UI Answers once the buildathon is judged.
 - **Follow OpenUI.** Track new lang-core releases, and run the official suite before every upgrade.
 
-## 📚 Docs
+## Docs
 
 | | |
 |---|---|
@@ -311,7 +311,7 @@ upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the d
 | [SPEC.md](SPEC.md) · [DECISIONS.md](DECISIONS.md) · [PROGRESS.md](PROGRESS.md) | What we set out to build, why we chose what we chose, and what's proven |
 | [docs/COMPLIANCE.md](docs/COMPLIANCE.md) | The buildathon rules, checked one by one |
 
-## 🙏 Credits
+## Credits
 
 Built by **[Aje Oluwaseun Isaac](https://github.com/0xaje)** for **Burn The Chat 2026**, the OpenUI buildathon,
 with Claude (Anthropic) as engineering partner through Claude Code. Commits Claude wrote are marked
