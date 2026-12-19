@@ -146,7 +146,8 @@ didn't hide any of them by cutting the video around them.
 
 Not everything worked, and we wrote that down too. The **OpenUI Gateway**'s free models failed upstream that
 day: a 403 from the provider's billing account, then an internal server error. Our key was valid. The rules say
-"Any LLM", so Nebius answered the demo.
+"Any LLM", so Nebius answered the demo. Later that day we tried again and the Gateway answered live, a native
+list of three laptops from its free model, so all three model services have now drawn a real screen.
 
 ### Step 9. The video, built like the product (19 Dec)
 
@@ -175,7 +176,7 @@ at the npm package instead of the local one, and built it with Raycast's own too
 - **Live data with a hard limit:** every Monid call is priced first and refused above your per-call limit.
 - **Honest by design:** failures are shown as failures, placeholders are never shown as data, and every screen in
   the demo is real.
-- **Tested hard:** 328 tests, including adversarial ones (garbage input, unknown components, failing tools, a
+- **Tested hard:** 393 tests, including adversarial ones (garbage input, unknown components, failing tools, a
   dropped stream, deep nesting, markdown injection).
 
 ## By the numbers
@@ -185,7 +186,7 @@ at the npm package instead of the local one, and built it with Raycast's own too
 | Official Level-1 cases | 59/59 (and 59/59 through `standardLibrary`) |
 | Official interaction cases | 12/12 |
 | Programs streamed in chunks, ending on the one-shot screen | 58/58 |
-| Tests | 328, all passing (19 Dec 2026) |
+| Tests | 393, all passing (19 Dec 2026) |
 | Faults found by hand and by camera, all fixed | 7 + 8 |
 | Package source / tests / example | about 3,300 / 2,000 / 630 lines of TypeScript |
 | Live spend | Monid $0.0076; Nebius from free credits; Gateway $0 |

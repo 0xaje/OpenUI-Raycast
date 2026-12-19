@@ -10,7 +10,7 @@
 
 ![Spec](https://img.shields.io/badge/OpenUI%20Lang%201.0-59%2F59%20%C2%B7%2012%2F12-FF5A1F)
 [![CI](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml/badge.svg)](https://github.com/0xaje/OpenUI-Raycast/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-328%20passing-2FBF71)
+![Tests](https://img.shields.io/badge/tests-393%20passing-2FBF71)
 [![npm](https://img.shields.io/npm/v/openui-raycast?color=FF5A1F&label=npm)](https://www.npmjs.com/package/openui-raycast)
 ![Built on](https://img.shields.io/badge/built%20on-%40openuidev%2Flang--core%201.3.1-16120F)
 ![Raycast](https://img.shields.io/badge/tested%20on-Raycast%20for%20Windows%202.18-FF6363)
@@ -162,7 +162,7 @@ results = Section("Latest on X", @Each(posts.items, "p",
 | **[OpenUI Gateway](https://openui.com)** | OpenUI's own model service, which can correct output against the library while it streams | The default source. Supported and tested (its free models failed upstream on 19 Dec, see [Status](#status)) |
 | **Raycast AI** | Raycast's built-in models (`AI.ask`) | A no-key option for Raycast Pro users |
 | **[Monid](https://monid.ai)** | A tool layer: one API for thousands of live-data tools | Live data behind OpenUI's `Query()`/`Mutation()`, priced with `/v1/inspect` before every run |
-| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 328 tests, including the official suite and adversarial cases |
+| **Vitest + Testing Library + jsdom** | Test runner, rendering helpers and a browser-like environment | 393 tests, including the official suite and adversarial cases |
 | **tsup** | A small bundler | Builds the package (ESM plus type definitions) |
 | **FFmpeg + Python** | Video tools | The demo video is drawn by a script: captions, key caps and self-made sound effects |
 | **Claude Code** (Anthropic) | An AI engineering partner | Built with the owner; Claude's commits say so with `Co-Authored-By` |
@@ -233,7 +233,7 @@ From `npm run coverage:spec`, against the official OpenUI Lang 1.0 fixtures:
 | Every program rendered as Raycast UI; streaming ends on the one-shot screen | **58/58** |
 
 The 59 Level-1 cases cover all 8 areas of the spec: actions, editing, entry, errors, evaluation, grammar, state and
-streaming. All **328 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
+streaming. All **393 tests** pass (`npm test`, 19 Dec 2026). The fixtures are copied unchanged from
 [thesysdev/openui](https://github.com/thesysdev/openui/tree/b8aa7986387325157c811a0bf2cb11e50ce156a0/spec/fixtures/1.0)
 (MIT, licence included) and are never edited to make a test pass.
 
@@ -277,6 +277,8 @@ On 18 and 19 Dec 2026, in Raycast for Windows, with real keys:
 - **Edit in place:** "Add a fourth laptop under €900" added one laptop and kept the rest.
 - **A meeting form:** the typed values went back to the model, which drafted the invite from them.
 - **Monid:** a real post from X, at a cost of **$0.0076**, under a $0.01 limit.
+- **OpenUI Gateway:** later on 19 Dec, the Gateway's free model (`google/gemini-4-hydrogen-free`) answered the
+  same laptop question with a native list of three laptops and a comparison, confirmed in Inspect Answer.
 
 Then we watched every recording frame by frame. It found **eight faults** no test had caught. Before that, a
 check by hand in Raycast had found **seven**. All fifteen were fixed, each with a test where a test could show it.
@@ -317,8 +319,9 @@ The full story, with what broke and how it felt: **[docs/HOW-WE-BUILT-IT.md](doc
 
 **Working and tested:** the renderer, both libraries, every model source, the Monid tools, edit mode and the
 example extension. The extension builds with Raycast's CLI and runs in Raycast for Windows. **Verified live:**
-Nebius and Monid. Raycast AI was verified in a probe. **Honest note:** the OpenUI Gateway's free models failed
-upstream on 19 Dec 2026, even though our key was valid, so Nebius answered the demo. **On npm:**
+Nebius, Monid and the OpenUI Gateway. Raycast AI was verified in a probe. **Honest note:** the Gateway's free
+models failed upstream on the morning of 19 Dec 2026, when the demo was recorded, so Nebius answered the demo. The
+same day, after the provider recovered, the Gateway answered live too. **On npm:**
 [openui-raycast 0.1.0](https://www.npmjs.com/package/openui-raycast) (19 Dec 2026), checked by building UI Answers against the npm copy. Details and proof: [PROGRESS.md](PROGRESS.md).
 
 ## Roadmap

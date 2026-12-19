@@ -14,7 +14,7 @@ comes from that round.
 | A4 | Streaming equals one-shot | ✅ verified | All 58 programs streamed in chunks end on the identical screen (`test/render-fixtures.test.tsx`) |
 | A5 | Typed values survive streaming | ✅ test, ✅ probe | Form tests; Windows probe 2 kept text and cursor through 208 renders |
 | A6 | Selection never jumps | ✅ test, ✅ probe, ✅ live | Rows only append under stable ids (`test/raycast-library.test.tsx`); Windows probe 1; live Nebius answers |
-| A7 | Every model source streams | ✅ Nebius live · ✅ Raycast AI probe · 🟡 Gateway | **Nebius** streamed every live answer (19 Dec). **Raycast AI** streamed in probe 4 (Pro trial). **OpenUI Gateway**: our key is valid (the models list answers), but on 19 Dec its free models failed upstream (`google/gemini-4-hydrogen-free`: 403 from the provider's billing account; `google/gemini-3.6-flash-free`: internal server error; `:free` models ask for credits or your own provider key). The adapter is covered by SSE tests |
+| A7 | Every model source streams | ✅ Nebius live · ✅ Gateway live · ✅ Raycast AI probe | **Nebius** streamed every live answer (19 Dec). **Raycast AI** streamed in probe 4 (Pro trial). **OpenUI Gateway**: our key is valid (the models list answers), but on 19 Dec its free models failed upstream (`google/gemini-4-hydrogen-free`: 403 from the provider's billing account; `google/gemini-3.6-flash-free`: internal server error; `:free` models ask for credits or your own provider key). **Later on 19 Dec the Gateway answered live**: the free model `google/gemini-4-hydrogen-free` streamed a native list for "Compare three light laptops under €1,300", confirmed in Inspect Answer. The adapter is also covered by SSE tests |
 | A8 | Monid powers real data | ✅ live | "What are people saying about Raycast on X?" showed a real post through `Query()`; Inspect Answer: 1 call, **$0.0076**, under the $0.01 limit |
 | A9 | Errors never crash the screen | ✅ verified | `test/adversarial.test.tsx`: garbage, unknown component, failing tool, stream drop, bad URL, deep nesting, markdown injection |
 | A10 | Others can install and run it | ✅ verified | Fresh clone, README steps only: install, build, all tests and `ray build` of the example pass (19 Dec) |
@@ -47,9 +47,9 @@ comes from that round.
 2. **Sponsors and depth.** Nebius, Gateway, OpenAI-compatible, Monid tools, Inspect Answer, charts, coverage
    script, adversarial tests: ✅ built and tested.
 3. **Finish everything that needs no keys.** ✅ built, tested, and checked by hand in Raycast for Windows.
-4. **Live testing with keys, then recording.** ✅ Nebius and Monid live, recorded, faults fixed (328 tests now).
+4. **Live testing with keys, then recording.** ✅ Nebius and Monid live, recorded, faults fixed (393 tests now).
    ✅ The demo video is built from those recordings (`scripts/video/make_demo.py`, 59.6 s, told in captions).
-   Not done: OpenUI Gateway live (its free models failed upstream), the Monid limit-refusal test with a real key
+   ✅ OpenUI Gateway live (later on 19 Dec, after failing upstream that morning). Not done: the Monid limit-refusal test with a real key
    (B6; covered by unit tests), extra Monid tools (B5).
 5. **Launch.** ✅ Public repo: github.com/0xaje/OpenUI-Raycast (pushed with the owner's yes, 19 Dec). ⏳ Video
    upload, post tagging @openuidev, submission with Best Use of Monid: each needs the owner. ✅ npm: openui-raycast 0.1.0 published by the owner (19 Dec), checked by building UI Answers against the npm copy.

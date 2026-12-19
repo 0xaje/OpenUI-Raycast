@@ -22,7 +22,7 @@ Status key: ✅ done · 🔨 to build · 🔑 needs the user (account/key) · �
 | Reads OpenUI Lang and draws **native** UI in the stack | ✅ List, Grid, Detail, Form, action panels, pushed screens |
 | Renders **while the answer streams**, not only at the end | ✅ 58/58 programs streamed in chunks end on the one-shot screen; probes 1, 2, 5 in Raycast |
 | Others can **install it and run your example**; **install steps** included | ✅ fresh clone following only the README installs, builds and passes every test |
-| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | ✅ 59/59 · 12/12 · 58/58, 328 tests; ✅ checked in Raycast for Windows with the samples; ✅ live with Nebius and Monid (19 Dec) |
+| Judged 1–5 each, equal weight: **Spec coverage** ("how much of OpenUI Lang works"), **Streaming**, **Code quality** ("native to the platform and easy to pick up") | ✅ 59/59 · 12/12 · 58/58, 393 tests; ✅ checked in Raycast for Windows with the samples; ✅ live with Nebius and Monid (19 Dec) |
 
 Spec coverage is measured against the language, so the official suite is the yardstick:
 **59 Level-1 cases** (58 programs and 1 library check) across 8 areas (actions, editing, entry, errors, evaluation, grammar, state, streaming)

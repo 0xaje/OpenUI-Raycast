@@ -114,7 +114,7 @@ The full API is in the [package README](../packages/openui-raycast/README.md), a
 ## 7. Check spec coverage yourself
 
 ```sh
-npm test               # all 328 tests
+npm test               # all 393 tests
 npm run coverage:spec  # the official OpenUI Lang 1.0 suite
 npm run report:streaming  # streaming quality, one character at a time
 ```

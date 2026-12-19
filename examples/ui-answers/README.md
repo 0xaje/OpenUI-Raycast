@@ -36,7 +36,7 @@ On Windows, use Ctrl instead of ⌘.
 
 No key yet? **Browse Examples** works with no key at all.
 
-If the OpenUI Gateway's free model is unavailable (on 19 Dec 2026 it failed upstream for us, with our valid key),
+If the OpenUI Gateway's free model is unavailable (on the morning of 19 Dec 2026 it failed upstream for us, with our valid key; it worked again later that day),
 pick **Nebius** as the Model and add a Nebius key: every live answer in our demo came from Nebius.
 
 Keys are stored by Raycast as passwords and sent only to their own provider. What you type into an answer's

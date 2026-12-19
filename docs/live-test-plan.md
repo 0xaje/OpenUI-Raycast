@@ -46,7 +46,7 @@ owner reviews it before uploading.
 | # | Result |
 |---|---|
 | A1–A9 | ✅ Passed with the samples, in dark and light. Seven faults found and fixed first (PROGRESS.md, A16) |
-| B1 | 🟡 OpenUI Gateway: the key is valid, but its free models failed upstream (a 403 from the provider's billing account, then an internal server error; the `:free` models ask for credits or your own key). Nebius was used for every live answer instead |
+| B1 | ✅ OpenUI Gateway, live later on 19 Dec: `google/gemini-4-hydrogen-free` streamed a native list, confirmed in Inspect Answer. Earlier that day its free models failed upstream (a 403 from the provider's billing account, then an internal server error; the `:free` models ask for credits or your own key). Nebius was used for every live answer instead |
 | B2 | ✅ Edit Answer, "Add a fourth laptop under €900": one laptop added, the other rows kept, in place |
 | B3 | ✅ The meeting form: values typed and picked were submitted, and the model drafted the invite from them |
 | B4 | ✅ Monid: a real X post through `Query()`; Inspect Answer showed 1 call, $0.0076 (limit $0.01) |

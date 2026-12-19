@@ -69,7 +69,8 @@ On 19 Dec the Gateway's free models failed upstream: a 403 from the provider's b
 internal server error. The `:free` models ask for credits or your own provider key. Our key itself was valid. The
 rules say "Any LLM", so every live answer in the video comes from Nebius, which worked every time. The Gateway
 stays the default in UI Answers because it is the organiser's service and a refused request (401 or 403) opens
-the preferences first, where Nebius is one choice away. *Would change if:* the owner prefers Nebius as the default.
+the preferences first, where Nebius is one choice away. Later that day the Gateway's free model answered live, so the default works as intended. *Would change if:* the
+owner prefers Nebius as the default.
 
 ### D14. Only real recordings, and fix what the camera finds
 Every screen in the video is a live recording; nothing is mocked or edited to look better. Recordings were checked
