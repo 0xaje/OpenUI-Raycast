@@ -33,6 +33,10 @@ jobs:
       - name: Install
         run: npm ci
 
+      # The build comes first: the type check also covers the example extension, which loads the built package.
+      - name: Build the package
+        run: npm run build
+
       - name: Type check
         run: npm run typecheck
 
@@ -41,9 +45,6 @@ jobs:
 
       - name: Official OpenUI Lang 1.0 suite
         run: npm run coverage:spec
-
-      - name: Build the package
-        run: npm run build
 
       - name: Build the example extension with Raycast's CLI
         if: matrix.os != 'ubuntu-latest'

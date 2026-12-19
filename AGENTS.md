@@ -32,9 +32,9 @@ spikes/raycast-probe/      the go/no-go probes and their findings (evidence; don
 ## Commands
 ```
 npm install                  # root; telemetry off: set OPENUI_TELEMETRY_DISABLED=1
+npm run build                # the package (tsup); first, because the type check and tests load it
 npm test                     # vitest (the package's tests)
 npm run typecheck
-npm run build                # the package (tsup)
 npm run coverage:spec        # the official OpenUI Lang 1.0 suite
 cd examples/ui-answers && npm install && npm run dev    # run the extension in Raycast
 python scripts/video/make_demo.py                      # rebuild the demo video (FFmpeg, evidence/)
